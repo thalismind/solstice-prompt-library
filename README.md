@@ -1,7 +1,7 @@
 # Solstice Prompt Library
 
 A searchable library of the words and concepts in the training captions of
-[Solstice 62M](https://huggingface.co/ThalisAI/solstice-62m-pixel-art), the pixel-art sprite model, sorted into a category
+[Solstice 62M beta](https://huggingface.co/ThalisAI/solstice-62m-pixel-art), the pixel-art sprite model, sorted into a category
 tree. A prompt checker shows how a prompt tokenizes and which of its words the captions use, so you can phrase prompts
 in words the model has seen.
 
