@@ -77,7 +77,6 @@ class Filters:
         self.name_words = {n for n in names if " " not in n}
         self.name_phrases = [n for n in names if " " in n]
         self.entry_block = set(d.get("entry_blocklist", []))
-        self.thumb_skip = set(d.get("thumb_skip_ids", []))   # by-eye: sprites that read as nude at 32 px
         self.counts = collections.Counter()
 
     def drop_record(self, rid: str, source: str, exposed: bool) -> str | None:
@@ -555,7 +554,7 @@ def pick_thumbs(order, X_csc, recs, flt, min_designs: int, max_entries: int, nam
         if len(picks) >= max_entries:
             break
         rows = X_csc.indices[X_csc.indptr[j]:X_csc.indptr[j + 1]]
-        good = [i for i in rows if recs[i]["group"] in ("krea", "azyg0s") and recs[i]["ex"] and ok_people(recs[i], flt) and recs[i]["sid"] not in flt.thumb_skip]   # people allowed (user 12-17: SFW thumbnails for swimsuit etc.)
+        good = [i for i in rows if recs[i]["group"] in ("krea", "azyg0s") and recs[i]["ex"] and ok_people(recs[i], flt)]   # people allowed (user 12-17: SFW thumbnails for swimsuit etc.)
         if len({recs[i]["design"] for i in good}) < min_designs:
             continue
         good.sort(key=lambda i: stable_hash(f"th:{names[j] if names else j}:{i}"))   # stable across rebuilds
