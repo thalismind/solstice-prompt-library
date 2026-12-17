@@ -1,0 +1,117 @@
+# Solstice Prompt Library
+
+A searchable library of the words and concepts in the training captions of
+[Solstice 62M](https://huggingface.co/ThalisAI/solstice-62m-pixel-art), the pixel-art sprite model, sorted into a category
+tree. A prompt checker shows how a prompt tokenizes and which of its words the captions use, so you can phrase prompts
+in words the model has seen.
+
+It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solstice-embedding-atlas/) and the
+[Solstice LoRA Atlas](https://thalismind.github.io/solstice-lora-atlas/).
+
+- **Library:** every word and multi-word phrase (such as *facing left*, *three-quarter view*, *chain mail*, *polka dot*)
+  with how many captions and distinct designs use it, the source mix, example captions, training sprites, the words it
+  appears with, common two-word combinations, and how it tokenizes. Search matches whole words, prefixes, plurals and
+  close spellings; filter by category, words or phrases, source, or tokenizer flags; sort by frequency, designs or name.
+- **Next pack:** prompts that are rendered or queued for the next data pack count separately, so entries that only the
+  next pack uses are marked, and entries that appear only in older sources (which the next pack drops) are flagged.
+- **Prompt checker:** paste a prompt (optionally with the `pixel art, 32px, ` prefix that Solstice's `generate.py`
+  adds). Each word and phrase is matched to the library: common, rare, next pack only, or not in the captions, with
+  library words you could use instead (WordNet synonyms and broader words, US to UK spellings, close spellings). Below it,
+  the token chips from the Embedding Atlas viewer: the T5Gemma tokenizer, the 64-token cut line, unknown and
+  byte-fallback tokens, words that split into many pieces, and pieces that the Prism 60M encoder does not keep.
+- **Deep links:** `#word=chain%20mail`, `#q=mush`, `#cat=Animals/Birds`, `#show=phrases`, `#sort=az`,
+  `#prompt=red%20mushroom`. Light and dark themes (follows the system, or pick one), works on phones, keyboard accessible.
+
+## Files
+
+| file | what |
+|---|---|
+| `index.html`, `style.css`, `app.js` | the page (no build step) |
+| `tokenizer.js` | loads the tokenizer and the Prism vocabulary map at runtime, and splits prompts (adapted from the Embedding Atlas viewer) |
+| `data/meta.json` | category tree, totals, settings |
+| `data/index.json` | every entry: term, category, caption / design / next-pack counts, flags, other spellings (loaded first) |
+| `data/d/<n>.json` | entry details in chunks of 250, by frequency rank (loaded when an entry is opened) |
+| `data/syn.json` | words that the captions do not use -> library words with the same or a broader meaning (loaded by the checker) |
+| `data/categories.tsv`, `data/synonyms.tsv` | categorisation and synonym tables the build reads |
+| `thumbs/s<n>.webp` | 32 px training sprites, four per entry, packed 128 to a sheet (lossless WebP) |
+| `build.py`, `lexicon.py`, `categorize.py` | the builder, hand word lists and category tree, and the WordNet pass |
+
+### Loaded at runtime, not in this repo
+
+- `tokenizer.json` and `tokenizer_config.json` from
+  [ThalisAI/solstice-prism-60m-t5gemma2b](https://huggingface.co/ThalisAI/solstice-prism-60m-t5gemma2b), pinned to the
+  revision Solstice's `generate.py` uses (the Prism encoders ship the same tokenizer as T5Gemma 2B, whose own repo is
+  gated). These are Gemma model files under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms), which is why the
+  page fetches them from Hugging Face instead of copying them here. About 33 MB, kept in the browser's Cache Storage.
+- The `remap` tensor from the same repo's `model.safetensors` (same pinned revision): an int64 table that maps each
+  Gemma token id to a row of Prism 60M's pruned embedding table; ids it does not keep map to the `<unk>` row. The page
+  reads only that tensor with HTTP byte-range requests (the 8-byte header length, the JSON header, then the 2 MB slice)
+  and caches it. Hugging Face serves these ranges with CORS. It is part of a Gemma-derived model, so it stays on
+  Hugging Face too.
+- [tokenizers.js](https://github.com/huggingface/tokenizers.js) (`@huggingface/tokenizers`, Apache-2.0), pinned to an
+  exact version on jsDelivr and checked against a SHA-384 hash before it runs.
+
+Prompts are tokenized in the browser; nothing typed is sent anywhere. With data saver on, the checker waits for a click
+before downloading.
+
+## How it is built
+
+`build.py` reads the Solstice 62M training captions and, optionally, the prompt lists for the next data pack. Only
+safe-for-work captions are used.
+
+1. **Words and phrases.** Captions are lower-cased and split at commas; quoted text (lettering drawn on a sprite) is
+   skipped. Plurals merge into their singular when the captions use both (*boots* -> *boot*), except words that are
+   plural by nature (*glasses*, *trousers*, *scissors*). Phrases are two- to four-word runs inside one comma segment that
+   occur in enough captions and designs and score high on normalised PMI (they mean more than their words), plus hand
+   lists (views, facing and pointing directions, colour shades, framing, counts).
+2. **Counts.** Captions, distinct designs, Krea / azyg0s / other source counts, and next-pack prompts per entry.
+3. **Neighbours.** Entries that share captions with an entry more often than chance (lift, weighted by the number of
+   shared captions). Very common framing words are left out of other entries' neighbour lists.
+4. **Categories.** In order: hand word lists in `lexicon.py`; `data/categories.tsv`, which holds an LLM-assisted pass
+   over the frequent words and phrases (each judged from example captions, with fragments and names dropped), then
+   rules for hyphenated words (*-shaped*, *-skinned*, colour compounds) and WordNet hypernyms for the rest
+   (`categorize.py`); a phrase nobody has categorised takes its last word's category. Each entry card names its method.
+5. **Tokenization.** Each entry is tokenized as it appears mid-prompt (after a space) with the T5Gemma tokenizer, and
+   pieces outside Prism 60M's vocabulary are flagged from its `remap` tensor.
+6. **Examples and thumbnails.** Up to three short example captions and four training sprites per entry, preferring
+   Krea and azyg0s and distinct designs. Thumbnails come only from Krea and azyg0s sprites.
+
+### Rebuilding
+
+Run from the Solstice training repo's Python environment (numpy, scipy, Pillow, tokenizers):
+
+    python build.py build --pack sprites.jsonl --filters site_filters.json \
+        --krea-manifest krea_manifest.jsonl --next-prompts next_a.txt next_b.txt \
+        --tokenizer tokenizer.json --prism model.safetensors --sprites sprites.npz --report report.json
+
+- `--pack` is the training caption file (`id`, `design`, `source`, `cell` per line), `--filters` the content filter
+  lists kept with the training data, `--krea-manifest` and `--next-prompts` the next-pack prompts.
+- `--tokenizer` and `--prism` are the Prism 60M repo's `tokenizer.json` and `model.safetensors` at the pinned revision.
+- Thumbnails: `python build.py pick-sprites <same inputs> --report sprite_ids.txt` lists the sprites it wants; cut
+  them from the training pack into an npz with `ids`, `index` (palette indices, 0 = transparent) and `palette`, and pass
+  it as `--sprites`.
+- `--report` writes build statistics; keep it out of the site folder.
+
+New words get a category from the hand lists, `data/categories.tsv`, or their phrase head; anything else shows as
+Uncategorised until `categorize.py` (needs `nltk` with WordNet) and, for frequent words, another review pass add it:
+
+    python build.py terms <same inputs> --out /tmp        # writes /tmp/terms.tsv
+    python categorize.py /tmp/terms.tsv data/categories.tsv
+    python categorize.py synonyms /tmp/terms.tsv data/synonyms.tsv
+
+Then serve locally and check the page:
+
+    python3 -m http.server 8000      # open http://localhost:8000/
+
+All URLs are relative, so the page works from any path, including `https://<user>.github.io/<repo>/`.
+
+## Publishing on GitHub Pages
+
+Deploy from a branch: **Settings > Pages > Build and deployment**, source *Deploy from a branch*, `main`, `/ (root)`.
+`.nojekyll` makes Pages serve the files as they are.
+
+## License
+
+Site code and data files: Apache-2.0, see [LICENSE](LICENSE). The tokenizer files and the Prism vocabulary map are not
+part of this repo; they are loaded from Hugging Face under the Gemma Terms of Use. WordNet-derived synonym and category
+data: [WordNet licence](https://wordnet.princeton.edu/license-and-commercial-use) (Princeton University).

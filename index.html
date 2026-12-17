@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solstice Prompt Library</title>
+<meta name="description" content="The words and concepts in the Solstice 62M pixel-art training captions, sorted into categories and searchable, with a prompt checker that shows how a prompt tokenizes and which of its words the model has seen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solstice Prompt Library">
+<meta property="og:description" content="The words and concepts in the Solstice 62M pixel-art training captions, sorted into categories and searchable, with a prompt checker that shows how a prompt tokenizes and which of its words the model has seen.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (_) { /* private mode */ }
+</script>
+</head>
+<body>
+<nav class="topline" aria-label="Solstice links"><b>Solstice</b><a href="https://huggingface.co/ThalisAI/solstice-62m-pixel-art">Solstice 62M model</a><a href="https://thalismind.github.io/solstice-embedding-atlas/">Embedding Atlas</a><a href="https://thalismind.github.io/solstice-lora-atlas/">LoRA Atlas</a><a href="https://huggingface.co/spaces/ThalisAI/solstice-62m-webgpu">WebGPU playground</a><a href="https://huggingface.co/ThalisAI/solstice-prism-60m-t5gemma2b">Prism 60M</a></nav>
+<header>
+  <div>
+    <h1>Solstice Prompt Library</h1>
+    <p class="lede">The words and concepts in the captions <a href="https://huggingface.co/ThalisAI/solstice-62m-pixel-art">Solstice 62M</a> was trained on, sorted into categories. Search it to find the words the model knows, and paste a prompt into the checker to see how it tokenizes and which of its words appear in the captions.</p>
+  </div>
+  <button type="button" class="btn" id="theme">Theme: auto</button>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Views">
+  <button type="button" role="tab" id="tabLib" aria-controls="panelLib" aria-selected="true">Library</button>
+  <button type="button" role="tab" id="tabChk" aria-controls="panelChk" aria-selected="false" tabindex="-1">Prompt checker</button>
+</div>
+
+<section id="panelLib" role="tabpanel" aria-labelledby="tabLib">
+  <div class="lib">
+    <aside class="card side" aria-label="Categories">
+      <details id="treeBox" open>
+        <summary><span>Categories</span><span class="n" id="treeSel"></span></summary>
+        <ul class="tree" id="tree"></ul>
+      </details>
+    </aside>
+    <div class="card" id="resBox">
+      <div class="searchbar">
+        <label class="ctl grow"><span>Search</span><input type="search" id="q" placeholder="mushroom, facing left, chain mail …" autocomplete="off" spellcheck="false" aria-describedby="qHelp"></label>
+        <label class="ctl"><span>Show</span><select id="show">
+          <option value="all">all entries</option><option value="words">single words</option><option value="phrases">phrases</option>
+          <option value="krea">in Krea / azyg0s captions</option><option value="old">only in older sources</option><option value="next">next pack only</option>
+          <option value="split">split into 3+ pieces</option><option value="pu">Prism-unknown pieces</option></select></label>
+        <label class="ctl"><span>Sort</span><select id="sort">
+          <option value="rel">best match</option><option value="freq">most captions</option><option value="designs">most designs</option>
+          <option value="next">most next-pack prompts</option><option value="az">A to Z</option><option value="rare">rarest first</option></select></label>
+      </div>
+      <p class="sr" id="qHelp">Type to search. Matches whole words, prefixes, then close spellings. Press Enter to open the first result, Escape to clear.</p>
+      <div class="chipsel" id="filt"></div>
+      <div class="status" id="libStatus" role="status" aria-live="polite">Loading the library…</div>
+      <ul class="results" id="results" aria-label="Entries"></ul>
+      <div class="more" id="moreBox" hidden><button type="button" class="btn" id="more">Show more</button><span class="note" id="moreNote" style="margin:0"></span></div>
+    </div>
+    <article class="card detail" id="detail" tabindex="-1" aria-label="Entry">
+      <p class="empty">Pick an entry to see its counts, example captions, the words it appears with, and how it tokenizes.</p>
+    </article>
+  </div>
+</section>
+
+<section id="panelChk" role="tabpanel" aria-labelledby="tabChk" hidden>
+  <div class="chk-grid">
+    <div class="card chk">
+      <h2>Prompt checker</h2>
+      <p class="note" style="margin-top:0">Paste a prompt. Each word and phrase is matched to the library: <b class="t-ok">green</b> = common in the captions, <b class="t-warn">amber</b> = rare (fewer than 20 captions), <b class="t-next">purple</b> = only in prompts for the next pack, <b class="t-bad">red</b> = not in the captions. Click a word for library words you could use instead.</p>
+      <label class="ctl"><span>Prompt</span><textarea id="pr" rows="3" maxlength="4000" spellcheck="false" autocomplete="off">red mushroom with white spots, side view</textarea></label>
+      <div class="chk-controls">
+        <label class="chk"><input type="checkbox" id="prPrefix" checked><span>add <code style="white-space:pre">pixel art, 32px, </code> as generate.py does</span></label>
+        <label class="chk"><input type="checkbox" id="prIds"> show token ids</label>
+        <button type="button" class="btn" id="prLink">Copy link to this prompt</button>
+      </div>
+      <div class="chk-ex" id="prEx"><span>Examples</span></div>
+      <h3>Words and phrases</h3>
+      <div class="wm-list" id="wm" aria-label="Prompt words matched to the library"></div>
+      <div class="wm-detail" id="wmDetail" aria-live="polite"></div>
+      <div class="legend" aria-hidden="true">
+        <span class="wm known"><span class="w"><span class="dot"></span>known</span></span>
+        <span class="wm rare"><span class="w"><span class="dot"></span>rare</span></span>
+        <span class="wm next"><span class="w"><span class="dot"></span>next pack</span></span>
+        <span class="wm unknown"><span class="w"><span class="dot"></span>not in captions</span></span>
+        <span class="wm func"><span class="w"><span class="dot"></span>small word</span></span>
+      </div>
+    </div>
+    <div class="card chk">
+      <div class="tk-head">
+        <h2 style="margin:0">Tokens</h2>
+        <div class="status" id="tkStatus" role="status" aria-live="polite">The tokenizer loads when you open this tab.</div>
+      </div>
+      <div class="status" id="puStatus" role="status" aria-live="polite"></div>
+      <p class="note" style="margin-top:4px">What Solstice's text encoder reads: the T5Gemma tokenizer (256k pieces), no start or end token, and only the first <b>64</b> tokens. Loaded in your browser from the <a href="https://huggingface.co/ThalisAI/solstice-prism-60m-t5gemma2b">Prism 60M</a> repo, which ships the same tokenizer as T5Gemma 2B.</p>
+      <div id="tkOut" style="margin-top:8px"></div>
+      <div class="legend" aria-label="Token legend">
+        <span class="tk c0">piece</span><span class="tk c1">piece</span> alternate shades mark token boundaries
+        <span class="tk pre">pixel</span> prefix
+        <span class="tk c0"><span class="p"><span class="sp">␣</span>red</span></span> ␣ = starts with a space
+        <span class="tk c0 rare">dar</span> word split into 3+ pieces
+        <span class="tk c0 pu"><span class="p">piece</span><span class="lab">P?</span></span> Prism 60M does not keep this piece (reads it as unknown)
+        <span class="tk byte"><span class="p">F0</span><span class="lab">⚠ byte</span></span> byte fallback
+        <span class="tk unk"><span class="p">?</span><span class="lab">unk</span></span> unknown token
+        <span class="tk cut">cut</span> past the 64-token limit, dropped
+      </div>
+      <p class="note">Tokens are buttons: hover, focus or tap one for its id; arrow keys move between them. Nothing you type leaves your browser. The checker downloads the tokenizer from Hugging Face (about 33 MB, once, then cached), the tokenizers.js library from jsDelivr, and a 2 MB slice of the Prism 60M weights (its vocabulary map, fetched with byte-range requests).</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>About</h2>
+  <p>Entries are the words and multi-word phrases in the Solstice 62M training captions; only safe-for-work captions are included. Counts are the number of captions and of distinct designs (one subject drawn in several variants) that use each entry. "Next pack" counts prompts rendered or queued for the next data pack, which is drawn only by Krea and azyg0s; entries marked <span class="badge old">older only</span> appear only in captions from earlier sources and may thin out.</p>
+  <p>Plurals are merged with their singular where the captions use both. Categories come from hand-made word lists, an LLM-assisted pass over the frequent words and phrases, WordNet, and the head word of a phrase; each entry card says which. Thumbnails are training sprites drawn by Krea and azyg0s. Site code: Apache-2.0. The tokenizer files and the Prism vocabulary map are loaded from Hugging Face at runtime under the <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a>.</p>
+</footer>
+<script src="tokenizer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
