@@ -1,3 +1,5 @@
+<img src="images/logo.png" alt="Solstice logo: a gold pixel-art sun" width="128" align="right">
+
 # Solstice Prompt Library
 
 A searchable library of the words and concepts in the training captions of
