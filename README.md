@@ -3,9 +3,9 @@
 # Solstice Prompt Library
 
 A searchable library of the words and concepts in the training captions of
-[Solstice 62M beta](https://huggingface.co/ThalisAI/solstice-62m-pixel-art), the pixel-art sprite model, sorted into a category
-tree. A prompt checker shows how a prompt tokenizes and which of its words the captions use, so you can phrase prompts
-in words the model has seen.
+[Solstice 62M](https://huggingface.co/ThalisAI/solstice-62m-pixel-art), the pixel-art sprite model, sorted into a category
+tree. It follows the current training set: the build after the beta, which is training now. A prompt checker shows how
+a prompt tokenizes and which of its words the captions use, so you can phrase prompts in words the model has seen.
 
 It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solstice-embedding-atlas/) and the
 [Solstice LoRA Atlas](https://thalismind.github.io/solstice-lora-atlas/).
@@ -14,8 +14,8 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
   with how many captions and distinct designs use it, the source mix, example captions, training sprites, the words it
   appears with, common two-word combinations, and how it tokenizes. Search matches whole words, prefixes, plurals and
   close spellings; filter by category, words or phrases, source, or tokenizer flags; sort by frequency, designs or name.
-- **Next pack:** prompts that are rendered or queued for the next data pack count separately, so entries that only the
-  next pack uses are marked, and entries that appear only in older sources (which the next pack drops) are flagged.
+- **Next pack:** captions queued to be redrawn for the next data pack count separately, so entries that only the next
+  pack uses are marked.
 - **Prompt checker:** paste a prompt (optionally with the `pixel art, 32px, ` prefix that Solstice's `generate.py`
   adds). Each word and phrase is matched to the library: common, rare, next pack only, or not in the captions, with
   library words you could use instead (WordNet synonyms and broader words, US to UK spellings, close spellings). Below it,
@@ -58,7 +58,8 @@ before downloading.
 
 ## How it is built
 
-`build.py` reads the Solstice 62M training captions and, optionally, the prompt lists for the next data pack. Only
+`build.py` reads the Solstice 62M training captions (the full caption of every row in the training pack, the same
+strings the text encoders are trained on) and, optionally, the prompt lists for the next data pack. Only
 safe-for-work captions are used.
 
 1. **Words and phrases.** Captions are lower-cased and split at commas; quoted text (lettering drawn on a sprite) is
@@ -87,7 +88,8 @@ Run from the Solstice training repo's Python environment (numpy, scipy, Pillow, 
         --tokenizer tokenizer.json --prism model.safetensors --sprites sprites.npz --report report.json
 
 - `--pack` is the training caption file (`id`, `design`, `source`, `cell` per line), `--filters` the content filter
-  lists kept with the training data, `--krea-manifest` and `--next-prompts` the next-pack prompts.
+  lists kept with the training data, `--krea-manifest` and `--next-prompts` the next-pack prompts (one prompt per
+  line, such as the captions queued to be redrawn).
 - `--tokenizer` and `--prism` are the Prism 60M repo's `tokenizer.json` and `model.safetensors` at the pinned revision.
 - Thumbnails: `python build.py pick-sprites <same inputs> --report sprite_ids.txt` lists the sprites it wants; cut
   them from the training pack into an npz with `ids`, `index` (palette indices, 0 = transparent) and `palette`, and pass

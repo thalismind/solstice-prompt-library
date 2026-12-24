@@ -23,7 +23,7 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
 <header>
   <div>
     <h1>Solstice Prompt Library</h1>
-    <p class="lede">The words and concepts in the captions <a href="https://huggingface.co/ThalisAI/solstice-62m-pixel-art">Solstice 62M beta</a> was trained on, sorted into categories. Search it to find the words the model knows, and paste a prompt into the checker to see how it tokenizes and which of its words appear in the captions.</p>
+    <p class="lede">The words and concepts in the training captions of <a href="https://huggingface.co/ThalisAI/solstice-62m-pixel-art">Solstice 62M</a> (the current training set, the build after the beta), sorted into categories. Search it to find the words the model knows, and paste a prompt into the checker to see how it tokenizes and which of its words appear in the captions.</p>
   </div>
   <button type="button" class="btn" id="theme">Theme: auto</button>
 </header>
@@ -112,7 +112,7 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
 
 <footer>
   <h2>About</h2>
-  <p>Entries are the words and multi-word phrases in the Solstice 62M training captions; only safe-for-work captions are included. Counts are the number of captions and of distinct designs (one subject drawn in several variants) that use each entry. "Next pack" counts prompts rendered or queued for the next data pack, which is drawn only by Krea and azyg0s; entries marked <span class="badge old">older only</span> appear only in captions from earlier sources and may thin out.</p>
+  <p>Entries are the words and multi-word phrases in the Solstice 62M training captions; only safe-for-work captions are included. Counts are the number of captions and of distinct designs (one subject drawn in several variants) that use each entry. "Next pack" counts captions queued to be redrawn for the next data pack.</p>
   <p>Plurals are merged with their singular where the captions use both. Categories come from hand-made word lists, an LLM-assisted pass over the frequent words and phrases, WordNet, and the head word of a phrase; each entry card says which. Thumbnails are training sprites drawn by Krea and azyg0s. Site code: Apache-2.0. The tokenizer files and the Prism vocabulary map are loaded from Hugging Face at runtime under the <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a>.</p>
 </footer>
 <script src="tokenizer.js"></script>
