@@ -12,7 +12,8 @@ const METHOD_TEXT = { "lexicon": "a hand-made word list", "llm-assisted": "an LL
   "head word": "the phrase's last word", "manual": "a manual fix", "none": "not categorised yet" };
 const QUALITY = new Set("masterpiece quality best detailed highly hd hdr 4k 8k uhd realistic photorealistic trending artstation ultra intricate award winning sharp focus".split(" "));
 
-let META = null, IDX = null, NE = 0;
+let META = null, IDX = null, NE = 0, VERS = null, MODEL = "";
+const dataUrl = (f) => `data/${MODEL}/${f}`;
 let byTerm = new Map(), forms = new Map(), phraseFirst = new Map(), leafTop = [], grammarLeaf = -1;
 const chunkCache = new Map();
 let SYN = null, synLoading = null;
@@ -25,8 +26,42 @@ async function getJSON(url) {
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.json();
 }
+// fetch JSON and report download progress against the expected (uncompressed) size
+async function getJSONProgress(url, bytes, onp) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  if (!r.body || !r.body.getReader || !bytes) return r.json();
+  const rd = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    parts.push(value); got += value.length; onp(Math.min(1, got / bytes));
+  }
+  const all = new Uint8Array(got);
+  let o = 0;
+  for (const p of parts) { all.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+function modelFromHash() { return new URLSearchParams(location.hash.slice(1)).get("model") || ""; }
+function showProgress(f) {
+  const bar = $("loadBar");
+  bar.hidden = f >= 1;
+  bar.value = f;
+  $("libStatus").textContent = f >= 1 ? "" : `Loading the ${MODEL} library… ${Math.round(f * 100)}%`;
+}
 async function boot() {
-  [META, IDX] = await Promise.all([getJSON("data/meta.json"), getJSON("data/index.json")]);
+  VERS = await getJSON("versions.json");
+  const want = modelFromHash();
+  const v = VERS.models.find((m) => m.id === want) || VERS.models.find((m) => m.id === VERS.default) || VERS.models[0];
+  MODEL = v.id;
+  const sel = $("model");
+  sel.innerHTML = VERS.models.map((m) => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join("");
+  sel.value = MODEL;
+  $("modelName").textContent = v.label;
+  showProgress(0);
+  [META, IDX] = await Promise.all([getJSON(dataUrl("meta.json")), getJSONProgress(dataUrl("index.json"), v.indexBytes, showProgress)]);
+  showProgress(1);
   NE = IDX.t.length;
   for (let i = 0; i < NE; i++) {
     byTerm.set(IDX.t[i], i);
@@ -48,12 +83,12 @@ async function boot() {
 function chunkOf(i) { return Math.floor(i / META.chunk); }
 async function detailOf(i) {
   const c = chunkOf(i);
-  if (!chunkCache.has(c)) chunkCache.set(c, getJSON(`data/d/${c}.json`).catch((e) => { chunkCache.delete(c); throw e; }));
+  if (!chunkCache.has(c)) chunkCache.set(c, getJSON(dataUrl(`d/${c}.json`)).catch((e) => { chunkCache.delete(c); throw e; }));
   return (await chunkCache.get(c))[IDX.t[i]];
 }
 function loadSyn() {
   if (SYN) return Promise.resolve(SYN);
-  if (!synLoading) synLoading = getJSON("data/syn.json").then((s) => (SYN = s)).catch(() => (SYN = {}));
+  if (!synLoading) synLoading = getJSON(dataUrl("syn.json")).then((s) => (SYN = s)).catch(() => (SYN = {}));
   return synLoading;
 }
 
@@ -244,15 +279,16 @@ async function showDetail(i, focus) {
   const t = IDX.t[i], n = IDX.n[i];
   const cats = [IDX.c[i], ...(IDX.a[i] || [])];
   const path = cats.map((li) => { const [top, leaf] = META.leaves[li].split("/"); return `<button type="button" data-cat="${esc(top)}">${esc(top)}</button> › <button type="button" data-cat="${esc(top + "/" + leaf)}">${esc(leaf)}</button>`; }).join("<br>also: ");
-  const s = d.s || [0, 0], st = s[0] + s[1];
+  const s = d.s || [], st = s.reduce((a, b) => a + b, 0);
+  const GC = ["var(--k-krea)", "var(--k-az)", "var(--k-other)"], G = (META.groups || []).map((g, k) => ({ g, n: s[k] || 0, c: GC[k] })).filter((x) => x.n);
   const pct = (v) => (st ? (v / st) * 100 : 0);
   let h = `<button type="button" class="btn back" data-back>← Back to results</button>`;
   h += `<h2 class="big">${esc(t)}</h2><div class="path">${path}</div><div>${badges(i)}</div>`;
   h += `<div class="stats"><div class="stat"><b>${fmt(n)}</b><span>captions</span></div><div class="stat"><b>${fmt(IDX.d[i])}</b><span>designs</span></div></div>`;
   if (st) {
-    h += `<h3>Sources</h3><div class="mix" role="img" aria-label="Krea ${Math.round(pct(s[0]))}%, azyg0s ${Math.round(pct(s[1]))}%">` +
-      `<i style="width:${pct(s[0])}%;background:var(--k-krea)"></i><i style="width:${pct(s[1])}%;background:var(--k-az)"></i></div>` +
-      `<div class="mixl"><span><span class="sw" style="background:var(--k-krea)"></span>Krea ${fmt(s[0])}</span><span><span class="sw" style="background:var(--k-az)"></span>azyg0s ${fmt(s[1])}</span></div>`;
+    h += `<h3>Sources</h3><div class="mix" role="img" aria-label="${esc(G.map((x) => `${x.g} ${Math.round(pct(x.n))}%`).join(", "))}">` +
+      G.map((x) => `<i style="width:${pct(x.n)}%;background:${x.c}"></i>`).join("") + `</div>` +
+      `<div class="mixl">${G.map((x) => `<span><span class="sw" style="background:${x.c}"></span>${esc(x.g)} ${fmt(x.n)}</span>`).join("")}</div>`;
   }
   if (IDX.v[i]) h += `<p class="note">Also written: ${IDX.v[i].map(esc).join(", ")}</p>`;
   if (d.th) h += `<h3>Training sprites</h3><div class="thumbs" id="thumbs" aria-label="Four training sprites whose captions use “${esc(t)}”"></div>`;
@@ -278,7 +314,7 @@ async function showDetail(i, focus) {
 const sheetCache = new Map();
 function drawThumbs([sheet, slot], term) {
   const T = META.thumbs, box = $("thumbs"); if (!box) return;
-  if (!sheetCache.has(sheet)) sheetCache.set(sheet, new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("sheet")); im.src = `thumbs/s${sheet}.webp`; }));
+  if (!sheetCache.has(sheet)) sheetCache.set(sheet, new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("sheet")); im.src = `thumbs/${MODEL}/s${sheet}.webp`; }));
   sheetCache.get(sheet).then((im) => {
     if (!box.isConnected) return;
     for (let k = 0; k < T.per; k++) {
@@ -530,6 +566,7 @@ function startTokenizer() {
 // --- hash state ------------------------------------------------------------------------------------------------------------
 function hashFor(over) {
   const s = Object.assign({}, state, over), p = new URLSearchParams();
+  if (VERS && MODEL !== VERS.default) p.set("model", MODEL);
   if (s.tab === "chk") { p.set("prompt", s.prompt); return p.toString().replace(/\+/g, "%20"); }
   if (s.word) p.set("word", s.word);
   if (s.q) p.set("q", s.q);
@@ -667,8 +704,21 @@ $("theme").addEventListener("click", () => {
   showTheme();
 });
 showTheme();
-window.addEventListener("popstate", () => { readHash(); applyState(); });
-window.addEventListener("hashchange", () => { readHash(); applyState(); });
+// another model's data is a different library: reload the page for it (only one version is ever loaded)
+function modelChanged() {
+  if (!VERS) return false;
+  const want = modelFromHash() || VERS.default;
+  if (want === MODEL || !VERS.models.some((m) => m.id === want)) return false;
+  location.reload();
+  return true;
+}
+$("model").addEventListener("change", (e) => {
+  const id = e.target.value;
+  location.hash = id === VERS.default ? "" : "model=" + encodeURIComponent(id);
+  if (!modelChanged()) location.reload();
+});
+window.addEventListener("popstate", () => { if (!modelChanged()) { readHash(); applyState(); } });
+window.addEventListener("hashchange", () => { if (!modelChanged()) { readHash(); applyState(); } });
 // test hooks
 window.splDebug = { lemma, matchPrompt: (t) => matchPrompt(t).map((u) => ({ text: u.text, term: u.i >= 0 ? IDX.t[u.i] : null, st: u.st })),
   search: (q) => { const o = state.q; state.q = q; const r = computeResults().slice(0, 10).map((i) => IDX.t[i]); state.q = o; return r; },

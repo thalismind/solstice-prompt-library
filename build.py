@@ -47,12 +47,17 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)
 
 
-def src_group(source: str) -> str:
+GROUP_LABELS = {"krea": "Krea", "azyg0s": "azyg0s", "other": "older sources"}
+
+
+def src_group(source: str, older_ok: bool = False) -> str:
     if source.startswith(KREA_SOURCES):
         return "krea"
     if source.startswith(AZYG_SOURCES):
         return "azyg0s"
-    raise ValueError(f"source {source!r} is not Krea or azyg0s; the library is built only from the training pack")
+    if older_ok:
+        return "other"
+    raise ValueError(f"source {source!r} is not Krea or azyg0s; pass --older-sources for a pack that holds them")
 
 
 def open_text(p: Path):
@@ -129,7 +134,7 @@ def load_records(args, flt: Filters):
                     flt.counts["pack: " + why] += 1
                     continue
                 flt.counts["pack: kept"] += 1
-                recs.append({"text": text, "segs": segs, "design": d.get("design") or rid, "group": src_group(source),
+                recs.append({"text": text, "segs": segs, "design": d.get("design") or rid, "group": src_group(source, args.older_sources),
                              "sid": int(d.get("i", i)), "ex": flt.example_ok(words),
                              "people": _has_people(words, flt)})
     return recs
@@ -441,7 +446,7 @@ def pick_examples(term: str, rows: np.ndarray, recs, flt: Filters, n=3):
         rows = sorted(rows, key=lambda i: stable_hash(f"{term}:{i}"))[:600]
     else:
         rows = sorted(rows, key=lambda i: stable_hash(f"{term}:{i}"))
-    pref = {"krea": 0, "azyg0s": 0}
+    pref = {"krea": 0, "azyg0s": 0, "other": 1}
     cand = []
     for i in rows:
         r = recs[i]
@@ -574,6 +579,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", nargs="?", default="build", choices=["build", "pick-sprites", "terms"])
     ap.add_argument("--pack", type=Path, help="training captions (sprites.jsonl, optionally .gz)")
+    ap.add_argument("--model", default="", help="model release this pack trained (e.g. d62-1224); shown on the page")
+    ap.add_argument("--older-sources", action="store_true",
+                    help="the pack also holds sprites from older sources (not Krea / azyg0s); count them as a third group")
     ap.add_argument("--filters", type=Path, help="content filter lists (JSON, kept with the training data)")
     ap.add_argument("--tokenizer", type=Path, help="T5Gemma tokenizer.json")
     ap.add_argument("--prism", type=Path, help="Prism 60M model.safetensors (for the remap buffer)")
@@ -641,10 +649,11 @@ def main(argv=None):
     log(f"{len(names)} candidate entries; dropped {dict(dropped)}")
 
     X = build_matrix(recs, terms, phrases).tocsc()
-    groups = np.array([{"krea": 0, "azyg0s": 1}[r["group"]] for r in recs])
+    gnames = ["krea", "azyg0s"] + (["other"] if args.older_sources else [])
+    groups = np.array([gnames.index(r["group"]) for r in recs])
     from scipy import sparse
-    G = sparse.csr_matrix((np.ones(len(recs), np.float32), (groups, np.arange(len(recs)))), shape=(2, len(recs)))
-    gcount = np.asarray((G @ X).todense()).astype(np.int64)          # 2 x V
+    G = sparse.csr_matrix((np.ones(len(recs), np.float32), (groups, np.arange(len(recs)))), shape=(len(gnames), len(recs)))
+    gcount = np.asarray((G @ X).todense()).astype(np.int64)          # groups x V
     design_ids = {}
     dcol = np.array([design_ids.setdefault(r["design"], len(design_ids)) for r in recs])
     Dm = sparse.csr_matrix((np.ones(len(recs), np.float32), (dcol, np.arange(len(recs)))), shape=(len(design_ids), len(recs)))
@@ -745,7 +754,7 @@ def main(argv=None):
         flags = 0
         if " " in t:
             flags |= 16
-        kc, ac = (int(x) for x in gcount[:, j])
+        src = [int(x) for x in gcount[:, j]]
         tokd = None
         if tok:
             enc = tok.encode(" " + t, add_special_tokens=False)
@@ -775,7 +784,7 @@ def main(argv=None):
         ex = pick_examples(t, rows, recs, flt)
         det = {
             "m": method_list.index(methods[j]) if methods[j] in method_list else len(method_list) - 1,
-            "s": [kc, ac],
+            "s": src,
             "e": [recs[i]["text"] for i in ex],
             "nb": neighbours.get(j, []),
         }
@@ -797,7 +806,9 @@ def main(argv=None):
                                                                "n": leaf_counts[f"{top}/{leaf}"]} for leaf in ls]}
                                          for top, ls in tops.items()]})
     meta = {
+        "model": args.model,
         "built": time.strftime("%Y-%m-%d"),
+        "groups": [GROUP_LABELS[g] for g in gnames],
         "leaves": leaf_list,
         "tree": tree,
         "methods": method_list,

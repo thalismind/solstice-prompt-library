@@ -23,9 +23,12 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
 <header>
   <div>
     <h1>Solstice Prompt Library</h1>
-    <p class="lede">The words and concepts in the training captions of <a href="https://huggingface.co/ThalisAI/solstice-62m-pixel-art">Solstice 62M</a> (the current training set, the build after the beta), sorted into categories. Search it to find the words the model knows, and paste a prompt into the checker to see how it tokenizes and which of its words appear in the captions.</p>
+    <p class="lede">The words and concepts in the training captions of <a href="https://huggingface.co/ThalisAI/solstice-62m-pixel-art">Solstice 62M</a> <span id="modelName"></span>, sorted into categories. Search it to find the words the model knows, and paste a prompt into the checker to see how it tokenizes and which of its words appear in the captions.</p>
   </div>
-  <button type="button" class="btn" id="theme">Theme: auto</button>
+  <div class="hctl">
+    <label class="ctl"><span>Model</span><select id="model" aria-label="Model release whose captions to show"></select></label>
+    <button type="button" class="btn" id="theme">Theme: auto</button>
+  </div>
 </header>
 
 <div class="tabs" role="tablist" aria-label="Views">
@@ -53,6 +56,7 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
       </div>
       <p class="sr" id="qHelp">Type to search. Matches whole words, prefixes, then close spellings. Press Enter to open the first result, Escape to clear.</p>
       <div class="chipsel" id="filt"></div>
+      <progress id="loadBar" class="loadbar" max="1" value="0" aria-label="Loading the library"></progress>
       <div class="status" id="libStatus" role="status" aria-live="polite">Loading the library…</div>
       <ul class="results" id="results" aria-label="Entries"></ul>
       <div class="more" id="moreBox" hidden><button type="button" class="btn" id="more">Show more</button><span class="note" id="moreNote" style="margin:0"></span></div>

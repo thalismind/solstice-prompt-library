@@ -253,7 +253,7 @@ airlock door	Places/Building parts	llm
 airman	People/Roles & professions	wordnet
 airplane	Vehicles/Aircraft & spacecraft	llm
 airport	Look/Other descriptors	llm
-airport fire	Vehicles/Land vehicles	llm
+airport fire		drop
 airport fire truck	Vehicles/Land vehicles	llm
 airport shuttle bus	Vehicles/Land vehicles	llm
 airport stairs	Vehicles/Land vehicles	llm
@@ -371,7 +371,7 @@ amazon	People/Roles & professions	wordnet
 amazonite	Nature & sky/Rocks & minerals	llm
 amber beacon		drop
 amber beer		drop
-amber drink	Food & drink/Drinks	llm
+amber drink		drop
 amber honey		drop
 amber resin		drop
 amber syrup		drop
@@ -716,7 +716,7 @@ armored car	Vehicles/Land vehicles	wordnet
 armour	Objects/Armour & shields	llm
 armour-like	Look/Other descriptors	llm
 armoured	Look/Other descriptors	llm
-armoured ant	Animals/Insects & bugs	llm
+armoured ant		drop
 armoured assault		drop
 armoured cash		drop
 armoured commando		drop
@@ -1587,7 +1587,7 @@ bearded pirate		drop
 bearded priest		drop
 bearded sultan		drop
 bearded town		drop
-bearded viking	People/Roles & professions	llm
+bearded viking		drop
 bearded warrior		drop
 bearer	People/Roles & professions	wordnet
 bearing	Parts & details/Parts & details	llm
@@ -1766,7 +1766,7 @@ berry-filled	Look/Pattern & texture	llm
 berry-topped	Look/Shape & form	llm
 berserk	People/Roles & professions	wordnet
 berserker	People/Fantasy folk & classes	llm
-berserker man	People/Roles & professions	llm
+berserker man		drop
 beryl	Nature & sky/Rocks & minerals	wordnet
 besan	Food & drink/Ingredients & pantry	llm
 beshbarmak	Food & drink/Dishes & meals	llm
@@ -2102,7 +2102,7 @@ black-spotted ladybug		drop
 black-spotted white ermine		drop
 black-stained	Colour/Colour compounds	llm
 black-stained wood		drop
-black-stained wooden	Look/Material	llm
+black-stained wooden		drop
 black-starred	Colour/Colour compounds	rule
 black-strapped	Colour/Colour compounds	rule
 black-streaked	Colour/Colour compounds	rule
@@ -2142,7 +2142,7 @@ blade-guard	Objects/Weapons	llm
 blade-like	Look/Shape & form	llm
 blade-shaped	Look/Shape & form	rule
 bladed	Look/Shape & form	llm
-blank eyeless	People/Body & appearance	llm
+blank eyeless		drop
 blanket	Objects/Furniture & household	llm
 blanket draped		drop
 blast	Nature & sky/Elements & effects	llm
@@ -2211,7 +2211,7 @@ blonde braid	People/Hair & facial hair	llm
 blonde elf		drop
 blonde fairy		drop
 blonde pigtails	People/Hair & facial hair	llm
-blonde ponytail	People/Hair & facial hair	llm
+blonde ponytail		drop
 blonde ponytailed	People/Hair & facial hair	llm
 blonde shieldmaiden		drop
 blonde valkyrie		drop
@@ -2888,7 +2888,7 @@ boxing	Objects/Toys, games & sports	llm
 boxing glove	Objects/Toys, games & sports	llm
 boxty	Food & drink/Dishes & meals	llm
 boxwood	Look/Material	wordnet
-boxy body	Look/Shape & form	llm
+boxy body		drop
 boxy cab		drop
 boxy hull		drop
 boy	People/Body & appearance	llm
@@ -2969,13 +2969,13 @@ brass clockwork		drop
 brass compass		drop
 brass diving		drop
 brass fitting		drop
-brass gear	Parts & details/Parts & details	llm
+brass gear		drop
 brass goggles		drop
 brass magnifying		drop
 brass mechanical		drop
 brass oil		drop
 brass receiver		drop
-brass rivet	Parts & details/Parts & details	llm
+brass rivet		drop
 brass spiral-patterned		drop
 brass spyglass		drop
 brass steampunk		drop
@@ -3340,7 +3340,7 @@ brown-haired dj		drop
 brown-haired hero		drop
 brown-haired huntress		drop
 brown-haired maid		drop
-brown-haired man	People/Body & appearance	llm
+brown-haired man		drop
 brown-haired paramedic		drop
 brown-haired pianist		drop
 brown-haired prince		drop
@@ -3554,7 +3554,7 @@ bulb-ended	Look/Shape & form	llm
 bulb-headed	Look/Shape & form	llm
 bulb-shaped	Look/Shape & form	llm
 bulb-tipped	Look/Shape & form	llm
-bulbous head	Look/Shape & form	llm
+bulbous head		drop
 bulbous pale parasite		drop
 bulge	Look/Shape & form	llm
 bulging	Look/Shape & form	llm
@@ -4167,7 +4167,7 @@ carve	Composition/Pose & action	wordnet
 carved detail		drop
 carved glyph		drop
 carved lintel		drop
-carved pillar	Places/Building parts	llm
+carved pillar		drop
 carved pumpkin	Objects/Holidays & festivals	llm
 carved relief		drop
 carved rune		drop
@@ -4360,7 +4360,7 @@ central processor		drop
 central ridge		drop
 central screw		drop
 central staircase		drop
-central tower	Places/Building parts	llm
+central tower		drop
 central vein		drop
 centrally	Composition/Position & layout	llm
 centre boss	Parts & details/Parts & details	llm
@@ -4382,7 +4382,7 @@ ceramic jug		drop
 ceramic money		drop
 ceramic mug		drop
 ceramic pitcher		drop
-ceramic pot	Objects/Containers & storage	llm
+ceramic pot		drop
 ceramic teacup		drop
 ceramic teapot		drop
 ceramic vase		drop
@@ -4832,7 +4832,7 @@ chrome engine		drop
 chrome exhaust		drop
 chrome grille		drop
 chrome part		drop
-chrome trim	Vehicles/Vehicle parts	llm
+chrome trim		drop
 chrome-rimmed	Look/Material	llm
 chrysalis	Animals/Insects & bugs	llm
 chrysanthemum	Plants/Flowers	llm
@@ -5125,7 +5125,7 @@ closure	Parts & details/Parts & details	llm
 cloth banner		drop
 cloth draped		drop
 cloth hammock		drop
-cloth lining	Parts & details/Parts & details	llm
+cloth lining		drop
 cloth sack		drop
 cloth sling		drop
 cloth streamer		drop
@@ -6554,7 +6554,7 @@ curve bulging		drop
 curved handset		drop
 curved rocker		drop
 curved single-edged		drop
-curved spout	Parts & details/Parts & details	llm
+curved spout		drop
 curved-blade	Look/Shape & form	llm
 curved-bladed	Objects/Weapons	llm
 curved-frame	Look/Shape & form	llm
@@ -6600,7 +6600,7 @@ cut-paper	Look/Material	wordnet
 cut-pattern	Look/Pattern & texture	llm
 cut-up	People/Roles & professions	wordnet
 cutaway	Composition/View	llm
-cute face	Look/Mood & expression	llm
+cute face		drop
 cute monster		drop
 cute smiling		drop
 cuticle	Animals/Animal parts	wordnet
@@ -7026,7 +7026,7 @@ deep-throating	Colour/Colour compounds	rule
 deep-tread	Colour/Colour compounds	rule
 deeper	Look/Other descriptors	llm
 deeply	Objects/Other objects	manual
-deeply curved	Look/Shape & form	llm
+deeply curved		drop
 deer	Animals/Mammals	llm
 deer antler	Animals/Animal parts	llm
 deer-faced	Look/Other descriptors	llm
@@ -7209,7 +7209,7 @@ dial telephone	Objects/Electronics & machines	wordnet
 dial-up	Look/Other descriptors	llm
 diamond	Objects/Jewellery & gems	llm
 diamond boss	Objects/Armour & shields	llm
-diamond emblem	Symbols & UI/Icons, symbols & UI	llm
+diamond emblem		drop
 diamond kite	Objects/Toys, games & sports	llm
 diamond lattice	Look/Pattern & texture	llm
 diamond motif	Look/Pattern & texture	llm
@@ -7330,7 +7330,7 @@ dirty beige	Colour/Colour compounds	llm
 dis		drop
 disabled	Look/Other descriptors	wordnet
 disc player	Objects/Electronics & machines	llm
-disc pommel	Parts & details/Parts & details	llm
+disc pommel		drop
 disc-shaped	Look/Shape & form	llm
 disc-shaped alien mothership		drop
 discharge	Look/Other descriptors	wordnet
@@ -7699,7 +7699,7 @@ drawn-string	Parts & details/Parts & details	llm
 drawstring	Parts & details/Parts & details	llm
 drawstring pouch	Clothing/Accessories & bags	llm
 drawstring sack	Objects/Containers & storage	llm
-drawstring tied	Look/Other descriptors	llm
+drawstring tied		drop
 dreadlock	People/Hair & facial hair	llm
 dreadlock-like	Look/Shape & form	rule
 dreadlocked	People/Hair & facial hair	llm
@@ -7755,7 +7755,7 @@ drinking horn	Objects/Kitchen & tableware	llm
 drinking straw	Objects/Kitchen & tableware	llm
 drinking tea	Composition/Pose & action	llm
 drip	Nature & sky/Elements & effects	llm
-drip running	Composition/Pose & action	llm
+drip running		drop
 drip-frosted	Food & drink/Bread, baking & sweets	llm
 drip-like	Look/Shape & form	rule
 drip-marked	Look/Pattern & texture	llm
@@ -7987,7 +7987,7 @@ dwarf-like	Look/Shape & form	rule
 dwarven axe		drop
 dwarven forge		drop
 dwarven war		drop
-dwarven war hammer	Objects/Weapons	llm
+dwarven war hammer		drop
 dweller	People/Roles & professions	wordnet
 dwelling	Places/Buildings & structures	llm
 dybbuk	Creatures/Undead & spirits	llm
@@ -8003,7 +8003,7 @@ e	Food & drink/Dishes & meals	wordnet
 e-reader	Objects/Electronics & machines	llm
 e-scooter	Vehicles/Watercraft	wordnet
 eagle	Animals/Birds	llm
-eagle emblem	Symbols & UI/Icons, symbols & UI	llm
+eagle emblem		drop
 eagle head	Animals/Animal parts	llm
 eagle-head	Look/Shape & form	llm
 eagle-headed	Look/Other descriptors	llm
@@ -8090,7 +8090,7 @@ eel-like	Look/Shape & form	llm
 eel-shaped	Look/Shape & form	rule
 eelgrass	Plants/Plants, herbs & grasses	wordnet
 effect	Objects/Other objects	manual
-effect mark	Nature & sky/Elements & effects	llm
+effect mark		drop
 effect01		drop
 effect02		drop
 effect03		drop
@@ -8237,10 +8237,10 @@ elm tree	Plants/Trees & shrubs	llm
 elote	Food & drink/Dishes & meals	llm
 else	Grammar/Function words	llm
 elven archer	People/Fantasy folk & classes	llm
-elven armour	Objects/Armour & shields	llm
+elven armour		drop
 elven bow		drop
 elven ship		drop
-elven sword	Objects/Weapons	llm
+elven sword		drop
 elven warrior	People/Fantasy folk & classes	llm
 ema		drop
 embankment	Places/Buildings & structures	wordnet
@@ -8256,7 +8256,7 @@ embrace	Look/Other descriptors	wordnet
 embracing	Composition/Pose & action	llm
 embroidered barong		drop
 embroidered blouse		drop
-embroidered coat	Clothing/Clothing	llm
+embroidered coat		drop
 embroidered gown		drop
 embroidered kaftan		drop
 embroidery	Look/Pattern & texture	llm
@@ -8282,7 +8282,7 @@ emperor penguin	Animals/Birds	llm
 empire	Places/Landscape & terrain	wordnet
 empire-waist	Clothing/Clothing	llm
 empress	People/Roles & professions	llm
-empty hood	Clothing/Headwear	llm
+empty hood		drop
 empty seat		drop
 empty suit		drop
 empty-looking	Look/Other descriptors	llm
@@ -8519,7 +8519,7 @@ eyedropper	Objects/Medical & science	llm
 eyeglasses	Clothing/Accessories & bags	llm
 eyehole	Parts & details/Parts & details	llm
 eyeless	Look/Other descriptors	llm
-eyeless face	People/Body & appearance	llm
+eyeless face		drop
 eyelet	Parts & details/Parts & details	llm
 eyelid	Animals/Animal parts	llm
 eyepatch	Clothing/Accessories & bags	llm
@@ -8730,7 +8730,7 @@ feather-shaped	Look/Shape & form	llm
 feather-tailed	Look/Other descriptors	llm
 feathered carnival		drop
 feathered headdress		drop
-feathered hoof	Animals/Animal parts	llm
+feathered hoof		drop
 feathered serpent		drop
 feathered streamer		drop
 feathered tricorn		drop
@@ -9046,7 +9046,7 @@ fitting	Parts & details/Parts & details	llm
 fittonia	Plants/Plants, herbs & grasses	llm
 five digit		drop
 five finger	People/Body & appearance	llm
-five petal	Plants/Plant parts	llm
+five petal		drop
 five point		drop
 five-armed	Composition/Count & quantity	rule
 five-bar	Composition/Count & quantity	rule
@@ -9135,12 +9135,12 @@ flamenco dancer	People/Roles & professions	llm
 flamenco dress	Clothing/Clothing	llm
 flamethrower	Objects/Weapons	llm
 flamethrower with a fuel		drop
-flaming axe	Objects/Weapons	llm
+flaming axe		drop
 flaming jack-o		drop
 flaming jetpack		drop
 flaming mace		drop
 flaming meteor		drop
-flaming spear	Objects/Weapons	llm
+flaming spear		drop
 flaming sword		drop
 flaming torch		drop
 flamingo	Animals/Birds	llm
@@ -9164,7 +9164,7 @@ flare bursting		drop
 flare gun	Objects/Weapons	llm
 flare pistol	Objects/Weapons	llm
 flared bell		drop
-flared rim	Parts & details/Parts & details	llm
+flared rim		drop
 flared skirt		drop
 flaring	Look/Shape & form	llm
 flash	Parts & details/Parts & details	llm
@@ -9379,7 +9379,7 @@ flowerlike	Look/Shape & form	llm
 flowerpot	Objects/Containers & storage	llm
 flowery	Look/Pattern & texture	llm
 flowing	Look/Other descriptors	llm
-flowing fin	Animals/Animal parts	llm
+flowing fin		drop
 flowing mane		drop
 flowy	Look/Other descriptors	llm
 flue	Places/Buildings & structures	wordnet
@@ -9570,7 +9570,7 @@ forequarters	Food & drink/Ingredients & pantry	wordnet
 foresail	Look/Material	wordnet
 foreshortened	Look/Other descriptors	wordnet
 forest	Places/Landscape & terrain	llm
-forest cake	Food & drink/Bread, baking & sweets	llm
+forest cake		drop
 forest dragon		drop
 forest island	Places/Landscape & terrain	llm
 forest spirit	Creatures/Undead & spirits	llm
@@ -9643,7 +9643,7 @@ fountain grass	Plants/Plants, herbs & grasses	llm
 fountain pen	Objects/Books, stationery & office	llm
 fountain-style	Look/Style, era & culture	rule
 four finger	People/Body & appearance	llm
-four flipper	Animals/Animal parts	llm
+four flipper		drop
 four knuckle	People/Body & appearance	llm
 four leg	Animals/Animal parts	llm
 four mandible		drop
@@ -9875,9 +9875,9 @@ frontal	Look/Other descriptors	wordnet
 frontier	Look/Style, era & culture	llm
 frontiersman	People/Roles & professions	wordnet
 frost	Nature & sky/Sky, space & weather	llm
-frost axe	Objects/Weapons	llm
+frost axe		drop
 frost longsword		drop
-frost potion	Objects/Magic & alchemy	llm
+frost potion		drop
 frost wand	Objects/Magic & alchemy	llm
 frost wolf		drop
 frost-blue	Colour/Colour compounds	llm
@@ -10202,7 +10202,7 @@ gazelle	Animals/Mammals	llm
 gazing	Composition/Pose & action	wordnet
 gazpacho	Food & drink/Dishes & meals	llm
 gear	Parts & details/Parts & details	llm
-gear emblem	Symbols & UI/Icons, symbols & UI	llm
+gear emblem		drop
 gear joint	Parts & details/Parts & details	llm
 gear shift	Vehicles/Vehicle parts	llm
 gear train	Objects/Electronics & machines	llm
@@ -10233,7 +10233,7 @@ gelatinous	Look/Other descriptors	wordnet
 gelato	Food & drink/Bread, baking & sweets	llm
 gele	Clothing/Headwear	llm
 gem	Objects/Jewellery & gems	llm
-gem inlay	Look/Pattern & texture	llm
+gem inlay		drop
 gem set	Parts & details/Parts & details	llm
 gem-like	Look/Shape & form	llm
 gem-set	Look/Pattern & texture	llm
@@ -10305,9 +10305,9 @@ gi	Clothing/Clothing	llm
 giant anteater	Animals/Mammals	llm
 giant ape		drop
 giant clam	Animals/Fish & sea life	llm
-giant crab	Animals/Fish & sea life	llm
+giant crab		drop
 giant crossbow		drop
-giant lizard	Creatures/Monsters & mythic beasts	llm
+giant lizard		drop
 giant mosquito		drop
 giant otter	Animals/Mammals	llm
 giant panda	Animals/Mammals	llm
@@ -10445,7 +10445,7 @@ glitch	Look/Pattern & texture	llm
 glitchy	Look/Pattern & texture	llm
 glitter	Look/Light & finish	llm
 glittering snow globe	Objects/Holidays & festivals|Objects/Other objects	llm
-glittery pink	Look/Light & finish	llm
+glittery pink		drop
 glob	Creatures/Slimes, elementals & constructs	llm
 globe	Objects/Other objects	llm
 globe thistle	Plants/Flowers	llm
@@ -10455,7 +10455,7 @@ glockenspiel-like	Look/Shape & form	rule
 gloom	Look/Mood & expression	wordnet
 glory	Objects/Other objects	manual
 glossy dome-shaped		drop
-glossy sheen	Look/Light & finish	llm
+glossy sheen		drop
 glossy shine		drop
 glossy translucent		drop
 glove	Clothing/Accessories & bags	llm
@@ -10467,7 +10467,7 @@ glove-shaped	Look/Shape & form	rule
 gloved	Look/Other descriptors	llm
 gloved fist	Composition/Pose & action|Clothing/Clothing	llm
 gloved hand	Clothing/Clothing|People/Body & appearance	llm
-glow underneath	Look/Light & finish	llm
+glow underneath		drop
 glow-in-the-dark	Look/Light & finish	llm
 glow-stick	Objects/Lighting & fire	llm
 glowering	Composition/Pose & action	wordnet
@@ -10573,14 +10573,14 @@ gold and teal	Colour/Colour compounds	llm
 gold and white	Colour/Colour compounds	llm
 gold and yellow	Colour/Colour compounds	llm
 gold brocade		drop
-gold buckle	Parts & details/Parts & details	llm
-gold clasp	Parts & details/Parts & details	llm
+gold buckle		drop
+gold clasp		drop
 gold coin		drop
 gold crown		drop
 gold earring		drop
 gold epaulette		drop
-gold halo	Parts & details/Parts & details	llm
-gold lock	Objects/Treasure, money & keys	llm
+gold halo		drop
+gold lock		drop
 gold monocle		drop
 gold trim		drop
 gold-accented	Colour/Colour compounds	rule
@@ -10817,7 +10817,7 @@ gold-topped	Colour/Colour compounds	llm
 gold-topped cane		drop
 gold-topped staff		drop
 gold-trimmed	Colour/Colour compounds	llm
-gold-trimmed robe	Clothing/Clothing	llm
+gold-trimmed robe		drop
 gold-trimmed v-neck		drop
 gold-visor	Colour/Colour compounds	rule
 gold-visor helmet		drop
@@ -10830,17 +10830,17 @@ gold-yellow ink		drop
 golden breaded		drop
 golden ceremonial		drop
 golden crust		drop
-golden finial	Parts & details/Parts & details	llm
+golden finial		drop
 golden fish-shaped		drop
 golden flaky		drop
 golden fried		drop
-golden fry	Food & drink/Dishes & meals	llm
+golden fry		drop
 golden harp		drop
 golden rayed		drop
 golden retriever	Animals/Mammals	llm
 golden sarcophagus		drop
-golden sceptre	Objects/Treasure, money & keys	llm
-golden trident	Objects/Weapons	llm
+golden sceptre		drop
+golden trident		drop
 golden wheat		drop
 golden-bearded	People/Hair & facial hair	rule
 golden-beige	Colour/Colour compounds	rule
@@ -11471,7 +11471,7 @@ grey-green mould		drop
 grey-green mutant		drop
 grey-green postage		drop
 grey-green sage		drop
-grey-green screen	Parts & details/Parts & details	llm
+grey-green screen		drop
 grey-green sweatshirt		drop
 grey-green triceratops		drop
 grey-green troll		drop
@@ -11490,7 +11490,7 @@ grey-haired revenant		drop
 grey-haired scientist		drop
 grey-haired undertaker		drop
 grey-haired waiter		drop
-grey-haired woman	People/Hair & facial hair	llm
+grey-haired woman		drop
 grey-handled	Colour/Colour compounds	rule
 grey-headed	Colour/Colour compounds	rule
 grey-headed pin		drop
@@ -11606,7 +11606,7 @@ griffin	Creatures/Monsters & mythic beasts	llm
 griffin-like	Look/Shape & form	rule
 griffon	Creatures/Monsters & mythic beasts	wordnet
 grill	Objects/Electronics & machines	llm
-grill line	Look/Pattern & texture	llm
+grill line		drop
 grill mark	Look/Pattern & texture	llm
 grill-like	Look/Shape & form	rule
 grill-marked	Look/Pattern & texture	llm
@@ -11836,7 +11836,7 @@ hairline	People/Hair & facial hair	llm
 hairnet	Look/Material	wordnet
 hairpiece	Clothing/Accessories & bags|People/Hair & facial hair	llm
 hairpin	Clothing/Accessories & bags	llm
-hairy leg	Animals/Animal parts	llm
+hairy leg		drop
 hairy spider		drop
 haka	Composition/Pose & action	llm
 hakama	Clothing/Clothing	llm
@@ -12252,7 +12252,7 @@ heart-patterned	Look/Pattern & texture	rule
 heart-print	Look/Pattern & texture	llm
 heart-shaped lollipop		drop
 heart-shaped padlock		drop
-heart-shaped stopper	Parts & details/Parts & details	llm
+heart-shaped stopper		drop
 heart-shaped sunglasses		drop
 heart-tipped	Look/Shape & form	llm
 heart-topped	Look/Shape & form	llm
@@ -12634,7 +12634,7 @@ hood-back	Clothing/Headwear	llm
 hood-like	Look/Shape & form	rule
 hood-shaped	Look/Shape & form	rule
 hooded	Look/Other descriptors	llm
-hooded archer	People/Roles & professions	llm
+hooded archer		drop
 hooded cloak	Clothing/Clothing	llm
 hooded figure		drop
 hooded raincoat	Clothing/Clothing	llm
@@ -12698,7 +12698,7 @@ horned beast		drop
 horned demon		drop
 horned helm		drop
 horned helmet		drop
-horned monster	Creatures/Monsters & mythic beasts	llm
+horned monster		drop
 horned viking		drop
 horned-hood	Clothing/Headwear	llm
 horned-roof	Places/Building parts	llm
@@ -12760,7 +12760,7 @@ hot glue		drop
 hot red	Colour/Shades & tones	llm
 hot spring	Places/Landscape & terrain	llm
 hot toddy	Food & drink/Drinks	llm
-hot water	Objects/Containers & storage	llm
+hot water		drop
 hot weather		drop
 hot-shoe	Colour/Colour compounds	rule
 hotel	Places/Buildings & structures	llm
@@ -13235,13 +13235,13 @@ iron cannon		drop
 iron cannonball		drop
 iron cauldron		drop
 iron chandelier		drop
-iron fence	Places/Street & outdoor	llm
+iron fence		drop
 iron flail		drop
 iron hinge		drop
 iron hoop		drop
 iron key		drop
 iron maiden	Objects/Other objects	llm
-iron nail	Objects/Tools & hardware	llm
+iron nail		drop
 iron ore	Nature & sky/Rocks & minerals	llm
 iron pickaxe		drop
 iron portcullis		drop
@@ -13284,8 +13284,8 @@ item	Objects/Other objects	manual
 iv	Objects/Medical & science	llm
 iv drip	Objects/Medical & science	llm
 ivory domino		drop
-ivory domino tile	Objects/Toys, games & sports	llm
-ivory grip	Parts & details/Parts & details	llm
+ivory domino tile		drop
+ivory grip		drop
 ivory mammoth		drop
 ivory six-sided		drop
 ivory skeleton		drop
@@ -13336,11 +13336,11 @@ jackrabbit	Animals/Mammals	wordnet
 jade bangle		drop
 jade-green	Colour/Colour compounds	rule
 jaffa	Places/Landscape & terrain	wordnet
-jagged broken	Look/Condition & age	llm
+jagged broken		drop
 jagged crack		drop
 jagged crystal-like		drop
-jagged spike	Parts & details/Parts & details	llm
-jagged tooth	Animals/Animal parts	llm
+jagged spike		drop
+jagged tooth		drop
 jagged-edged	Look/Shape & form	llm
 jagged-maned	Animals/Animal parts	llm
 jagged-toothed	Look/Shape & form	llm
@@ -13448,7 +13448,7 @@ jewelled	Look/Other descriptors	llm
 jewelled gown		drop
 jewelled headdress		drop
 jewelled magic		drop
-jewelled magic gauntlet	Objects/Magic & alchemy	llm
+jewelled magic gauntlet		drop
 jewelled turban		drop
 jeweller	People/Roles & professions	llm
 jewellery	Objects/Jewellery & gems	llm
@@ -14023,7 +14023,7 @@ lacquer bowl		drop
 lacquer box		drop
 lacquered samurai		drop
 lacquered scabbard		drop
-lacquered shaft	Parts & details/Parts & details	llm
+lacquered shaft		drop
 lacrosse	Objects/Toys, games & sports	llm
 lacrosse ball	Objects/Toys, games & sports	llm
 lacrosse stick	Objects/Toys, games & sports	llm
@@ -14136,7 +14136,7 @@ larb	Food & drink/Dishes & meals	llm
 larch	Plants/Trees & shrubs	llm
 larch tree	Plants/Trees & shrubs	wordnet
 lardons	Food & drink/Ingredients & pantry	llm
-large afro	People/Hair & facial hair	llm
+large afro		drop
 large-checked	Look/Pattern & texture	rule
 large-eared	Animals/Animal parts	llm
 large-faced	Look/Size & proportion	llm
@@ -14275,7 +14275,7 @@ lawyer	People/Roles & professions	wordnet
 layer	Look/Other descriptors	llm
 layer cake	Food & drink/Bread, baking & sweets	llm
 layered beaded		drop
-layered branch	Plants/Plant parts	llm
+layered branch		drop
 layered cake	Food & drink/Bread, baking & sweets	llm
 layered indigo		drop
 layered petal		drop
@@ -14350,17 +14350,17 @@ leap	Composition/Pose & action	llm
 leash	Objects/Other objects	llm
 leashed	Look/Other descriptors	wordnet
 leather apron		drop
-leather armour	Objects/Armour & shields	llm
+leather armour		drop
 leather aviator		drop
 leather bandolier		drop
-leather boot	Clothing/Footwear	llm
+leather boot		drop
 leather bracer		drop
 leather briefcase		drop
 leather brogue		drop
 leather bullwhip		drop
 leather chaps		drop
 leather couch		drop
-leather hide	Look/Material	llm
+leather hide		drop
 leather holster		drop
 leather jacket		drop
 leather jerkin		drop
@@ -14368,7 +14368,7 @@ leather lace-up		drop
 leather lederhosen		drop
 leather loot		drop
 leather oxford		drop
-leather pouch	Objects/Containers & storage	llm
+leather pouch		drop
 leather quiver		drop
 leather saddlebag		drop
 leather satchel		drop
@@ -14603,13 +14603,13 @@ lighter facet		drop
 lighter gold	Colour/Shades & tones	llm
 lighter green	Colour/Shades & tones	llm
 lighter grey	Colour/Shades & tones	llm
-lighter highlight	Look/Light & finish	llm
+lighter highlight		drop
 lighter lilac	Colour/Shades & tones	llm
 lighter orange	Colour/Shades & tones	llm
 lighter pink	Colour/Shades & tones	llm
 lighter purple	Colour/Shades & tones	llm
 lighter red	Colour/Shades & tones	llm
-lighter shine	Look/Light & finish	llm
+lighter shine		drop
 lighter tan	Colour/Shades & tones	llm
 lighter teal	Colour/Shades & tones	llm
 lighter yellow	Colour/Shades & tones	llm
@@ -15040,7 +15040,7 @@ low-spread	Look/Shape & form	llm
 low-visored	Clothing/Headwear	llm
 lowboy	Objects/Furniture & household	wordnet
 lower half		drop
-lower shelf	Parts & details/Parts & details	llm
+lower shelf		drop
 lower-back	People/Body & appearance	llm
 lower-center	Places/Landscape & terrain	wordnet
 lower-face	People/Body & appearance	llm
@@ -15186,13 +15186,13 @@ magenta-striped	Colour/Colour compounds	rule
 maggot	Animals/Insects & bugs	llm
 maggot pile	Animals/Insects & bugs	llm
 magic	Look/Other descriptors	llm
-magic arrow	Objects/Weapons	llm
+magic arrow		drop
 magic barrier	Objects/Magic & alchemy|Nature & sky/Elements & effects	llm
 magic bolt	Nature & sky/Elements & effects	llm
 magic carpet	Objects/Magic & alchemy	llm
 magic circle	Symbols & UI/Icons, symbols & UI	llm
-magic dagger	Objects/Weapons|Objects/Magic & alchemy	llm
-magic gauntlet	Objects/Magic & alchemy	llm
+magic dagger		drop
+magic gauntlet		drop
 magic mirror	Objects/Magic & alchemy	llm
 magic missile	Objects/Magic & alchemy	llm
 magic quill	Objects/Magic & alchemy|Objects/Books, stationery & office	llm
@@ -15800,7 +15800,7 @@ messenger bag	Clothing/Accessories & bags	llm
 messer	Objects/Weapons	llm
 messy	Look/Condition & age	llm
 messy auburn		drop
-messy orange	People/Hair & facial hair	llm
+messy orange		drop
 metal casing		drop
 metal cowbell		drop
 metal detector	Objects/Electronics & machines	llm
@@ -15812,7 +15812,7 @@ metal prosthetic	People/Body & appearance	llm
 metal scissor		drop
 metal sentinel	Creatures/Aliens & robots	llm
 metal shutter		drop
-metal spring	Parts & details/Parts & details	llm
+metal spring		drop
 metal tinderbox		drop
 metal-banded	Look/Pattern & texture	rule
 metal-bound	Look/Material	llm
@@ -16251,7 +16251,7 @@ moss-spotted	Look/Pattern & texture	rule
 moss-tipped	Colour/Colour compounds|Plants/Fungi	llm
 moss-topped	Look/Other descriptors	llm
 moss-trimmed	Look/Condition & age	llm
-mossy beast	Creatures/Monsters & mythic beasts	llm
+mossy beast		drop
 mossy stone		drop
 mossy-shelled	Look/Other descriptors	llm
 mostly	Look/Other descriptors	llm
@@ -16584,7 +16584,7 @@ napoleonic	Look/Style, era & culture	llm
 nappy	Clothing/Clothing	wordnet
 narcissus	Plants/Plants, herbs & grasses	wordnet
 narrow neck	Parts & details/Parts & details	llm
-narrow waist	People/Body & appearance	llm
+narrow waist		drop
 narrow-barreled	Look/Shape & form	llm
 narrow-bladed	Objects/Weapons	llm
 narrow-brimmed	Clothing/Headwear	llm
@@ -17102,7 +17102,7 @@ okra	Food & drink/Vegetables	llm
 okra plant	Plants/Plants, herbs & grasses	wordnet
 okroshka	Food & drink/Dishes & meals	llm
 old dark-skinned		drop
-old dusty	Look/Condition & age	llm
+old dusty		drop
 old fisherman		drop
 old grey-bearded		drop
 old grey-haired		drop
@@ -17111,7 +17111,7 @@ old ronin		drop
 old west	Look/Style, era & culture	llm
 old white-bearded		drop
 old wizard		drop
-old woman herbalist	People/Roles & professions	llm
+old woman herbalist		drop
 old worn		drop
 old yellowed		drop
 old-fashioned	Look/Style, era & culture	llm
@@ -17120,7 +17120,7 @@ older fair-skinned		drop
 older heavyset		drop
 older lanky		drop
 older man	People/Body & appearance	llm
-older woman	People/Body & appearance	llm
+older woman		drop
 oleander	Plants/Flowers	llm
 olingo	Animals/Mammals	llm
 olive alligator		drop
@@ -17613,7 +17613,7 @@ outward-tilted	Look/Shape & form	llm
 outward-tilting	Look/Shape & form	llm
 outward-turned	Look/Shape & form	llm
 oval brooch		drop
-oval hide	Look/Shape & form	llm
+oval hide		drop
 oval locket		drop
 oval mirror		drop
 oval portal		drop
@@ -18206,7 +18206,7 @@ patrol robot		drop
 pattern-welded	Look/Pattern & texture	llm
 pattern-welded steel		drop
 patterned dashiki		drop
-patterned hem	Parts & details/Parts & details	llm
+patterned hem		drop
 patterned kimono		drop
 patterned rug		drop
 patterned sarong		drop
@@ -18460,7 +18460,7 @@ perfect	Look/Other descriptors	wordnet
 perfectly	Grammar/Function words	llm
 perforated	Look/Pattern & texture	llm
 perforated edge		drop
-perforated lid	Parts & details/Parts & details	llm
+perforated lid		drop
 perforation	Look/Pattern & texture	llm
 performer	People/Roles & professions	wordnet
 performing	Composition/Pose & action	llm
@@ -18741,7 +18741,7 @@ pink and violet	Colour/Colour compounds	llm
 pink and yellow	Colour/Colour compounds	llm
 pink bob	People/Hair & facial hair	llm
 pink bubblegum		drop
-pink cheek	People/Body & appearance	llm
+pink cheek		drop
 pink eraser		drop
 pink flamingo	Animals/Birds	llm
 pink hoop-skirt		drop
@@ -19114,7 +19114,7 @@ plasma torch	Objects/Tools & hardware	llm
 plaster house		drop
 plastic clothespin		drop
 plastic detergent		drop
-plastic hoop	Objects/Toys, games & sports	llm
+plastic hoop		drop
 plastic laundry		drop
 plastic lint		drop
 plastic mop		drop
@@ -19222,7 +19222,7 @@ plus-like	Look/Shape & form	rule
 plus-shaped	Look/Shape & form	llm
 plus-size	People/Body & appearance	llm
 plus-size red-skinned		drop
-plus-size woman	People/Body & appearance	llm
+plus-size woman		drop
 plus-sized	People/Body & appearance	llm
 plush	Objects/Toys, games & sports	llm
 plush bunny		drop
@@ -19874,7 +19874,7 @@ purple aubergine		drop
 purple bat		drop
 purple blackberry		drop
 purple bustle		drop
-purple eggplant	Food & drink/Vegetables	llm
+purple eggplant		drop
 purple grape		drop
 purple seashell		drop
 purple shadow		drop
@@ -20223,7 +20223,7 @@ rainbow lorikeet	Animals/Birds	wordnet
 rainbow pinwheel		drop
 rainbow prism		drop
 rainbow propeller		drop
-rainbow sheen	Look/Light & finish	llm
+rainbow sheen		drop
 rainbow soap		drop
 rainbow sprinkles		drop
 rainbow tie-dye		drop
@@ -20305,7 +20305,7 @@ rainstick	Objects/Music	llm
 rainwater	Look/Material	wordnet
 rainwear	Clothing/Clothing	llm
 rainy	Look/Other descriptors	wordnet
-raised claw	Composition/Pose & action	llm
+raised claw		drop
 raised-boss	Parts & details/Parts & details	llm
 raised-collar	Clothing/Clothing	llm
 raised-lid	Composition/Pose & action	llm
@@ -20716,7 +20716,7 @@ red-haired scribe		drop
 red-haired singer		drop
 red-haired starship		drop
 red-haired warlord		drop
-red-haired woman	People/Hair & facial hair	llm
+red-haired woman		drop
 red-handled	Colour/Colour compounds	llm
 red-handled cutter		drop
 red-handled saw		drop
@@ -20853,7 +20853,7 @@ red-skinned efreet		drop
 red-skinned half-orc		drop
 red-skinned humanoid		drop
 red-skinned judge		drop
-red-skinned man	People/Body & appearance	llm
+red-skinned man		drop
 red-skinned mechanic		drop
 red-skinned ogre		drop
 red-skinned oni		drop
@@ -21126,7 +21126,7 @@ rib	Animals/Animal parts	llm
 rib cage	People/Body & appearance|Creatures/Undead & spirits	llm
 rib-bone	Parts & details/Parts & details	llm
 rib-like	Look/Shape & form	rule
-ribbed cactus	Plants/Plants, herbs & grasses	llm
+ribbed cactus		drop
 ribbed cuff		drop
 ribbed-ended	Look/Pattern & texture	llm
 ribbed-hem	Clothing/Clothing	llm
@@ -21281,7 +21281,7 @@ rivet-studded	Look/Pattern & texture	llm
 riveted armoured		drop
 riveted metal		drop
 riveted panel		drop
-riveted plate	Parts & details/Parts & details	llm
+riveted plate		drop
 riveter	People/Roles & professions	wordnet
 riveting	Composition/Pose & action	wordnet
 rivetted	Look/Pattern & texture	llm
@@ -21397,7 +21397,7 @@ roll-up case		drop
 rolled	Look/Other descriptors	llm
 rolled bedroll		drop
 rolled carpet		drop
-rolled flatbread	Food & drink/Bread, baking & sweets	llm
+rolled flatbread		drop
 rolled omelette	Food & drink/Dishes & meals	llm
 rolled parchment		drop
 rolled scroll		drop
@@ -21533,7 +21533,7 @@ rotting armoured		drop
 rottweiler	Animals/Mammals	llm
 rotunda	Places/Buildings & structures	wordnet
 rough bark		drop
-rough log	Look/Material	llm
+rough log		drop
 rough surface		drop
 rough texture		drop
 rough uncut		drop
@@ -21679,11 +21679,11 @@ ruff collar	Clothing/Clothing	llm
 ruffed	Look/Other descriptors	wordnet
 ruffle	Clothing/Clothing	llm
 ruffled	Look/Pattern & texture	llm
-ruffled crest	Animals/Animal parts	llm
+ruffled crest		drop
 ruffled dress		drop
 ruffled flamenco		drop
 ruffled petal		drop
-ruffled skirt	Clothing/Clothing	llm
+ruffled skirt		drop
 rufous	Colour/Shades & tones	llm
 rug	Objects/Furniture & household	llm
 rug-covered	Look/Other descriptors	llm
@@ -22147,7 +22147,7 @@ scallop	Animals/Fish & sea life	llm
 scallop shell	Animals/Fish & sea life	llm
 scallop-patterned	Look/Pattern & texture	rule
 scallop-shell-shaped	Look/Shape & form	rule
-scalloped edge	Look/Shape & form	llm
+scalloped edge		drop
 scalloped hem		drop
 scalp	People/Body & appearance	llm
 scalpel	Objects/Medical & science	llm
@@ -22226,7 +22226,7 @@ sci-fi hoverboard		drop
 sci-fi ion		drop
 sci-fi jetpack		drop
 sci-fi laser		drop
-sci-fi launcher	Objects/Weapons	llm
+sci-fi launcher		drop
 sci-fi lunar		drop
 sci-fi magnet		drop
 sci-fi memory		drop
@@ -22677,7 +22677,7 @@ shack	Places/Buildings & structures	llm
 shackle	Objects/Tools & hardware	llm
 shackled	Look/Other descriptors	wordnet
 shade	Parts & details/Parts & details	llm
-shaded edge	Look/Light & finish	llm
+shaded edge		drop
 shaded underside		drop
 shadoof	Objects/Tools & hardware	llm
 shadow underneath		drop
@@ -22876,7 +22876,7 @@ shingled roof		drop
 shining	Look/Light & finish	llm
 shinobi	People/Roles & professions	llm
 shinto	Look/Other descriptors	wordnet
-shiny highlight	Look/Light & finish	llm
+shiny highlight		drop
 shiny soap		drop
 ship	Vehicles/Watercraft	llm
 ship anchor	Vehicles/Vehicle parts	llm
@@ -22896,7 +22896,7 @@ shiro	Food & drink/Dishes & meals	llm
 shirt	Clothing/Clothing	llm
 shirtfront	Parts & details/Parts & details	wordnet
 shirtless	People/Body & appearance	llm
-shirtless man	People/Body & appearance	llm
+shirtless man		drop
 shisa	Creatures/Monsters & mythic beasts	llm
 shish	Objects/Other objects	manual
 shish kebab	Food & drink/Dishes & meals	llm
@@ -22941,7 +22941,7 @@ shore	Places/Landscape & terrain	llm
 shorebird	Animals/Birds	wordnet
 shoreline	Places/Landscape & terrain	wordnet
 shorn	Look/Other descriptors	wordnet
-short sleeve	Parts & details/Parts & details	llm
+short sleeve		drop
 short-armed	Look/Size & proportion	llm
 short-barrelled	Objects/Weapons	llm
 short-bearded	People/Hair & facial hair	rule
@@ -22987,7 +22987,7 @@ shotel	Objects/Weapons	llm
 shotengai	Places/Street & outdoor	llm
 shotgun	Objects/Weapons	llm
 shotgun shell	Objects/Weapons	llm
-shoulder hump	Animals/Animal parts	llm
+shoulder hump		drop
 shoulder pad	Parts & details/Parts & details	llm
 shoulder plate	Parts & details/Parts & details	llm
 shoulder portrait		drop
@@ -23158,16 +23158,16 @@ silver and purple	Colour/Colour compounds	llm
 silver and red	Colour/Colour compounds	llm
 silver and white	Colour/Colour compounds	llm
 silver and yellow	Colour/Colour compounds	llm
-silver bezel	Parts & details/Parts & details	llm
+silver bezel		drop
 silver disco		drop
 silver filigree	Look/Pattern & texture	llm
 silver foil		drop
 silver hubcap		drop
 silver locket		drop
-silver platter	Parts & details/Parts & details	llm
+silver platter		drop
 silver pull-tab		drop
 silver quicksilver		drop
-silver scrollwork	Look/Pattern & texture	llm
+silver scrollwork		drop
 silver tiara		drop
 silver-badged	Colour/Colour compounds	rule
 silver-banded	Colour/Colour compounds	rule
@@ -23314,7 +23314,7 @@ site dumper	Vehicles/Land vehicles	llm
 sith	Creatures/Monsters & mythic beasts	llm
 sitting hunched	Composition/Pose & action	llm
 siu		drop
-six leg	Animals/Animal parts	llm
+six leg		drop
 six-arm	Composition/Count & quantity	rule
 six-armed	Look/Other descriptors	llm
 six-armed snowflake		drop
@@ -24422,7 +24422,7 @@ spraying	Composition/Pose & action	llm
 spraying upward		drop
 spread	Composition/Pose & action	llm
 spread apart		drop
-spread wide	Composition/Pose & action	llm
+spread wide		drop
 spread-down	Composition/Pose & action	llm
 spread-legged	Composition/Pose & action	llm
 spread-out	Look/Other descriptors	wordnet
@@ -24770,7 +24770,7 @@ steampunk waistcoat		drop
 steamroller	Vehicles/Land vehicles	wordnet
 steamship	Vehicles/Watercraft	llm
 steed	Animals/Mammals	wordnet
-steel arrowhead	Parts & details/Parts & details	llm
+steel arrowhead		drop
 steel axe		drop
 steel battleaxe		drop
 steel cutlass		drop
@@ -24779,7 +24779,7 @@ steel greatsword		drop
 steel halberd		drop
 steel hatchet		drop
 steel longsword		drop
-steel mezzaluna	Objects/Kitchen & tableware	llm
+steel mezzaluna		drop
 steel morion		drop
 steel pickaxe		drop
 steel sai		drop
@@ -24821,7 +24821,7 @@ steel-wrapped	Look/Material	llm
 steelpan	Objects/Music	llm
 steelworks	Places/Buildings & structures	llm
 steep	Look/Other descriptors	llm
-steep roof	Places/Building parts	llm
+steep roof		drop
 steep-roofed	Places/Building parts	llm
 steep-sided	Look/Other descriptors	wordnet
 steeped	Look/Other descriptors	wordnet
@@ -24853,7 +24853,7 @@ step stool	Objects/Furniture & household	llm
 step-through	Vehicles/Vehicle parts	llm
 stepladder	Objects/Tools & hardware	llm
 steppe	Places/Landscape & terrain	wordnet
-stepped base	Parts & details/Parts & details	llm
+stepped base		drop
 stepped bit		drop
 stepped pyramid	Places/Buildings & structures	llm
 stepped tier		drop
@@ -24969,8 +24969,8 @@ stone plinth		drop
 stone sacrificial		drop
 stone slab		drop
 stone smelter		drop
-stone stair	Places/Building parts	llm
-stone step	Places/Building parts	llm
+stone stair		drop
+stone step		drop
 stone well		drop
 stone wishing		drop
 stone-armoured	Look/Material	llm
@@ -25052,7 +25052,7 @@ stowage	Places/Buildings & structures	wordnet
 straddle	Look/Other descriptors	wordnet
 straddled	Look/Other descriptors	wordnet
 straddling	Look/Other descriptors	wordnet
-straight blade	Parts & details/Parts & details	llm
+straight blade		drop
 straight double-edged		drop
 straight-armed	Composition/Pose & action	llm
 straight-backed	Look/Other descriptors	wordnet
@@ -25223,9 +25223,9 @@ strut	Parts & details/Parts & details	llm
 stub	Parts & details/Parts & details	llm
 stubbled	People/Hair & facial hair	llm
 stubbly	Look/Other descriptors	wordnet
-stubby arm	Animals/Animal parts	llm
+stubby arm		drop
 stubby foot	Animals/Animal parts|People/Body & appearance	llm
-stubby leg	Animals/Animal parts	llm
+stubby leg		drop
 stubby limb		drop
 stucco	Look/Material	llm
 stuck	Composition/Pose & action	llm
@@ -25515,7 +25515,7 @@ swelling	Look/Other descriptors	wordnet
 swept	Look/Shape & form	llm
 swept dorsal		drop
 swept hilt		drop
-swept wing	Parts & details/Parts & details	llm
+swept wing		drop
 swept-back	Look/Shape & form	llm
 swept-down	Look/Shape & form	llm
 swept-out	Look/Shape & form	llm
@@ -25729,9 +25729,9 @@ talking drum	Objects/Music	llm
 talking on a phone	Composition/Pose & action	llm
 tall central		drop
 tall dorsal		drop
-tall exhaust	Parts & details/Parts & details	llm
-tall lanky	People/Body & appearance	llm
-tall mast	Vehicles/Vehicle parts	llm
+tall exhaust		drop
+tall lanky		drop
+tall mast		drop
 tall triple-decker		drop
 tall-backed	Look/Shape & form	llm
 tall-crowned	Look/Shape & form	llm
@@ -25761,7 +25761,7 @@ tamarindo	Plants/Trees & shrubs	wordnet
 tambour	Places/Buildings & structures	wordnet
 tambourine	Objects/Music	llm
 tamer	People/Roles & professions	llm
-tan adobe	Look/Material	llm
+tan adobe		drop
 tan and black	Colour/Colour compounds	llm
 tan and blue	Colour/Colour compounds	llm
 tan and brown	Colour/Colour compounds	llm
@@ -25773,7 +25773,7 @@ tan and orange	Colour/Colour compounds	llm
 tan and red	Colour/Colour compounds	llm
 tan and white	Colour/Colour compounds	llm
 tan and yellow	Colour/Colour compounds	llm
-tan cloth-wrapped	Look/Other descriptors	llm
+tan cloth-wrapped		drop
 tan dobermann		drop
 tan floral-patterned		drop
 tan hyena	Animals/Mammals	llm
@@ -26858,7 +26858,7 @@ torii-like	Look/Shape & form	rule
 torii-style	Look/Style, era & culture	rule
 tormentor	People/Roles & professions	wordnet
 torn bloodstained		drop
-torn edge	Look/Condition & age	llm
+torn edge		drop
 tornado	Nature & sky/Sky, space & weather	llm
 tornado funnel	Nature & sky/Sky, space & weather	llm
 torpedo	Vehicles/Watercraft	llm
@@ -27437,7 +27437,7 @@ twin barrel		drop
 twin cannon		drop
 twin oxygen		drop
 twin pigtails	People/Hair & facial hair	llm
-twin tower	Places/Buildings & structures	llm
+twin tower		drop
 twin-balloon	Look/Other descriptors	llm
 twin-barrel	Parts & details/Parts & details	llm
 twin-barrel cannon		drop
@@ -27782,7 +27782,7 @@ upholstery	Look/Material	llm
 uplifted	Look/Other descriptors	wordnet
 upload	Look/Other descriptors	wordnet
 upma	Food & drink/Dishes & meals	llm
-upper deck	Parts & details/Parts & details	llm
+upper deck		drop
 upper floor	Places/Building parts	llm
 upper-arm	People/Body & appearance	llm
 upper-body	Composition/Framing	llm
@@ -27865,7 +27865,7 @@ valet	People/Roles & professions	wordnet
 valiha	Objects/Music	llm
 valknut	Symbols & UI/Icons, symbols & UI	llm
 valkyrie	People/Fantasy folk & classes	llm
-valkyrie woman	People/Fantasy folk & classes	llm
+valkyrie woman		drop
 valley	Objects/Other objects	manual
 vallisneria	Plants/Plants, herbs & grasses	llm
 valve	Parts & details/Parts & details	llm
@@ -27996,7 +27996,7 @@ vertebra-like	Look/Shape & form	rule
 vertex	Places/Landscape & terrain	wordnet
 vertical	Look/Other descriptors	llm
 vertical bar		drop
-vertical fold	Look/Shape & form	llm
+vertical fold		drop
 vertical groove		drop
 vertical plank		drop
 vertical pleat		drop
@@ -28091,7 +28091,7 @@ viola	Objects/Music	llm
 violet amethyst		drop
 violet and silver	Colour/Colour compounds	llm
 violet and white	Colour/Colour compounds	llm
-violet glow	Look/Light & finish	llm
+violet glow		drop
 violet jellyfish		drop
 violet squid		drop
 violet-black	Colour/Colour compounds	rule
@@ -28673,7 +28673,7 @@ white-bearded halfling		drop
 white-bearded juggler		drop
 white-bearded king		drop
 white-bearded mage		drop
-white-bearded man	People/Hair & facial hair	llm
+white-bearded man		drop
 white-bearded merchant		drop
 white-bearded pope		drop
 white-bearded priest		drop
@@ -28931,7 +28931,7 @@ wicker-wrapped	Look/Material	llm
 wicket	Objects/Toys, games & sports	llm
 wide brim		drop
 wide grin	Look/Mood & expression	llm
-wide handlebar	Vehicles/Vehicle parts	llm
+wide handlebar		drop
 wide stance	Composition/Pose & action	llm
 wide-antlered	Look/Shape & form	llm
 wide-banded	Look/Pattern & texture	rule
@@ -29111,7 +29111,7 @@ winter castle	Places/Buildings & structures	llm
 winter coat	Clothing/Clothing	llm
 winter hat	Clothing/Headwear	llm
 winter parka	Clothing/Clothing	llm
-winter tree	Plants/Trees & shrubs	llm
+winter tree		drop
 winter twig	Plants/Plant parts	llm
 winter-coated	Look/Other descriptors	llm
 wipe	Composition/Pose & action	wordnet
@@ -29249,7 +29249,7 @@ wooden clog		drop
 wooden crate		drop
 wooden drawbridge		drop
 wooden easel		drop
-wooden foregrip	Parts & details/Parts & details	llm
+wooden foregrip		drop
 wooden gallows		drop
 wooden haft		drop
 wooden hoarding		drop
@@ -29261,7 +29261,7 @@ wooden quarterstaff		drop
 wooden seesaw		drop
 wooden shaft		drop
 wooden signpost		drop
-wooden skewer	Objects/Kitchen & tableware	llm
+wooden skewer		drop
 wooden stock		drop
 wooden stool		drop
 wooden tankard		drop
@@ -29678,7 +29678,7 @@ yorkshire	Food & drink/Bread, baking & sweets	llm
 yorkshire pudding	Food & drink/Bread, baking & sweets	llm
 yorkshire terrier	Animals/Mammals	llm
 yoruba	People/Roles & professions	wordnet
-young man	People/Body & appearance	llm
+young man		drop
 young sapling		drop
 young woman	People/Body & appearance	llm
 youth	People/Roles & professions	wordnet
@@ -35024,3 +35024,1097 @@ yellow and silver	Colour/Colour compounds	manual
 yurt camp	Places/Buildings & structures	manual
 zip tie	Objects/Tools & hardware	manual
 zodiac mark	Symbols & UI/Icons, symbols & UI	manual
+ackee piece		drop
+adult fair-skinned		drop
+adult mermaid		drop
+adventurer belt		drop
+aid backpack		drop
+aid tin		drop
+almond-shaped eye		drop
+amber cocktail		drop
+amber reflector		drop
+amber slime		drop
+angled fairing		drop
+anglerfish with a lure		drop
+angular coal		drop
+antique reddish		drop
+antlered skull		drop
+archaeologist in a khaki		drop
+arching feathery		drop
+arm dealer		drop
+armoured exosuit		drop
+armoured hide		drop
+armoured wight		drop
+art belt		drop
+ascot neck		drop
+ash shaft		drop
+asymmetric blade		drop
+atompunk man		drop
+attack helicopter with stub		drop
+backless bar stool		drop
+backless heeled mule	Clothing/Footwear	manual
+bald martial		drop
+bald merman		drop
+banana slug	Animals/Insects & bugs	manual
+bandage roll	Objects/Medical & science	manual
+bandaged mummy pharaoh		drop
+bandana with white paisley		drop
+banded fly		drop
+banded plated		drop
+bare groin		drop
+bare-chested warrior		drop
+bark quiver		drop
+barred gate		drop
+battened red sail		drop
+beaded bracelet		drop
+bearded admiral		drop
+bearded alchemist		drop
+bearded cyclops		drop
+bearded groom		drop
+bearded shopkeeper		drop
+beef rib	Food & drink/Dishes & meals	manual
+beer and pretzel		drop
+begging on its hind		drop
+beige crt		drop
+bell-shaped spirit		drop
+belted outfit		drop
+belted waist		drop
+big flywheel		drop
+big wiper		drop
+billowing sail		drop
+biopunk man		drop
+bird-like goblin		drop
+bishop piece	Objects/Toys, games & sports	manual
+black-edged fin		drop
+black-tipped fan		drop
+blank plaque		drop
+blank skin-coloured		drop
+blazing orange fireball		drop
+blocking with both forearm		drop
+blocky golem		drop
+blocky letter		drop
+blond angel		drop
+blonde pixie		drop
+blood bag	Objects/Medical & science	manual
+blood pressure monitor	Objects/Medical & science	manual
+blood-red iron		drop
+bloodstained shirt		drop
+blue-black butterfly		drop
+blue-black feather		drop
+blue-black snake		drop
+blue-green frond		drop
+blue-grey british shorthair		drop
+blue-grey dodo		drop
+blue-grey heron		drop
+blue-grey mansard		drop
+blue-grey stingray		drop
+blue-grey swordfish		drop
+blue-grey wyrm		drop
+blue-grey yukata		drop
+blue-rimmed saucer		drop
+blue-tinted windscreen		drop
+blunt tip		drop
+blushing elf		drop
+bodybuilder man		drop
+boiled potato		drop
+bold embroidered		drop
+bone-white lich crypt		drop
+bone-white vampire		drop
+bonnet and a high-waisted		drop
+bony jaw		drop
+bony rib		drop
+boss and a gilt		drop
+box-shaped bush		drop
+boxy clockwork		drop
+boxy mine		drop
+boxy railway		drop
+boxy trailer		drop
+boxy video		drop
+branching fungus		drop
+branching prong		drop
+brass backplate		drop
+brass butt		drop
+brass flamethrower		drop
+brass paperweight		drop
+brass sextant		drop
+breaded pork chop	Food & drink/Dishes & meals	manual
+broad cleaver		drop
+broad veined		drop
+bronze breech		drop
+bronze chakram		drop
+bronze cymbal		drop
+bronze memorial		drop
+bronze stiletto		drop
+bronze talisman		drop
+bronze tweezers		drop
+brown-grey wolf		drop
+brown-haired person		drop
+brown-haired rider		drop
+brown-red apple		drop
+brown-skinned centaur		drop
+brown-skinned crusader		drop
+brown-skinned curvy		drop
+browned beef		drop
+browned sausage		drop
+brushed steel harmonica		drop
+bubbling stew		drop
+buff belly		drop
+bulky launcher		drop
+bulky limb		drop
+bulky sedan		drop
+bulky space		drop
+bumpy scaled		drop
+burger with a sesame		drop
+butter pool		drop
+buttoned chef		drop
+camera-like device		drop
+camouflage radar		drop
+camouflage tank destroyer	Vehicles/Land vehicles	manual
+canvas camp		drop
+cardboard album		drop
+cardboard pizza		drop
+carrying a wicker		drop
+carved pegbox		drop
+carved scrollwork		drop
+carved totem		drop
+cast-iron trim		drop
+ceiling smoke		drop
+centaur woman		drop
+central gable		drop
+ceramic toothbrush		drop
+chain leash		drop
+char line		drop
+checked liner		drop
+checked mesh		drop
+chinese memorial		drop
+chitin shell		drop
+chocolate crumb		drop
+chocolate-glazed doughnut		drop
+chopped carrot		drop
+chopped green scallion		drop
+chrome jetpack		drop
+chubby brown-skinned		drop
+chubby olive-skinned		drop
+church with a lychgate		drop
+claw staple		drop
+claw-like branch		drop
+claw-like wheel		drop
+clay-stained brown apron		drop
+clear crinkled		drop
+clear glass-like		drop
+clear veined		drop
+clipped point		drop
+clipped quiver		drop
+cloth loot		drop
+cloth rag		drop
+cloud-shaped spot		drop
+cloudy amber kombucha		drop
+coarse woven		drop
+cola with a vanilla		drop
+coloured confetti		drop
+colourful backglass		drop
+colourful foil		drop
+compact field		drop
+concert shell	Objects/Music	manual
+cone party		drop
+cone-shaped ore		drop
+confetti piece		drop
+copper buckler		drop
+copper tweezers		drop
+coral puffer		drop
+coral satin		drop
+coral trident		drop
+corked glass test		drop
+corner digit		drop
+cotton bale	Objects/Containers & storage	manual
+cotton tuft		drop
+cow hide		drop
+cracked boulder		drop
+cracker and red salami		drop
+crackling spark		drop
+cratered rock		drop
+cream-edged wing		drop
+cream-tipped spine		drop
+cream-white shaggy		drop
+creamy butter		drop
+creamy filling		drop
+crescent mezzaluna		drop
+crimped pastry		drop
+crimson velvet		drop
+crisp bacon		drop
+crisp surface		drop
+crispy golden		drop
+crispy patty		drop
+crispy spring		drop
+crooked witch		drop
+cropped at the waist	Composition/Framing	manual
+cropped mane		drop
+cross-topped crown		drop
+crossing strand		drop
+crown-shaped bow		drop
+crowned bearded		drop
+crowned skeleton lich		drop
+crude iron		drop
+crude rust		drop
+crumbly crust		drop
+curled ram		drop
+curved fluke		drop
+curvy plus-sized		drop
+cushion-cut ruby		drop
+cut length		drop
+cut sapphire	Objects/Jewellery & gems	manual
+cyan-eyed screen		drop
+cyber deck keyboard	Objects/Electronics & machines	manual
+dangling charm		drop
+dangling root		drop
+darbuka goblet	Objects/Music	manual
+dark-brown-skinned woman		drop
+dark-edged fin		drop
+dark-skinned curvy		drop
+dark-skinned female		drop
+darker crater		drop
+debris piece		drop
+deep cleavage		drop
+deep keel		drop
+deep neckline		drop
+deep skin wrinkles		drop
+denim vest		drop
+dented bonnet		drop
+diagonal stair		drop
+diamond medallion		drop
+diamond-shaped mana		drop
+diamond-tipped blade		drop
+diced orange melon		drop
+dieselpunk man		drop
+dipped in green matcha		drop
+dirt crater		drop
+diya oil		drop
+drab field ambulance		drop
+dragon-head crossguard		drop
+draped sari		drop
+drawing area		drop
+drawstring waist		drop
+drifting speck		drop
+driftwood lake		drop
+driftwood wizard		drop
+drooping snowdrop		drop
+drop-shaped slime		drop
+duct tape roll	Objects/Tools & hardware	manual
+dungeon tower		drop
+dust on everything		drop
+dwarven armour		drop
+eggplant strip		drop
+electric fly		drop
+elemental made		drop
+elemental orb		drop
+elven breastplate		drop
+embossed castle		drop
+embossed sun		drop
+embroidered cuff		drop
+embroidered hem		drop
+embroidered vest		drop
+embroidered white vyshyvanka		drop
+emerald green kaiju		drop
+emo man		drop
+enamel lab		drop
+escape with zigzag stairs		drop
+exposed gear		drop
+eyeball with green irises		drop
+fabric hammock		drop
+fabric headband		drop
+faceted gem		drop
+fair-skinned woman		drop
+fan-shaped palm		drop
+fantasy succubus		drop
+feathered raptor		drop
+female knight		drop
+female martial		drop
+female musketeer		drop
+female soldier		drop
+female valkyrie		drop
+female warlord		drop
+female wizard		drop
+fin-like wing		drop
+fine grain		drop
+fine metallic		drop
+fine pleat		drop
+fine strand		drop
+fire-wreathed steel		drop
+fish-shaped bottle opener		drop
+fitted silk		drop
+flaky golden		drop
+flame-coloured wing		drop
+flame-tipped tail		drop
+flaming demon		drop
+flaming hoof		drop
+flanking the entrance	Composition/Position & layout	manual
+flanking tower		drop
+flat mounting		drop
+flat newsboy		drop
+flat-topped bucket		drop
+flat-topped crown		drop
+flatbread burrito		drop
+flatbread wrap	Food & drink/Dishes & meals	manual
+fleece collar		drop
+flint bundle		drop
+floating mana		drop
+floppy nightcap		drop
+floral bra and panties		drop
+floral decoration		drop
+flowery dress		drop
+flowing gown		drop
+fluffy ruff		drop
+fluffy white silkie		drop
+fluted pie		drop
+foam crest		drop
+foam life		drop
+foamy mug		drop
+foil food		drop
+foil pouch		drop
+folded foreleg		drop
+folded nurse		drop
+forehead chain	Objects/Jewellery & gems	manual
+forward-curved blade		drop
+four-legged construction mech		drop
+freckled red-haired		drop
+freckled skin		drop
+fried churro		drop
+fried jalapeno		drop
+frilled hem		drop
+frost-covered iron		drop
+frosty runner		drop
+full-length nude	Composition/Framing	manual
+fur lining		drop
+fur wrap		drop
+fur-lined hood		drop
+fur-lined snow		drop
+fur-trimmed coat		drop
+furled cream sail		drop
+furrowed trunk		drop
+furry beast		drop
+fuzzy fruit		drop
+gathered neckline		drop
+general goods		drop
+general helmet		drop
+geometric band		drop
+ghost-like blob		drop
+ghostly humanoid		drop
+giant pterosaur		drop
+gilded petal		drop
+glass vodka		drop
+glasshouse with palm		drop
+glassy sand		drop
+glazed toothbrush		drop
+glossy drupelets		drop
+gloved arm		drop
+gloved hand making		drop
+gold-banded shaft		drop
+gold-framed compass		drop
+gold-framed tablet		drop
+gold-framed throne		drop
+gold-hilted sword		drop
+gold-tan leather		drop
+gold-tipped claw		drop
+gold-tipped spear		drop
+gold-trimmed treasure		drop
+gold-trimmed veil		drop
+golden barley		drop
+golden breadstick		drop
+golden calamari		drop
+golden cocker		drop
+golden elixir		drop
+golden pancake		drop
+golden-brown baguette		drop
+golden-brown empanada		drop
+golden-brown loaf		drop
+golem made		drop
+goods shop		drop
+granite dwarven forge		drop
+grass-like leaf		drop
+grassy rocky		drop
+greave with curved shin		drop
+green-eyed face		drop
+green-faced orc		drop
+green-skinned medusa		drop
+green-skinned vampire		drop
+green-tinted steel		drop
+green-trimmed roof		drop
+grey-blue dolphin		drop
+grey-blue ocean		drop
+grey-blue storm		drop
+grey-brown armadillo		drop
+grey-brown buffalo		drop
+grey-brown donkey		drop
+grey-brown dormouse		drop
+grey-brown dove		drop
+grey-brown hippo		drop
+grey-brown oyster		drop
+grey-brown rodent		drop
+grey-haired archer		drop
+grey-haired female		drop
+grey-haired person		drop
+grey-haired warrior		drop
+grey-lavender hair		drop
+grey-rimmed shield		drop
+grilled salmon	Food & drink/Dishes & meals	manual
+grunge woman		drop
+hairless pink sphynx		drop
+hairy nut		drop
+half-buried in sand	Composition/Position & layout	manual
+half-circle shape and ruler		drop
+halved coconut		drop
+halved kiwi		drop
+hand cultivator	Objects/Tools & hardware	manual
+harp with knotwork		drop
+heavy tan-skinned		drop
+heavyset olive-skinned		drop
+heavyset silver-haired		drop
+helmeted knight		drop
+hermit cabin	Places/Buildings & structures	manual
+hexagonal badge		drop
+hexagonal weight		drop
+high handlebar		drop
+high-collared cape		drop
+high-collared suit		drop
+high-cut leg		drop
+high-waisted skirt		drop
+hinged visor		drop
+holed cap		drop
+hollandaise on ham		drop
+hollow coconut		drop
+hollow pineapple		drop
+honey-coloured wooden ladder-back		drop
+hooded cultist		drop
+hooded hazmat		drop
+horizontal rib		drop
+horned berserker		drop
+horned imp		drop
+horned kobold		drop
+hovering security droid		drop
+human hand		drop
+human hand making		drop
+human-like head		drop
+hunched build		drop
+ice-blue spark		drop
+icy cave		drop
+icy comet		drop
+iguanodon with thumb		drop
+index card	Objects/Books, stationery & office	manual
+inflated throat pouch		drop
+inset panel		drop
+iron bardiche		drop
+iron bascinet		drop
+iron kettlebell		drop
+iron shank		drop
+iron tomahawk		drop
+iron-studded dark war club		drop
+ivory die		drop
+jagged point		drop
+jeep with big knobby		drop
+jester bard		drop
+jewelled red kokoshnik		drop
+jointed boom		drop
+jointed cane		drop
+jutting upper floor		drop
+kernel and green chive		drop
+khaki field		drop
+khaki shorts		drop
+khaki trousers		drop
+kilt with a sporran		drop
+kimono and grey hakama		drop
+kimono and hakama		drop
+knee brace	Objects/Medical & science	manual
+knee-length skirt		drop
+knobbly tan ginger		drop
+knotted rope		drop
+knotwork band		drop
+lab gas		drop
+laced corset bodice		drop
+lacquered lute		drop
+lamia woman		drop
+lanky bald		drop
+larger central		drop
+latex outfit		drop
+laughing elf		drop
+layered birthday		drop
+layered moussaka		drop
+layered ridge		drop
+leaf-shaped club		drop
+leaf-shaped soap		drop
+leather biker		drop
+leather bustier		drop
+leather journal		drop
+leather loafer		drop
+leather-wrapped hilt		drop
+lemon among		drop
+letter tray	Objects/Books, stationery & office	manual
+lifting a red buoy		drop
+lifting fork		drop
+light fixture	Objects/Lighting & fire	manual
+light-skinned hand		drop
+lightning-shaped blade		drop
+lined page		drop
+lion-like mane		drop
+liquid foaming		drop
+lit niche		drop
+little castle		drop
+lobed cactus		drop
+long auburn		drop
+long-haired brown tabby		drop
+long-haired cream birman		drop
+long-handled axe		drop
+long-necked sea		drop
+long-sleeved blouse		drop
+long-sleeved shirt		drop
+loose grain		drop
+loose peasant		drop
+low neckline		drop
+low zither		drop
+lower part		drop
+lowered ramp		drop
+lumpy golden quince		drop
+magenta-haired woman		drop
+magic orb		drop
+magma bubble		drop
+magma orb		drop
+mail netting		drop
+malachite stone with concentric		drop
+malay man		drop
+mangosteen showing		drop
+marble queen		drop
+marionette of a dancer		drop
+massive pale limestone		drop
+measuring line		drop
+meat haunch	Food & drink/Dishes & meals	manual
+medical tape	Objects/Medical & science	manual
+melon pan	Food & drink/Bread, baking & sweets	manual
+mesh fly		drop
+metal canteen		drop
+metal pylon		drop
+metal scrapyard		drop
+metal slinky		drop
+mining laser	Objects/Tools & hardware	manual
+mint-green embroidered long lehenga		drop
+mischievous paper lantern spirit		drop
+mismatched armour		drop
+mismatched panel		drop
+misty crown		drop
+mitt with a thumb		drop
+mole rat with buck		drop
+monster fang		drop
+moss-covered ivory		drop
+mossy green kakapo		drop
+mottled iguanodon		drop
+mottled pike		drop
+mounted machine		drop
+moustached man		drop
+mozzarella and green basil		drop
+mozzarella stick	Food & drink/Dishes & meals	manual
+mud-brown base		drop
+murky liquid		drop
+muscular brute		drop
+muscular golden-skinned		drop
+muscular nun		drop
+muscular tan-skinned		drop
+mustached man		drop
+napoleonic man		drop
+narrow robotaxi		drop
+navy tracksuit		drop
+needle-like blade		drop
+netted surface		drop
+netted tan melon		drop
+nude adult		drop
+oar crossing		drop
+obsidian halberd		drop
+obsidian trench		drop
+offering at the step		drop
+official hat		drop
+old assassin		drop
+old corsair		drop
+old gentleman		drop
+old windpump		drop
+older brown-skinned		drop
+olive-brown skin		drop
+olive-brown warty toad		drop
+olive-green centaur		drop
+olive-green skinned		drop
+olive-green snake		drop
+olive-green warty		drop
+olive-green-skinned woman		drop
+olive-skinned curvy		drop
+olive-skinned woman		drop
+onesie with bunny		drop
+onion bulb	Food & drink/Vegetables	manual
+orange-pink fruit		drop
+orange-red prawn		drop
+orange-rimmed eye		drop
+orange-skinned elf		drop
+orange-tan skin		drop
+ornate clockwork		drop
+outrigger foot		drop
+outrigger leg		drop
+outspread wing		drop
+oval galaxy		drop
+overhanging upper floor		drop
+overhead wire		drop
+overlapping husk		drop
+overweight woman		drop
+padded flight		drop
+pale-skinned man		drop
+paper takeaway		drop
+papery skin		drop
+parallel bar	Objects/Toys, games & sports	manual
+parking strip		drop
+parrot with orange underwing		drop
+pasty with a crimped		drop
+patched khaki		drop
+patterned python		drop
+pauldron and a plated		drop
+pea rice	Food & drink/Dishes & meals	manual
+peacock tail with eyespot		drop
+pearly ghost		drop
+pearly white chamber		drop
+pen-shaped heating tool		drop
+peppercorn showing		drop
+perforated cap		drop
+petal-like arm		drop
+petite dark-skinned		drop
+petrified tree stump		drop
+pier with a ferris		drop
+pigtailed woman		drop
+pink blobfish		drop
+pink-brown ear		drop
+pink-orange salmon fillet		drop
+pink-ringed eye		drop
+pirate tavern		drop
+pistol-shaped grip		drop
+pita pocket	Food & drink/Bread, baking & sweets	manual
+pitcher of yellow lemonade		drop
+pizza oven	Objects/Kitchen & tableware	manual
+pizza with red pepperoni		drop
+plain bagel		drop
+planet earth	Nature & sky/Sky, space & weather	manual
+plank saloon		drop
+plasma motorcycle		drop
+plastic clipboard		drop
+plastic pail		drop
+plastic rain		drop
+plastic scrub		drop
+plastic toothbrush		drop
+plated hide		drop
+plated joint		drop
+plaza fountain with pigeon		drop
+pleated lampshade		drop
+plump purple-skinned		drop
+plus-shaped black pip		drop
+plus-size bearded		drop
+plus-size green-skinned		drop
+plus-sized adult		drop
+plus-sized dark-skinned		drop
+pointed summit		drop
+pointed-eared man		drop
+pointed-oval ruby		drop
+police motorcycle with panniers		drop
+polished steel tachi		drop
+polka-dot cloth		drop
+polka-dot dress		drop
+pomegranate showing		drop
+porcelain urn		drop
+pork knuckle	Food & drink/Dishes & meals	manual
+pronged head		drop
+puffed throat		drop
+puffed-out throat		drop
+puffy ski		drop
+purple-grey pygmy hippo		drop
+purple-skinned person		drop
+puzzle made		drop
+quartered face		drop
+queen statue		drop
+quill crest		drop
+quilted mattress		drop
+rabbit-eared man		drop
+radial thread and concentric		drop
+rainbow mantis		drop
+rainbow patchwork		drop
+rainbow-coloured petal		drop
+rainbow-feathered bird		drop
+rainbow-feathered wing		drop
+rainbow-striped pinwheel		drop
+raised foreleg		drop
+raised stairway		drop
+raspberry bit		drop
+raven statue		drop
+raw emerald		drop
+raw red t-bone		drop
+rear porch		drop
+rear step		drop
+record and a tonearm		drop
+rectangular bath		drop
+rectangular battery		drop
+rectangular eraser		drop
+recurve bow with deeply		drop
+recurved blade		drop
+red lip		drop
+red-brown barbecue		drop
+red-brown minotaur		drop
+red-brown stag		drop
+red-collared black cape		drop
+red-edged sword		drop
+red-faced demon		drop
+red-haired female		drop
+red-lined hull		drop
+red-orange chutney		drop
+red-orange crab		drop
+red-orange poncho		drop
+red-orange stew		drop
+red-plumed helmet		drop
+red-skinned figure		drop
+red-tipped limb		drop
+red-wrapped handle		drop
+reddish-brown kangaroo		drop
+reddish-brown studded		drop
+renaissance woman		drop
+retro game		drop
+rib and lungs		drop
+ridged segment		drop
+ring-shaped holder		drop
+ringed lens		drop
+riveted seam		drop
+roast drumstick	Food & drink/Dishes & meals	manual
+roast joint	Food & drink/Dishes & meals	manual
+roast pork loin	Food & drink/Dishes & meals	manual
+roasted beetle larva	Food & drink/Dishes & meals	manual
+rocky peak		drop
+rococo woman		drop
+rolled-up door flap		drop
+roofless ruined church		drop
+rope-wrapped post		drop
+rough log riverside		drop
+rounded fuselage		drop
+royal-blue hoodie		drop
+rubber dropper		drop
+rubber rain		drop
+ruddy brown abyssinian		drop
+ruffled hem		drop
+ruined shrine		drop
+runed blade		drop
+rustic chicken		drop
+rusty catwalk		drop
+rusty cowcatcher		drop
+rusty patchy		drop
+saffron flag		drop
+sagging log		drop
+saloon with a balcony		drop
+sandstone cliff tomb		drop
+sandstone mountain		drop
+sandstone town		drop
+sandy floor		drop
+sandy tabby wildcat		drop
+scalloped bell		drop
+scalloped gable		drop
+scaly hide		drop
+scary face		drop
+screaming root		drop
+sea angel	Animals/Fish & sea life	manual
+sea-green stone		drop
+seated jester		drop
+seated statue		drop
+see-through belly		drop
+seeded bun	Food & drink/Bread, baking & sweets	manual
+seesaw plank	Objects/Toys, games & sports	manual
+segmented forearm		drop
+segmented insect		drop
+sequined carnival costume		drop
+sequined dress		drop
+serrated sword		drop
+server cabinet	Objects/Electronics & machines	manual
+shaded crease		drop
+shaded surface		drop
+shadow dagger		drop
+shadow scythe		drop
+shaggy ape		drop
+shaggy mammoth		drop
+shaggy ox		drop
+shallow dish		drop
+sharp barb		drop
+sharpened bone		drop
+sharpened log		drop
+sharpened pencil		drop
+sharpened rib		drop
+sharpening stone	Objects/Tools & hardware	manual
+sheer gown		drop
+sheer skirt		drop
+shirtless athletic		drop
+shirtless boxer		drop
+shirtless middle-aged		drop
+shirtless muscular		drop
+shirtless older		drop
+shirtless pale-skinned		drop
+shofar horn	Objects/Music	manual
+short-haired dog		drop
+short-sleeved dress		drop
+short-sleeved jersey		drop
+short-sleeved scrub		drop
+shoulder-length silver		drop
+show yellow masa		drop
+showing digit		drop
+silk sari		drop
+silk turban		drop
+silk wrap		drop
+silver doorknob		drop
+silver footswitch		drop
+silver hubcaps		drop
+silver-grey metallic		drop
+silver-haired woman		drop
+simple face		drop
+skeletal bone		drop
+skeleton ribcage		drop
+skin-coloured face		drop
+skinned elf		drop
+skinned orc		drop
+skinned zombie		drop
+skull-like marking		drop
+slamming the ground	Composition/Pose & action	manual
+slanted eyebrow		drop
+slanted mouthpiece		drop
+sleek coat		drop
+sleeved shirt		drop
+sleeveless jersey		drop
+sleeveless surcoat		drop
+sleeveless vest		drop
+slender breastplate		drop
+slim fair-skinned		drop
+slim vape		drop
+slit mitre		drop
+slitted helmet		drop
+sloping brim		drop
+sloping nose		drop
+slushy drink		drop
+smoky core		drop
+snap and fringe		drop
+sniff the ground	Composition/Pose & action	manual
+snowboard with black binding		drop
+snowflake-shaped crossguard		drop
+snowflake-shaped pale blue bloom		drop
+snowshoe with woven webbing		drop
+snowy battlement		drop
+snowy gabled		drop
+soft pleat		drop
+softball with red stitching		drop
+southern chinese house		drop
+sparkling grape		drop
+speckled grainy		drop
+speckled guinea		drop
+speckled narwhal		drop
+speckled pores		drop
+spectral glowing whale		drop
+spice fleck		drop
+spice powder	Food & drink/Ingredients & pantry	manual
+spice tin	Objects/Containers & storage	manual
+spiced potato		drop
+spicy stew		drop
+spiky bump		drop
+spinach sauce		drop
+spinning spice		drop
+spiny throat		drop
+spiral carving		drop
+spiral curl		drop
+spiral engraving		drop
+spiral ramp		drop
+spooky ghost		drop
+sporty body		drop
+spotted ocelot		drop
+spotted tan serval		drop
+spotted toadstool		drop
+spray gun	Objects/Tools & hardware	manual
+spreading shrub		drop
+square package		drop
+square pillow		drop
+square plinth		drop
+square thermostat		drop
+squat breastplate		drop
+squatting goblin		drop
+squeezed tube		drop
+stamped crown		drop
+star-shaped bloom		drop
+star-shaped setting		drop
+starry speckle		drop
+steamed bean		drop
+steel armet		drop
+steel ball-peen		drop
+steel blade		drop
+steel derringer		drop
+steel falcata		drop
+steel flamberge		drop
+steel girder		drop
+steel lames		drop
+steel nepalese		drop
+steel pata		drop
+steel schiavona		drop
+steel tachi		drop
+stepping stone	Places/Street & outdoor	manual
+stern brow		drop
+stew and a hunk		drop
+stilt platform		drop
+stitched finger		drop
+stocky build		drop
+stone birdbath		drop
+stone blockhouse		drop
+stone dungeon		drop
+stone hilltop		drop
+stone moai		drop
+stone temple		drop
+stout bearded		drop
+straight magazine		drop
+straight tine		drop
+strapless bandeau		drop
+strapless corset		drop
+strapless neckline		drop
+strapless wedding		drop
+strapless wrap		drop
+strapped spare part		drop
+strappy bikini and thong		drop
+strappy sandal		drop
+straw beehive		drop
+straw thatch		drop
+streaming trail		drop
+stretchy white cheese		drop
+striped pajamas		drop
+striped wasp		drop
+stubby magazine		drop
+stucco chocolate		drop
+stuffed cabbage	Food & drink/Dishes & meals	manual
+stuffed pancake		drop
+suede pouch		drop
+sugar-dusted jelly		drop
+sundae glass	Objects/Kitchen & tableware	manual
+sunken eye		drop
+sweeping saddle		drop
+swept handlebar		drop
+swept-back petal		drop
+swirled dessert		drop
+swirling air		drop
+swirling nebula		drop
+swirling void		drop
+swirly cloud		drop
+symmetrical window		drop
+tabby forest		drop
+takeaway coffee	Food & drink/Drinks	manual
+tan guanaco		drop
+tan saiga		drop
+tan skin		drop
+tan springbok		drop
+tan-skinned woman		drop
+taped flap		drop
+taped grip		drop
+tarnished brass observatory		drop
+tarnished brass trombone		drop
+tartan bag		drop
+tattered gown		drop
+tattered hem		drop
+tattooed arm		drop
+tea towel	Objects/Kitchen & tableware	manual
+teal merfolk		drop
+teardrop-shaped bulb		drop
+teardrop-shaped slime		drop
+tentacled fruit		drop
+text-like line		drop
+text-like mark		drop
+textured sponge		drop
+thick woody		drop
+thin dark-brown-skinned		drop
+thorny cane		drop
+tide pool	Places/Landscape & terrain	manual
+tied-up trash bag		drop
+tiered basin		drop
+tight curl		drop
+tin cash		drop
+tiny engraved		drop
+toad with warty		drop
+toothy snout		drop
+topless adult		drop
+topless middle-aged		drop
+topless older		drop
+towering drilling rig		drop
+towering red toadstool		drop
+tractor with a blue-glass		drop
+trailing strand		drop
+trailing tentacle		drop
+treble clef music		drop
+tres leche		drop
+triangular tent		drop
+trimmed hem		drop
+tuba with coiled tubing		drop
+tufted cushion		drop
+turquoise inlay		drop
+tusked beast		drop
+twisting strand		drop
+two-leaf green sprout		drop
+two-storey stone farmhouse		drop
+two-tone mane		drop
+tyrannosaur-like dinosaur		drop
+u-shaped neck		drop
+ukrainian man		drop
+underwater tree		drop
+unlit headlight		drop
+unreadable mark		drop
+unripe cherry		drop
+upturned toe		drop
+v-neck panel		drop
+vaporwave man		drop
+vehicle with a dozer		drop
+veiled hood		drop
+vine-covered hat		drop
+vine-wrapped sword		drop
+visored knight		drop
+waffle iron	Objects/Kitchen & tableware	manual
+warship with missile		drop
+warty olive-brown toad		drop
+wax stub		drop
+welded armour		drop
+welded plate		drop
+wet surface		drop
+white-bearded paladin		drop
+white-blue ghost		drop
+white-blue lightning		drop
+white-feathered quiver		drop
+white-flecked face		drop
+white-haired blacksmith		drop
+white-headed bird		drop
+white-marked face		drop
+white-ringed eye		drop
+wicker shopping		drop
+wicker wheelchair		drop
+wide bore		drop
+wide-brim gat		drop
+wide-brimmed sun		drop
+wild turkey	Animals/Birds	manual
+wind curl		drop
+winged circlet		drop
+winter cottage		drop
+wire strut		drop
+wiry grey wolfhound		drop
+withered carrot		drop
+wood cuckoo		drop
+wood prison		drop
+wooden backgammon		drop
+wooden signboard		drop
+wool blanket		drop
+wool vest		drop
+woolly lamb		drop
+worn off-white		drop
+worn roulette		drop
+wrapped taffy		drop
+wrinkled brow		drop
+wrinkled forehead		drop
+wrinkled surface		drop
+wrinkled yellow yuzu		drop
+wrinkly dog		drop
+wyvern with brown leathery		drop
+yarn strand		drop
+yellow masa		drop
+yellow-eyed face		drop
+yellow-framed window		drop
+yellow-green flesh		drop
+yellow-green fuzzy		drop
+yellow-tipped snout		drop

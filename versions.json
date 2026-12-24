@@ -1,0 +1,15 @@
+{
+ "default": "d62-1224",
+ "models": [
+  {
+   "id": "d62-1224",
+   "label": "d62-1224",
+   "indexBytes": 849312
+  },
+  {
+   "id": "d62-1211",
+   "label": "d62-1211 (beta)",
+   "indexBytes": 627464
+  }
+ ]
+}

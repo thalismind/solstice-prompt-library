@@ -4,8 +4,9 @@
 
 A searchable library of the words and concepts in the training captions of
 [Solstice 62M](https://huggingface.co/ThalisAI/solstice-62m-pixel-art), the pixel-art sprite model, sorted into a category
-tree. It follows the current training set: the build after the beta, which is training now. A prompt checker shows how
-a prompt tokenizes and which of its words the captions use, so you can phrase prompts in words the model has seen.
+tree. There is one library per model release (d62-1224 by default, and the d62-1211 beta); pick the model at the
+top of the page. A prompt checker shows how a prompt tokenizes and which of its words that model's captions use, so you
+can phrase prompts in words the model has seen.
 
 It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solstice-embedding-atlas/) and the
 [Solstice LoRA Atlas](https://thalismind.github.io/solstice-lora-atlas/).
@@ -19,7 +20,9 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
   library words you could use instead (WordNet synonyms and broader words, US to UK spellings, close spellings). Below it,
   the token chips from the Embedding Atlas viewer: the T5Gemma tokenizer, the 64-token cut line, unknown and
   byte-fallback tokens, words that split into many pieces, and pieces that the Prism 60M encoder does not keep.
-- **Deep links:** `#word=chain%20mail`, `#q=mush`, `#cat=Animals/Birds`, `#show=phrases`, `#sort=az`,
+- **One model at a time:** each release has its own dataset, built from that model's training captions, and the page
+  downloads only the chosen one (with a progress bar). Switching models reloads the page with the other dataset.
+- **Deep links:** `#model=d62-1211` (any other model than the default), `#word=chain%20mail`, `#q=mush`, `#cat=Animals/Birds`, `#show=phrases`, `#sort=az`,
   `#prompt=red%20mushroom`. Light and dark themes (follows the system, or pick one), works on phones, keyboard accessible.
 
 ## Files
@@ -28,12 +31,13 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
 |---|---|
 | `index.html`, `style.css`, `app.js` | the page (no build step) |
 | `tokenizer.js` | loads the tokenizer and the Prism vocabulary map at runtime, and splits prompts (adapted from the Embedding Atlas viewer) |
-| `data/meta.json` | category tree, totals, settings |
-| `data/index.json` | every entry: term, category, caption / design counts, flags, other spellings (loaded first) |
-| `data/d/<n>.json` | entry details in chunks of 250, by frequency rank (loaded when an entry is opened) |
-| `data/syn.json` | words that the captions do not use -> library words with the same or a broader meaning (loaded by the checker) |
-| `data/categories.tsv`, `data/synonyms.tsv` | categorisation and synonym tables the build reads |
-| `thumbs/s<n>.webp` | 32 px training sprites, four per entry, packed 128 to a sheet (lossless WebP) |
+| `versions.json` | the model releases, the default, and each one's index size (for the progress bar) |
+| `data/<model>/meta.json` | category tree, totals, source groups, settings |
+| `data/<model>/index.json` | every entry: term, category, caption / design counts, flags, other spellings (loaded first) |
+| `data/<model>/d/<n>.json` | entry details in chunks of 250, by frequency rank (loaded when an entry is opened) |
+| `data/<model>/syn.json` | words that the captions do not use -> library words with the same or a broader meaning (loaded by the checker) |
+| `data/categories.tsv`, `data/synonyms.tsv` | categorisation and synonym tables the build reads (shared by every model) |
+| `thumbs/<model>/s<n>.webp` | 32 px training sprites, four per entry, packed 128 to a sheet (lossless WebP) |
 | `build.py`, `lexicon.py`, `categorize.py` | the builder, hand word lists and category tree, and the WordNet pass |
 
 ### Loaded at runtime, not in this repo
@@ -109,11 +113,17 @@ Drinks, and *tarantula hawk*, a wasp, goes under Insects & bugs.
 
 Run from the Solstice training repo's Python environment (numpy, scipy, Pillow, tokenizers):
 
-    python build.py build --pack sprites.jsonl --filters site_filters.json \
-        --tokenizer tokenizer.json --prism model.safetensors --sprites sprites.npz --report report.json
+    python build.py build --model d62-1224 --pack sprites.jsonl --filters site_filters.json \
+        --tokenizer tokenizer.json --prism model.safetensors --sprites sprites.npz --out site-d62-1224 --report report.json
+
+Copy `site-<model>/data/*` to `data/<model>/` and `site-<model>/thumbs/*` to `thumbs/<model>/`, then add the model to
+`versions.json` with `indexBytes` set to the size of its `index.json`. A new release is one more build and one more
+line there; the other models' files do not change.
 
 - `--pack` is the training caption file (`id`, `design`, `source`, `cell` per line), `--filters` the content filter
-  lists kept with the training data.
+  lists kept with the training data. Each model's pack is its own training pack, with every caption checked against
+  that run's training string set. `--older-sources` is for a pack that still holds sprites from older sources (the
+  d62-1211 beta); without it, a source other than Krea or azyg0s stops the build.
 - `--tokenizer` and `--prism` are the Prism 60M repo's `tokenizer.json` and `model.safetensors` at the pinned revision.
 - Thumbnails: `python build.py pick-sprites <same inputs> --report sprite_ids.txt` lists the sprites it wants; cut
   them from the training pack into an npz with `ids`, `index` (palette indices, 0 = transparent) and `palette`, and pass

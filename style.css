@@ -5,7 +5,7 @@
   --accent: #2f5bd3; --mid: #c9ced8; --pos: #d4602a; --check-a: #d9dde4; --check-b: #f1f3f6;
   --ok: #1f7a45; --warn: #9a6512; --bad: #c2410c;
   --g-view: #2563eb; --g-size: #0f9488; --g-time: #6d28d9; --g-era: #65a30d;
-  --k-krea: #2f5bd3; --k-az: #0f9488;
+  --k-krea: #2f5bd3; --k-az: #0f9488; --k-other: #9aa3b2;
   --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -15,13 +15,13 @@
   --accent: #7ea2ff; --mid: #3d4450; --pos: #f08a50; --check-a: #2a2f38; --check-b: #353b46;
   --ok: #4ccf86; --warn: #e5b04a; --bad: #f08a50;
   --g-view: #6ea0ff; --g-size: #34cbbb; --g-time: #a98bff; --g-era: #9bd34a;
-  --k-krea: #7ea2ff; --k-az: #34cbbb; color-scheme: dark; } }
+  --k-krea: #7ea2ff; --k-az: #34cbbb; --k-other: #5f6878; color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #12151b; --panel: #1a1e26; --ink: #e6e9ef; --muted: #9aa3b2; --line: #2b313c; --grid: #20252e;
   --accent: #7ea2ff; --mid: #3d4450; --pos: #f08a50; --check-a: #2a2f38; --check-b: #353b46;
   --ok: #4ccf86; --warn: #e5b04a; --bad: #f08a50;
   --g-view: #6ea0ff; --g-size: #34cbbb; --g-time: #a98bff; --g-era: #9bd34a;
-  --k-krea: #7ea2ff; --k-az: #34cbbb; color-scheme: dark; }
+  --k-krea: #7ea2ff; --k-az: #34cbbb; --k-other: #5f6878; color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -217,3 +217,6 @@ footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line);
 footer h2 { color: var(--ink); }
 footer p { margin: 0 0 8px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+.hctl { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; justify-content: flex-end; }
+.loadbar { display: block; width: 100%; height: 6px; margin: 4px 0; accent-color: var(--k-krea); }
