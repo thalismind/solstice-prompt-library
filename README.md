@@ -13,11 +13,9 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
 - **Library:** every word and multi-word phrase (such as *facing left*, *three-quarter view*, *chain mail*, *polka dot*)
   with how many captions and distinct designs use it, the source mix, example captions, training sprites, the words it
   appears with, common two-word combinations, and how it tokenizes. Search matches whole words, prefixes, plurals and
-  close spellings; filter by category, words or phrases, source, or tokenizer flags; sort by frequency, designs or name.
-- **Next pack:** captions queued to be redrawn for the next data pack count separately, so entries that only the next
-  pack uses are marked.
+  close spellings; filter by category, words or phrases, or tokenizer flags; sort by frequency, designs or name.
 - **Prompt checker:** paste a prompt (optionally with the `pixel art, 32px, ` prefix that Solstice's `generate.py`
-  adds). Each word and phrase is matched to the library: common, rare, next pack only, or not in the captions, with
+  adds). Each word and phrase is matched to the library: common, rare, or not in the captions, with
   library words you could use instead (WordNet synonyms and broader words, US to UK spellings, close spellings). Below it,
   the token chips from the Embedding Atlas viewer: the T5Gemma tokenizer, the 64-token cut line, unknown and
   byte-fallback tokens, words that split into many pieces, and pieces that the Prism 60M encoder does not keep.
@@ -31,7 +29,7 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
 | `index.html`, `style.css`, `app.js` | the page (no build step) |
 | `tokenizer.js` | loads the tokenizer and the Prism vocabulary map at runtime, and splits prompts (adapted from the Embedding Atlas viewer) |
 | `data/meta.json` | category tree, totals, settings |
-| `data/index.json` | every entry: term, category, caption / design / next-pack counts, flags, other spellings (loaded first) |
+| `data/index.json` | every entry: term, category, caption / design counts, flags, other spellings (loaded first) |
 | `data/d/<n>.json` | entry details in chunks of 250, by frequency rank (loaded when an entry is opened) |
 | `data/syn.json` | words that the captions do not use -> library words with the same or a broader meaning (loaded by the checker) |
 | `data/categories.tsv`, `data/synonyms.tsv` | categorisation and synonym tables the build reads |
@@ -59,15 +57,15 @@ before downloading.
 ## How it is built
 
 `build.py` reads the Solstice 62M training captions (the full caption of every row in the training pack, the same
-strings the text encoders are trained on) and, optionally, the prompt lists for the next data pack. Only
-safe-for-work captions are used.
+strings the text encoders are trained on). Every caption is on a finished Krea or azyg0s sprite in the pack; nothing
+else is added. Only safe-for-work captions are used.
 
 1. **Words and phrases.** Captions are lower-cased and split at commas; quoted text (lettering drawn on a sprite) is
    skipped. Plurals merge into their singular when the captions use both (*boots* -> *boot*), except words that are
    plural by nature (*glasses*, *trousers*, *scissors*). Phrases are two- to four-word runs inside one comma segment that
    occur in enough captions and designs and score high on normalised PMI (they mean more than their words), plus hand
    lists (views, facing and pointing directions, colour shades, framing, counts).
-2. **Counts.** Captions, distinct designs, Krea / azyg0s / other source counts, and next-pack prompts per entry.
+2. **Counts.** Captions, distinct designs, and Krea / azyg0s source counts per entry.
 3. **Neighbours.** Entries that share captions with an entry more often than chance (lift, weighted by the number of
    shared captions). Very common framing words are left out of other entries' neighbour lists.
 4. **Categories.** In order: hand word lists in `lexicon.py`; `data/categories.tsv`, which holds an LLM-assisted pass
@@ -79,17 +77,43 @@ safe-for-work captions are used.
 6. **Examples and thumbnails.** Up to three short example captions and four training sprites per entry, preferring
    Krea and azyg0s and distinct designs. Thumbnails come only from Krea and azyg0s sprites.
 
+### Phrase guidelines
+
+A multi-word phrase gets its own entry only if it names a single thing. Phrases that just put separate entries side by
+side are dropped, and their words stay as entries of their own. A phrase is dropped by marking it `drop` in
+`data/categories.tsv`; a drop there also removes phrases from the hand lists in `lexicon.py`.
+
+**Keep:**
+- Single items with a multi-word name that you could easily find in a store catalog or a dictionary, such as
+  *hard hat*, *hooded cloak*, *lit candle*, *passion fruit*, *floppy disk* and *great dane*.
+- Species, breeds and named creatures, such as *arctic fox*, *orange tabby* and *slime blob*.
+- A species or folk plus a class, filed under Fantasy folk & classes, such as *birdfolk archer* and *elf archer*.
+- A culture or era plus a role (*roman legionary*), species-role figures (*skeleton warrior*) and beast-headed figures.
+- Colour shades and colour pairs (*light brown*, *red and gold*), and whole poses (*leaning forward*, *fist raised*).
+- Hand-listed words for steering a prompt: views, facing and pointing directions, framing and counts.
+
+**Drop:**
+- A colour or material plus an ordinary thing, such as *leather jacket* (many things are leather, and many things are
+  jackets), *steel sword*, *glass bottle* and *green leaf*.
+- A descriptor plus a thing, such as *bearded man* ("bearded X" is not a separate role), *battle-worn legionary*
+  (that is just *legionary*), *bandage-wrapped cat*, *damaged droid*, *fuzzy kiwi* and *hairy coconut*.
+- Two separate things, such as *black-haired space marine* and *meatball with red lingonberry*.
+- A gender or a piece of clothing plus a role, and a *fantasy* or *sci-fi* prefix.
+- Fragments that cut a longer name in half, such as *maroon passion* (from *maroon passion fruit*), *a-frame sandwich*
+  (from *a-frame sandwich board*) and *juggling three*.
+
+A phrase that names one thing but sits in the wrong category is moved to the right one: *moscow mule* goes under
+Drinks, and *tarantula hawk*, a wasp, goes under Insects & bugs.
+
 ### Rebuilding
 
 Run from the Solstice training repo's Python environment (numpy, scipy, Pillow, tokenizers):
 
     python build.py build --pack sprites.jsonl --filters site_filters.json \
-        --krea-manifest krea_manifest.jsonl --next-prompts next_a.txt next_b.txt \
         --tokenizer tokenizer.json --prism model.safetensors --sprites sprites.npz --report report.json
 
 - `--pack` is the training caption file (`id`, `design`, `source`, `cell` per line), `--filters` the content filter
-  lists kept with the training data, `--krea-manifest` and `--next-prompts` the next-pack prompts (one prompt per
-  line, such as the captions queued to be redrawn).
+  lists kept with the training data.
 - `--tokenizer` and `--prism` are the Prism 60M repo's `tokenizer.json` and `model.safetensors` at the pinned revision.
 - Thumbnails: `python build.py pick-sprites <same inputs> --report sprite_ids.txt` lists the sprites it wants; cut
   them from the training pack into an npz with `ids`, `index` (palette indices, 0 = transparent) and `palette`, and pass

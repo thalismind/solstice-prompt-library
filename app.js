@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n) => Number(n).toLocaleString("en");
 const PAGE = 60;
-const F = { OLD: 1, SPLIT: 2, PU: 4, NEXT: 8, PHRASE: 16 };
+const F = { SPLIT: 2, PU: 4, PHRASE: 16 };
 const METHOD_TEXT = { "lexicon": "a hand-made word list", "llm-assisted": "an LLM-assisted pass (checked against example captions)",
   "wordnet": "WordNet (automatic)", "rule": "a word-shape rule (e.g. -shaped, -skinned, colour compounds)",
   "head word": "the phrase's last word", "manual": "a manual fix", "none": "not categorised yet" };
@@ -122,9 +122,6 @@ function passesShow(i) {
   switch (state.show) {
     case "words": return !(f & F.PHRASE);
     case "phrases": return !!(f & F.PHRASE);
-    case "krea": return !(f & F.OLD) && !(f & F.NEXT);
-    case "old": return !!(f & F.OLD);
-    case "next": return !!(f & F.NEXT);
     case "split": return !!(f & F.SPLIT);
     case "pu": return !!(f & F.PU);
     default: return true;
@@ -149,7 +146,7 @@ function computeResults() {
       else if (t.includes(" ") && (" " + t).includes(" " + q)) s = 500;
       else if (qs.length > 1 && qs.every((w) => t.includes(w))) s = 420;
       else if (q.length >= 3 && t.includes(q)) s = 300;
-      if (s) { score[i] = s + Math.log10(1 + IDX.n[i] + IDX.x[i]); out.push(i); }
+      if (s) { score[i] = s + Math.log10(1 + IDX.n[i]); out.push(i); }
     }
     if (out.length < 12 && q.length >= 3 && !q.includes(" ")) {
       const max = q.length >= 7 ? 2 : 1;
@@ -167,32 +164,29 @@ function computeResults() {
   }
   const by = {
     rel: (a, b) => (q ? score[b] - score[a] : a - b),
-    freq: (a, b) => IDX.n[b] - IDX.n[a] || IDX.x[b] - IDX.x[a],
+    freq: (a, b) => IDX.n[b] - IDX.n[a],
     designs: (a, b) => IDX.d[b] - IDX.d[a] || IDX.n[b] - IDX.n[a],
-    next: (a, b) => IDX.x[b] - IDX.x[a] || IDX.n[b] - IDX.n[a],
     az: (a, b) => (IDX.t[a] < IDX.t[b] ? -1 : IDX.t[a] > IDX.t[b] ? 1 : 0),
-    rare: (a, b) => IDX.n[a] - IDX.n[b] || IDX.x[a] - IDX.x[b],
+    rare: (a, b) => IDX.n[a] - IDX.n[b],
   }[state.sort] || ((a, b) => a - b);
   out.sort(by);
   return out;
 }
 function badges(i) {
   const f = IDX.f[i]; let h = "";
-  if (f & F.NEXT) h += '<span class="badge next" title="Only in prompts for the next data pack">next pack</span>';
-  else if (f & F.OLD) h += '<span class="badge old" title="Only in captions from older sources (not Krea or azyg0s)">older only</span>';
   if (f & F.SPLIT) h += '<span class="badge split" title="A word splits into 3 or more tokenizer pieces">3+ pieces</span>';
   if (f & F.PU) h += '<span class="badge pu" title="A piece that Prism 60M reads as unknown">Prism-unknown</span>';
   return h;
 }
 const maxLog = () => Math.log10(1 + IDX.n[0]);
 function rowHtml(i) {
-  const n = IDX.n[i], x = IDX.x[i];
+  const n = IDX.n[i];
   const w = Math.max(2, (Math.log10(1 + n) / maxLog()) * 100);
-  const cnt = n ? `${fmt(n)} caption${n === 1 ? "" : "s"}` : `${fmt(x)} next-pack prompt${x === 1 ? "" : "s"}`;
+  const cnt = `${fmt(n)} caption${n === 1 ? "" : "s"}`;
   return `<li><a class="row" href="#${esc(hashFor({ word: IDX.t[i] }))}" data-i="${i}"${i === current ? ' aria-current="true"' : ""}>` +
     `<span class="term">${esc(IDX.t[i])}${badges(i)}</span><span class="cnt">${cnt}</span>` +
     `<span class="cat">${esc(catName(IDX.c[i]))}${IDX.d[i] ? ` · ${fmt(IDX.d[i])} design${IDX.d[i] === 1 ? "" : "s"}` : ""}</span><span class="cnt"></span>` +
-    `<span class="bar" aria-hidden="true"><i style="width:${n ? w : 0}%"></i></span></a></li>`;
+    `<span class="bar" aria-hidden="true"><i style="width:${w}%"></i></span></a></li>`;
 }
 function renderResults(reset) {
   if (reset) { results = computeResults(); shown = 0; $("results").innerHTML = ""; }
@@ -247,23 +241,22 @@ async function showDetail(i, focus) {
   try { d = await detailOf(i); } catch (e) { box.innerHTML = `<p class="empty">Could not load this entry: ${esc(e.message)}</p>`; return; }
   if (current !== i) return;
   d = d || {};
-  const t = IDX.t[i], f = IDX.f[i], n = IDX.n[i], x = IDX.x[i];
+  const t = IDX.t[i], n = IDX.n[i];
   const cats = [IDX.c[i], ...(IDX.a[i] || [])];
   const path = cats.map((li) => { const [top, leaf] = META.leaves[li].split("/"); return `<button type="button" data-cat="${esc(top)}">${esc(top)}</button> › <button type="button" data-cat="${esc(top + "/" + leaf)}">${esc(leaf)}</button>`; }).join("<br>also: ");
-  const s = d.s || [0, 0, 0], st = s[0] + s[1] + s[2];
+  const s = d.s || [0, 0], st = s[0] + s[1];
   const pct = (v) => (st ? (v / st) * 100 : 0);
   let h = `<button type="button" class="btn back" data-back>← Back to results</button>`;
   h += `<h2 class="big">${esc(t)}</h2><div class="path">${path}</div><div>${badges(i)}</div>`;
-  h += `<div class="stats"><div class="stat"><b>${fmt(n)}</b><span>captions</span></div><div class="stat"><b>${fmt(IDX.d[i])}</b><span>designs</span></div><div class="stat"><b>${fmt(x)}</b><span>next-pack prompts</span></div></div>`;
+  h += `<div class="stats"><div class="stat"><b>${fmt(n)}</b><span>captions</span></div><div class="stat"><b>${fmt(IDX.d[i])}</b><span>designs</span></div></div>`;
   if (st) {
-    h += `<h3>Sources</h3><div class="mix" role="img" aria-label="Krea ${Math.round(pct(s[0]))}%, azyg0s ${Math.round(pct(s[1]))}%, other ${Math.round(pct(s[2]))}%">` +
-      `<i style="width:${pct(s[0])}%;background:var(--k-krea)"></i><i style="width:${pct(s[1])}%;background:var(--k-az)"></i><i style="width:${pct(s[2])}%;background:var(--k-other)"></i></div>` +
-      `<div class="mixl"><span><span class="sw" style="background:var(--k-krea)"></span>Krea ${fmt(s[0])}</span><span><span class="sw" style="background:var(--k-az)"></span>azyg0s ${fmt(s[1])}</span><span><span class="sw" style="background:var(--k-other)"></span>older sources ${fmt(s[2])}</span></div>`;
-    h += `<p class="note">${f & F.OLD ? "Only older sources use it, so it may thin out in the next pack unless new prompts cover it." : `The next pack keeps the Krea and azyg0s captions (${Math.round(pct(s[0] + s[1]))}% of these)${x ? ` and adds ${fmt(x)} new prompt${x === 1 ? "" : "s"}` : ""}.`}</p>`;
-  } else if (x) h += `<p class="note">Not in the current training captions yet: ${fmt(x)} prompt${x === 1 ? " uses" : "s use"} it in the next pack.</p>`;
+    h += `<h3>Sources</h3><div class="mix" role="img" aria-label="Krea ${Math.round(pct(s[0]))}%, azyg0s ${Math.round(pct(s[1]))}%">` +
+      `<i style="width:${pct(s[0])}%;background:var(--k-krea)"></i><i style="width:${pct(s[1])}%;background:var(--k-az)"></i></div>` +
+      `<div class="mixl"><span><span class="sw" style="background:var(--k-krea)"></span>Krea ${fmt(s[0])}</span><span><span class="sw" style="background:var(--k-az)"></span>azyg0s ${fmt(s[1])}</span></div>`;
+  }
   if (IDX.v[i]) h += `<p class="note">Also written: ${IDX.v[i].map(esc).join(", ")}</p>`;
   if (d.th) h += `<h3>Training sprites</h3><div class="thumbs" id="thumbs" aria-label="Four training sprites whose captions use “${esc(t)}”"></div>`;
-  if (d.e && d.e.length) h += `<h3>Example captions</h3><ul class="exlist">${d.e.map(([c, nx]) => `<li>${highlight(c, i)}${nx ? '<span class="tag">next pack prompt</span>' : ""}</li>`).join("")}</ul>`;
+  if (d.e && d.e.length) h += `<h3>Example captions</h3><ul class="exlist">${d.e.map((c) => `<li>${highlight(c, i)}</li>`).join("")}</ul>`;
   if (d.tk) {
     const multi = d.tk.w.some((k) => k >= 3), pu = (d.tk.u || []).length;
     h += `<h3>How it tokenizes</h3><div class="toksmall">${tokChips(d.tk)}</div><p class="note">${d.tk.p.length} piece${d.tk.p.length === 1 ? "" : "s"} after a space, as it appears mid-prompt.` +
@@ -355,8 +348,7 @@ function matchPrompt(text) {
     if (u.i == null || u.i < 0) u.st = /^\d+$/.test(u.text) ? "func" : "unknown";
     else if (IDX.c[u.i] === grammarLeaf) u.st = "func";
     else if (IDX.n[u.i] >= META.rareBelow) u.st = "known";
-    else if (IDX.n[u.i] > 0) u.st = "rare";
-    else u.st = "next";
+    else u.st = "rare";
   }
   return units;
 }
@@ -364,7 +356,6 @@ let units = [], openUnit = -1, tkResult = null;
 function unitSub(u) {
   if (u.st === "func") return "small word";
   if (u.i < 0) return "not in captions";
-  if (u.st === "next") return `${fmt(IDX.x[u.i])} next-pack`;
   return `${fmt(IDX.n[u.i])} caption${IDX.n[u.i] === 1 ? "" : "s"}`;
 }
 function renderUnits() {
@@ -372,7 +363,7 @@ function renderUnits() {
   units = matchPrompt(text);
   if (openUnit >= units.length) openUnit = -1;
   $("wm").innerHTML = units.length ? units.map((u, k) => {
-    const lab = `${u.text}: ${u.st === "known" ? "common" : u.st === "rare" ? "rare" : u.st === "next" ? "next pack only" : u.st === "func" ? "small word" : "not in the captions"}, ${unitSub(u)}`;
+    const lab = `${u.text}: ${u.st === "known" ? "common" : u.st === "rare" ? "rare" : u.st === "func" ? "small word" : "not in the captions"}, ${unitSub(u)}`;
     return u.st === "func" ? `<span class="wm func" data-k="${k}" aria-label="${esc(lab)}"><span class="w"><span class="dot"></span>${esc(u.text)}</span></span>`
       : `<button type="button" class="wm ${u.st}" data-k="${k}" aria-expanded="${k === openUnit}" aria-label="${esc(lab)}"><span class="w"><span class="dot"></span>${esc(u.text)}</span><span class="s">${unitSub(u)}${u.i >= 0 && IDX.t[u.i] !== u.text.toLowerCase() ? " · " + esc(IDX.t[u.i]) : ""}</span></button>`;
   }).join("") : '<span class="empty">Type a prompt above.</span>';
@@ -380,7 +371,7 @@ function renderUnits() {
 }
 async function suggestions(u) {
   const w = u.text.toLowerCase(), out = new Map();
-  const add = (t, why) => { const i = byTerm.get(t); if (i === undefined || i === u.i || out.has(t) || IDX.c[i] === grammarLeaf) return; if (IDX.n[i] < META.rareBelow && IDX.x[i] < META.rareBelow) return; out.set(t, why); };
+  const add = (t, why) => { const i = byTerm.get(t); if (i === undefined || i === u.i || out.has(t) || IDX.c[i] === grammarLeaf) return; if (IDX.n[i] < META.rareBelow) return; out.set(t, why); };
   const syn = await loadSyn();
   for (const key of [w, u.words.length === 1 ? u.words[0].l : null, u.words.map((x) => x.l || x.w).join(" ")]) if (key && syn[key]) syn[key].forEach((t) => add(t, "similar meaning"));
   if (u.words.length === 1 && w.length >= 3) {
@@ -413,15 +404,14 @@ async function openWord(k) {
   const w = u.text.toLowerCase();
   let h = `<b>${esc(u.text)}</b> `;
   if (u.st === "known") h += `is common in the captions: ${fmt(IDX.n[u.i])} captions, ${fmt(IDX.d[u.i])} designs.`;
-  else if (u.st === "rare") h += `is rare: only ${fmt(IDX.n[u.i])} caption${IDX.n[u.i] === 1 ? "" : "s"}${IDX.x[u.i] ? ` (plus ${fmt(IDX.x[u.i])} next-pack prompts)` : ""}. The model may not draw it reliably.`;
-  else if (u.st === "next") h += `is not in the current captions; ${fmt(IDX.x[u.i])} prompt${IDX.x[u.i] === 1 ? "" : "s"} for the next pack use${IDX.x[u.i] === 1 ? "s" : ""} it.`;
+  else if (u.st === "rare") h += `is rare: only ${fmt(IDX.n[u.i])} caption${IDX.n[u.i] === 1 ? "" : "s"}. The model may not draw it reliably.`;
   else h += QUALITY.has(w) ? "is not in the captions. Solstice captions only describe the sprite, so quality and camera tags have no learned meaning." : "is not in the captions, so the model has not learned it from its training text (the encoder may still place it near similar words).";
   if (u.i >= 0) h += ` <a href="#${esc(hashFor({ word: IDX.t[u.i] }))}" data-lib="${u.i}">Open “${esc(IDX.t[u.i])}” in the library</a>`;
   box.innerHTML = h + '<div class="sugg" aria-label="Suggestions"><span class="note" style="margin:0">Finding close words…</span></div>';
   const sg = await suggestions(u);
   if (openUnit !== k || !box.isConnected) return;
   box.querySelector(".sugg").innerHTML = sg.length
-    ? `<span class="note" style="margin:0">Try:</span>` + sg.map(([t, why]) => { const i = byTerm.get(t); return `<button type="button" data-rep="${esc(t)}" title="${esc(why)}: ${fmt(IDX.n[i])} captions. Click to use it in the prompt.">${esc(t)}<span class="c">${fmt(IDX.n[i] || IDX.x[i])}</span></button>`; }).join("")
+    ? `<span class="note" style="margin:0">Try:</span>` + sg.map(([t, why]) => { const i = byTerm.get(t); return `<button type="button" data-rep="${esc(t)}" title="${esc(why)}: ${fmt(IDX.n[i])} captions. Click to use it in the prompt.">${esc(t)}<span class="c">${fmt(IDX.n[i])}</span></button>`; }).join("")
     : '<span class="note" style="margin:0">No close library words found.</span>';
   if (tkResult) highlightTokens(u);
 }

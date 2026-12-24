@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Build the data files for the Solstice Prompt Library.
 
-Reads the Solstice training captions (and, optionally, the prompt lists queued for the next data pack), extracts words and
+Reads the Solstice training captions (the full caption of every row in the training pack), extracts words and
 multi-word concepts, counts them, files each one in the category tree from ``lexicon.py`` / ``data/categories.tsv``, adds
 how each entry tokenizes with the T5Gemma tokenizer (and which pieces the Prism 60M encoder does not keep), and writes the
 site's JSON files into ``data/``. Run it from the Solstice training repo's venv (needs numpy, scipy, tokenizers, Pillow).
 
     python build.py --pack /path/to/sprites.jsonl --filters /path/to/site_filters.json \
         --tokenizer /path/to/tokenizer.json --prism /path/to/model.safetensors \
-        [--krea-manifest manifest.jsonl] [--next-prompts a.txt b.txt] [--sprites sprites.npz] [--out .]
+        [--sprites sprites.npz] [--out .]
 
 ``--filters`` is a JSON file of content filters kept with the training data (not part of this repo). ``--sprites`` is an
 npz of 32 px palette sprites (``ids``, ``index``, ``palette``) for the thumbnails; ``python build.py pick-sprites`` writes
@@ -52,7 +52,7 @@ def src_group(source: str) -> str:
         return "krea"
     if source.startswith(AZYG_SOURCES):
         return "azyg0s"
-    return "other"
+    raise ValueError(f"source {source!r} is not Krea or azyg0s; the library is built only from the training pack")
 
 
 def open_text(p: Path):
@@ -84,8 +84,6 @@ class Filters:
             return "labelled set"
         if any(p in rid for p in self.id_pats):
             return "labelled set"
-        if exposed:
-            return "labelled set"
         return None
 
     def drop_text(self, words: list[str], text: str) -> str | None:
@@ -114,16 +112,14 @@ def caption_words(text: str) -> tuple[str, list[list[str]]]:
 
 
 def load_records(args, flt: Filters):
-    """Yield dicts: text, segs, design, group, next (bool), sid (sprite id or None), ok_example."""
+    """Yield dicts: text, segs, design, group, sid (sprite id), ok_example. Only the training pack's captions."""
     recs = []
-    pack_ids = set()
     if args.pack:
         log("reading", args.pack)
         with open_text(args.pack) as f:
             for i, line in enumerate(f):
                 d = json.loads(line)
                 rid, source = d["id"], d["source"]
-                pack_ids.add(rid)
                 why = flt.drop_record(rid, source, bool(d.get("exposed")))
                 text = d.get("cell") or d.get("row") or ""
                 low, segs = caption_words(text)
@@ -134,41 +130,8 @@ def load_records(args, flt: Filters):
                     continue
                 flt.counts["pack: kept"] += 1
                 recs.append({"text": text, "segs": segs, "design": d.get("design") or rid, "group": src_group(source),
-                             "next": False, "sid": int(d.get("i", i)), "ex": flt.example_ok(words),
+                             "sid": int(d.get("i", i)), "ex": flt.example_ok(words),
                              "people": _has_people(words, flt)})
-    seen_next = set()
-
-    def add_next(text: str, design: str, kind: str):
-        key = text.strip().lower()
-        if not key or key in seen_next:
-            return
-        seen_next.add(key)
-        low, segs = caption_words(text)
-        words = [w for s in segs for w in s]
-        why = flt.drop_text(words, low)
-        if why:
-            flt.counts[f"next ({kind}): {why}"] += 1
-            return
-        flt.counts[f"next ({kind}): kept"] += 1
-        recs.append({"text": text, "segs": segs, "design": design, "group": "next", "next": True, "sid": None,
-                     "ex": flt.example_ok(words), "people": _has_people(words, flt)})
-
-    if args.krea_manifest:
-        log("reading", args.krea_manifest)
-        with open_text(args.krea_manifest) as f:
-            for line in f:
-                d = json.loads(line)
-                name = d.get("name", "")
-                if not d.get("accepted") or ("krea-r3/" + name) in pack_ids:
-                    continue
-                if any(p in "/" + name for p in flt.id_pats):
-                    flt.counts["next (rendered): labelled set"] += 1
-                    continue
-                add_next(d.get("subject") or "", "next:" + name.rsplit("_", 1)[0], "rendered")
-    for p in args.next_prompts or []:
-        log("reading", p)
-        for line in open_text(p):
-            add_next(line.strip(), "next:" + line.strip().lower(), "queued")
     return recs
 
 
@@ -241,8 +204,6 @@ def ngram_candidates(recs, stop: set, min_caps: int, min_designs: int):
     ngd = collections.defaultdict(set)
     n_caps = 0
     for r in recs:
-        if r["next"]:
-            continue
         n_caps += 1
         seen = set()
         for s in r["segs"]:
@@ -332,8 +293,6 @@ def count_phrases(recs, phrases: set[tuple]) -> collections.Counter:
         by_first[p[0]].append(p)
     c = collections.Counter()
     for r in recs:
-        if r["next"]:
-            continue
         seen = set()
         for s in r["segs"]:
             for i, w in enumerate(s):
@@ -393,6 +352,10 @@ def make_entries(recs, lem, forms, cats_tsv, flt: Filters, min_caps: int, min_de
     pcount = count_phrases(recs, set(lp))
     phrases = {}
     for g, c in pcount.items():
+        info = cats_tsv.get(" ".join(g))
+        if info and info[1] == "drop":          # a reviewed drop also removes a hand-listed phrase
+            flt.counts["phrase dropped (categorisation)"] += 1
+            continue
         if c >= 5:
             phrases[g] = "lexicon"
     for g, (c, npmi, how) in chosen.items():
@@ -455,8 +418,6 @@ def bigram_combos(recs, stop: set, keep_terms: set):
     before = collections.defaultdict(collections.Counter)
     after = collections.defaultdict(collections.Counter)
     for r in recs:
-        if r["next"]:
-            continue
         seen = set()
         for s in r["segs"]:
             for a, b in zip(s, s[1:]):
@@ -480,7 +441,7 @@ def pick_examples(term: str, rows: np.ndarray, recs, flt: Filters, n=3):
         rows = sorted(rows, key=lambda i: stable_hash(f"{term}:{i}"))[:600]
     else:
         rows = sorted(rows, key=lambda i: stable_hash(f"{term}:{i}"))
-    pref = {"krea": 0, "azyg0s": 0, "other": 1, "next": 2}
+    pref = {"krea": 0, "azyg0s": 0}
     cand = []
     for i in rows:
         r = recs[i]
@@ -613,8 +574,6 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", nargs="?", default="build", choices=["build", "pick-sprites", "terms"])
     ap.add_argument("--pack", type=Path, help="training captions (sprites.jsonl, optionally .gz)")
-    ap.add_argument("--krea-manifest", type=Path, help="Krea render manifest; accepted renders not in --pack count as next pack")
-    ap.add_argument("--next-prompts", type=Path, nargs="*", help="prompt lists queued for the next pack (one per line)")
     ap.add_argument("--filters", type=Path, help="content filter lists (JSON, kept with the training data)")
     ap.add_argument("--tokenizer", type=Path, help="T5Gemma tokenizer.json")
     ap.add_argument("--prism", type=Path, help="Prism 60M model.safetensors (for the remap buffer)")
@@ -682,19 +641,16 @@ def main(argv=None):
     log(f"{len(names)} candidate entries; dropped {dict(dropped)}")
 
     X = build_matrix(recs, terms, phrases).tocsc()
-    is_next = np.array([r["next"] for r in recs])
-    groups = np.array([{"krea": 0, "azyg0s": 1, "other": 2, "next": 3}[r["group"]] for r in recs])
+    groups = np.array([{"krea": 0, "azyg0s": 1}[r["group"]] for r in recs])
     from scipy import sparse
-    G = sparse.csr_matrix((np.ones(len(recs), np.float32), (groups, np.arange(len(recs)))), shape=(4, len(recs)))
-    gcount = np.asarray((G @ X).todense()).astype(np.int64)          # 4 x V
+    G = sparse.csr_matrix((np.ones(len(recs), np.float32), (groups, np.arange(len(recs)))), shape=(2, len(recs)))
+    gcount = np.asarray((G @ X).todense()).astype(np.int64)          # 2 x V
     design_ids = {}
-    dcol = np.array([design_ids.setdefault(r["design"], len(design_ids)) if not r["next"] else 0 for r in recs])
-    pack_rows = np.where(~is_next)[0]
-    Dm = sparse.csr_matrix((np.ones(len(pack_rows), np.float32), (dcol[pack_rows], pack_rows)), shape=(len(design_ids), len(recs)))
+    dcol = np.array([design_ids.setdefault(r["design"], len(design_ids)) for r in recs])
+    Dm = sparse.csr_matrix((np.ones(len(recs), np.float32), (dcol, np.arange(len(recs)))), shape=(len(design_ids), len(recs)))
     dcount = np.asarray(((Dm @ X) > 0).sum(axis=0)).ravel().astype(np.int64)
-    caps = gcount[:3].sum(0)
-    nxt = gcount[3]
-    alive = np.where((caps + nxt) > 0)[0]
+    caps = gcount.sum(0)
+    alive = np.where(caps > 0)[0]
     log(f"{len(alive)} entries with data")
 
     # --- categories ---
@@ -709,7 +665,7 @@ def main(argv=None):
         cats[j], methods[j] = c, m
 
     # --- order, neighbours, combos ---
-    order = sorted(alive, key=lambda j: (-caps[j], -nxt[j], names[j]))
+    order = sorted(alive, key=lambda j: (-caps[j], names[j]))
     rank = {j: k for k, j in enumerate(order)}
     grammar = {j for j in alive if cats[j][0] == "Grammar/Function words"}
     Xr = X.tocsr()
@@ -780,7 +736,7 @@ def main(argv=None):
     (data / "d").mkdir(parents=True, exist_ok=True)
     for old in (data / "d").glob("*.json"):
         old.unlink()
-    idx_cols = {k: [] for k in ("t", "c", "a", "n", "d", "x", "f", "v")}
+    idx_cols = {k: [] for k in ("t", "c", "a", "n", "d", "f", "v")}
     chunks = collections.defaultdict(dict)
     leaf_counts = collections.Counter()
     stats = collections.Counter()
@@ -789,11 +745,7 @@ def main(argv=None):
         flags = 0
         if " " in t:
             flags |= 16
-        kc, ac, oc = (int(x) for x in gcount[:3, j])
-        if kc + ac == 0 and oc > 0:
-            flags |= 1          # only in older sources (not Krea / azyg0s)
-        if caps[j] == 0:
-            flags |= 8          # next pack only
+        kc, ac = (int(x) for x in gcount[:, j])
         tokd = None
         if tok:
             enc = tok.encode(" " + t, add_special_tokens=False)
@@ -812,7 +764,6 @@ def main(argv=None):
         idx_cols["a"].append([leaf_idx[c] for c in cats[j][1:]] or 0)
         idx_cols["n"].append(int(caps[j]))
         idx_cols["d"].append(int(dcount[j]))
-        idx_cols["x"].append(int(nxt[j]))
         idx_cols["f"].append(flags)
         idx_cols["v"].append(vs[:4] or 0)
         for c in cats[j]:
@@ -824,8 +775,8 @@ def main(argv=None):
         ex = pick_examples(t, rows, recs, flt)
         det = {
             "m": method_list.index(methods[j]) if methods[j] in method_list else len(method_list) - 1,
-            "s": [kc, ac, oc],
-            "e": [[recs[i]["text"], 1 if recs[i]["next"] else 0] for i in ex],
+            "s": [kc, ac],
+            "e": [recs[i]["text"] for i in ex],
             "nb": neighbours.get(j, []),
         }
         if " " not in t:
@@ -852,7 +803,7 @@ def main(argv=None):
         "methods": method_list,
         "chunk": args.chunk,
         "thumbs": {"cols": THUMB_COLS, "rows": THUMB_ROWS, "per": THUMB_PER, "size": 32},
-        "totals": {"captions": int((~is_next).sum()), "designs": len(design_ids), "next": int(is_next.sum()),
+        "totals": {"captions": len(recs), "designs": len(design_ids),
                    "entries": stats["entries"], "phrases": stats["phrases"]},
         "rareBelow": 20,
     }

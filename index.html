@@ -46,11 +46,10 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
         <label class="ctl grow"><span>Search</span><input type="search" id="q" placeholder="mushroom, facing left, chain mail …" autocomplete="off" spellcheck="false" aria-describedby="qHelp"></label>
         <label class="ctl"><span>Show</span><select id="show">
           <option value="all">all entries</option><option value="words">single words</option><option value="phrases">phrases</option>
-          <option value="krea">in Krea / azyg0s captions</option><option value="old">only in older sources</option><option value="next">next pack only</option>
           <option value="split">split into 3+ pieces</option><option value="pu">Prism-unknown pieces</option></select></label>
         <label class="ctl"><span>Sort</span><select id="sort">
           <option value="rel">best match</option><option value="freq">most captions</option><option value="designs">most designs</option>
-          <option value="next">most next-pack prompts</option><option value="az">A to Z</option><option value="rare">rarest first</option></select></label>
+          <option value="az">A to Z</option><option value="rare">rarest first</option></select></label>
       </div>
       <p class="sr" id="qHelp">Type to search. Matches whole words, prefixes, then close spellings. Press Enter to open the first result, Escape to clear.</p>
       <div class="chipsel" id="filt"></div>
@@ -68,7 +67,7 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
   <div class="chk-grid">
     <div class="card chk">
       <h2>Prompt checker</h2>
-      <p class="note" style="margin-top:0">Paste a prompt. Each word and phrase is matched to the library: <b class="t-ok">green</b> = common in the captions, <b class="t-warn">amber</b> = rare (fewer than 20 captions), <b class="t-next">purple</b> = only in prompts for the next pack, <b class="t-bad">red</b> = not in the captions. Click a word for library words you could use instead.</p>
+      <p class="note" style="margin-top:0">Paste a prompt. Each word and phrase is matched to the library: <b class="t-ok">green</b> = common in the captions, <b class="t-warn">amber</b> = rare (fewer than 20 captions), <b class="t-bad">red</b> = not in the captions. Click a word for library words you could use instead.</p>
       <label class="ctl"><span>Prompt</span><textarea id="pr" rows="3" maxlength="4000" spellcheck="false" autocomplete="off">red mushroom with white spots, side view</textarea></label>
       <div class="chk-controls">
         <label class="chk"><input type="checkbox" id="prPrefix" checked><span>add <code style="white-space:pre">pixel art, 32px, </code> as generate.py does</span></label>
@@ -82,7 +81,6 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
       <div class="legend" aria-hidden="true">
         <span class="wm known"><span class="w"><span class="dot"></span>known</span></span>
         <span class="wm rare"><span class="w"><span class="dot"></span>rare</span></span>
-        <span class="wm next"><span class="w"><span class="dot"></span>next pack</span></span>
         <span class="wm unknown"><span class="w"><span class="dot"></span>not in captions</span></span>
         <span class="wm func"><span class="w"><span class="dot"></span>small word</span></span>
       </div>
@@ -112,7 +110,7 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
 
 <footer>
   <h2>About</h2>
-  <p>Entries are the words and multi-word phrases in the Solstice 62M training captions; only safe-for-work captions are included. Counts are the number of captions and of distinct designs (one subject drawn in several variants) that use each entry. "Next pack" counts captions queued to be redrawn for the next data pack.</p>
+  <p>Entries are the words and multi-word phrases in the Solstice 62M training captions; only safe-for-work captions are included. Counts are the number of captions and of distinct designs (one subject drawn in several variants) that use each entry.</p>
   <p>Plurals are merged with their singular where the captions use both. Categories come from hand-made word lists, an LLM-assisted pass over the frequent words and phrases, WordNet, and the head word of a phrase; each entry card says which. Thumbnails are training sprites drawn by Krea and azyg0s. Site code: Apache-2.0. The tokenizer files and the Prism vocabulary map are loaded from Hugging Face at runtime under the <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a>.</p>
 </footer>
 <script src="tokenizer.js"></script>
