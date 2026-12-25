@@ -303,7 +303,7 @@ async function showDetail(i, focus) {
       `${multi ? " A word here splits into 3 or more pieces, so the encoder sees it as a rarer, spelled-out word." : ""}` +
       `${pu ? ` ${pu} piece${pu === 1 ? " is" : "s are"} outside ${esc(PRISM)}'s vocabulary and read${pu === 1 ? "s" : ""} as unknown with that encoder (T5Gemma 2B reads ${pu === 1 ? "it" : "them"} normally).` : ""}</p>`;
   }
-  if (d.nb && d.nb.length) h += `<h3>Appears with</h3><div class="words">${d.nb.map(([w, c]) => termLink(w, c)).join("")}</div><p class="note">Words and phrases that share captions with it more often than chance, with the number of shared captions.</p>`;
+  if (d.nb && d.nb.length) h += `<h3>Appears with</h3><div class="words">${[...d.nb].sort((a, b) => b[1] - a[1]).map(([w, c]) => termLink(w, c)).join("")}</div><p class="note">Words and phrases that share captions with it more often than chance, sorted by the number of shared captions.</p>`;
   if ((d.b && d.b.length) || (d.af && d.af.length)) {
     const li = (arr, before) => arr.map(([w, c]) => { const ph = before ? `${w} ${t}` : `${t} ${w}`; return `<li>${byTerm.has(ph) ? termLink(ph) : `<span>${esc(ph)}</span>`}<span>${fmt(c)}</span></li>`; }).join("");
     h += `<h3>Common combinations</h3><div class="combos"><div><h4>word before</h4><ol>${li(d.b || [], true) || '<li class="note">none</li>'}</ol></div><div><h4>word after</h4><ol>${li(d.af || [], false) || '<li class="note">none</li>'}</ol></div></div>`;

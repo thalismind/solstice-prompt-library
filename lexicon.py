@@ -106,7 +106,7 @@ LEXICON = {
     "Colour/Shades & tones": " ".join(_COLOUR_SHADES) + ", navy blue, mint green, mustard yellow, lime green, sky blue, hot pink, olive green, golden yellow, golden brown, light blue, dark brown, dark grey, pale blue, dark green, dark red, dark blue, pale green, pale grey, dark purple, black and white, red and white, blue and white, pink and white",
     "Colour/Colour modifiers": _COLOUR_MODS,
     "Composition/View": """view front-view side-view top-down overhead isometric profile underside elevation bird's-eye three-quarter
-        top-view, front view, side view, back view, top view, three-quarter view, rear view, bottom view, seen from above, seen from below,
+        top-view, seen from above, seen from below,
         seen from the side, seen from behind, from above, from below, from behind, low angle, high angle""",
     "Composition/Facing & direction": """facing pointing left right up down front-left front-right back-left back-right up-left up-right
         down-left down-right upward upwards downward downwards leftward rightward sideways forward forwards backward backwards

@@ -11,7 +11,7 @@ can phrase prompts in words the model has seen.
 It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solstice-embedding-atlas/) and the
 [Solstice LoRA Atlas](https://thalismind.github.io/solstice-lora-atlas/).
 
-- **Library:** every word and multi-word phrase (such as *facing left*, *three-quarter view*, *chain mail*, *polka dot*)
+- **Library:** every word and multi-word phrase (such as *facing left*, *seen from above*, *chain mail*, *polka dot*)
   with how many captions and distinct designs use it, the source mix, example captions, training sprites, the words it
   appears with, common two-word combinations, and how it tokenizes. Search matches whole words, prefixes, plurals and
   close spellings; filter by category, words or phrases, or tokenizer flags; sort by frequency, designs or name.
