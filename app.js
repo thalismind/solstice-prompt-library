@@ -12,7 +12,10 @@ const METHOD_TEXT = { "lexicon": "a hand-made word list", "llm-assisted": "an LL
   "head word": "the phrase's last word", "manual": "a manual fix", "none": "not categorised yet" };
 const QUALITY = new Set("masterpiece quality best detailed highly hd hdr 4k 8k uhd realistic photorealistic trending artstation ultra intricate award winning sharp focus".split(" "));
 
-let META = null, IDX = null, NE = 0, VERS = null, MODEL = "";
+let META = null, IDX = null, NE = 0, VERS = null, MODEL = "", PRISM = "Prism";
+// the selected model is known once versions.json is read; the checker waits for it before loading that model's Prism map
+let modelReady = null; const modelKnown = new Promise((r) => { modelReady = r; });
+const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const dataUrl = (f) => `data/${MODEL}/${f}`;
 let byTerm = new Map(), forms = new Map(), phraseFirst = new Map(), leafTop = [], grammarLeaf = -1;
 const chunkCache = new Map();
@@ -54,11 +57,12 @@ async function boot() {
   VERS = await getJSON("versions.json");
   const want = modelFromHash();
   const v = VERS.models.find((m) => m.id === want) || VERS.models.find((m) => m.id === VERS.default) || VERS.models[0];
-  MODEL = v.id;
+  MODEL = v.id; PRISM = v.prism || "Prism"; modelReady();
   const sel = $("model");
   sel.innerHTML = VERS.models.map((m) => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join("");
   sel.value = MODEL;
   $("modelName").textContent = v.label;
+  document.querySelectorAll(".prismName").forEach((e) => { e.textContent = capFirst(PRISM); });
   showProgress(0);
   [META, IDX] = await Promise.all([getJSON(dataUrl("meta.json")), getJSONProgress(dataUrl("index.json"), v.indexBytes, showProgress)]);
   showProgress(1);
@@ -210,7 +214,7 @@ function computeResults() {
 function badges(i) {
   const f = IDX.f[i]; let h = "";
   if (f & F.SPLIT) h += '<span class="badge split" title="A word splits into 3 or more tokenizer pieces">3+ pieces</span>';
-  if (f & F.PU) h += '<span class="badge pu" title="A piece that Prism 60M reads as unknown">Prism-unknown</span>';
+  if (f & F.PU) h += `<span class="badge pu" title="${esc(`A piece that ${PRISM} reads as unknown`)}">Prism-unknown</span>`;
   return h;
 }
 const maxLog = () => Math.log10(1 + IDX.n[0]);
@@ -257,7 +261,7 @@ function tokChips(tk) {
   const pu = new Set(tk.u || []);
   return tk.p.map((p, k) => {
     const isPu = pu.has(tk.i[k]);
-    const lab = `token ${k + 1}: "${p.replace(/▁/g, "␣")}", id ${tk.i[k]}${isPu ? ", Prism 60M reads it as unknown" : ""}`;
+    const lab = `token ${k + 1}: "${p.replace(/▁/g, "␣")}", id ${tk.i[k]}${isPu ? `, ${PRISM} reads it as unknown` : ""}`;
     const body = esc(p).replace(/▁/g, '<span class="sp" aria-hidden="true">␣</span>');
     return `<span class="tk c${k % 4}${isPu ? " pu" : ""}" title="${esc(lab)}" aria-label="${esc(lab)}"><span class="p">${body}</span>${isPu ? '<span class="lab">P?</span>' : ""}</span>`;
   }).join("");
@@ -297,7 +301,7 @@ async function showDetail(i, focus) {
     const multi = d.tk.w.some((k) => k >= 3), pu = (d.tk.u || []).length;
     h += `<h3>How it tokenizes</h3><div class="toksmall">${tokChips(d.tk)}</div><p class="note">${d.tk.p.length} piece${d.tk.p.length === 1 ? "" : "s"} after a space, as it appears mid-prompt.` +
       `${multi ? " A word here splits into 3 or more pieces, so the encoder sees it as a rarer, spelled-out word." : ""}` +
-      `${pu ? ` ${pu} piece${pu === 1 ? " is" : "s are"} outside Prism 60M's vocabulary and read${pu === 1 ? "s" : ""} as unknown with that encoder (T5Gemma 2B reads ${pu === 1 ? "it" : "them"} normally).` : ""}</p>`;
+      `${pu ? ` ${pu} piece${pu === 1 ? " is" : "s are"} outside ${esc(PRISM)}'s vocabulary and read${pu === 1 ? "s" : ""} as unknown with that encoder (T5Gemma 2B reads ${pu === 1 ? "it" : "them"} normally).` : ""}</p>`;
   }
   if (d.nb && d.nb.length) h += `<h3>Appears with</h3><div class="words">${d.nb.map(([w, c]) => termLink(w, c)).join("")}</div><p class="note">Words and phrases that share captions with it more often than chance, with the number of shared captions.</p>`;
   if ((d.b && d.b.length) || (d.af && d.af.length)) {
@@ -488,7 +492,7 @@ function readable(t) {
 }
 function tokLabel(t) {
   const flags = [t.pre && "prefix", t.kind === "byte" && "byte fallback", t.kind === "unk" && "unknown", t.kind === "spec" && "special token",
-    t.rare && "part of a rare word", (t.pu || t.pub) && "Prism 60M reads it as unknown", t.cut && "past the 64-token limit, dropped"].filter(Boolean);
+    t.rare && "part of a rare word", (t.pu || t.pub) && `${PRISM} reads it as unknown`, t.cut && "past the 64-token limit, dropped"].filter(Boolean);
   return `Token ${t.k + 1}: ${readable(t)}, id ${t.id}${flags.length ? ", " + flags.join(", ") : ""}`;
 }
 function renderTokens() {
@@ -524,7 +528,7 @@ function selectToken(k) {
   const el = out.querySelector(`.tk[data-k="${k}"]`); if (el) el.classList.add("sel");
   let h = `<b>#${k + 1}</b> ${esc(readable(t))} · id <b>${t.id}</b>`;
   if (t.pre) h += " · prefix"; if (t.cut) h += " · past the limit, dropped";
-  if (t.pu) h += " · Prism 60M maps this id to its unknown row (T5Gemma 2B keeps it)";
+  if (t.pu) h += ` · ${esc(capFirst(PRISM))} maps this id to its unknown row (T5Gemma 2B keeps it)`;
   if (t.kind === "byte") h += " · byte fallback: spelled as UTF-8 bytes";
   if (t.kind === "unk") h += " · unknown token: the text it covers is lost";
   if (t.word) h += ` · word "${esc(t.word.text)}" = ${t.word.toks.length} piece${t.word.toks.length > 1 ? "s" : ""}`;
@@ -551,9 +555,9 @@ function startTokenizer() {
       st.innerHTML = `Could not load the tokenizer: ${esc(e.message)}. <button type="button" class="btn" id="tkRetry">Retry</button>`; st.classList.add("err");
       $("tkRetry").addEventListener("click", startTokenizer); console.error(e);
     });
-    ps.textContent = "Loading the Prism 60M vocabulary map…";
-    SPLTok.loadRemap().then(() => SPLTok.load(() => {})).then(() => {
-      ps.textContent = `Prism 60M vocabulary map ready · keeps ${fmt(SPLTok.prismRows())} of ${fmt(SPLTok.meta.size)} pieces; dashed red tokens read as unknown in Prism 60M`;
+    ps.textContent = "Loading the Prism vocabulary map…";
+    modelKnown.then(() => SPLTok.loadRemap(dataUrl("prism_keep.bin"))).then(() => SPLTok.load(() => {})).then(() => {
+      ps.textContent = `${capFirst(PRISM)} vocabulary map ready (${MODEL}) · keeps ${fmt(SPLTok.prismRows())} of ${fmt(SPLTok.meta.size)} pieces; dashed red tokens read as unknown in ${PRISM}`;
       renderTokens();
     }).catch((e) => { ps.textContent = `Prism-unknown flags unavailable (${e.message}).`; ps.classList.add("err"); console.warn(e); });
   };

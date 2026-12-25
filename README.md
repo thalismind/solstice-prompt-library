@@ -19,7 +19,8 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
   adds). Each word and phrase is matched to the library: common, rare, or not in the captions, with
   library words you could use instead (WordNet synonyms and broader words, US to UK spellings, close spellings). Below it,
   the token chips from the Embedding Atlas viewer: the T5Gemma tokenizer, the 64-token cut line, unknown and
-  byte-fallback tokens, words that split into many pieces, and pieces that the Prism 60M encoder does not keep.
+  byte-fallback tokens, words that split into many pieces, and pieces that the selected model's Prism encoder does
+  not keep (the 12-24 Prism retrain for d62-1224, Prism 60M for the d62-1211 beta).
 - **One model at a time:** each release has its own dataset, built from that model's training captions, and the page
   downloads only the chosen one (with a progress bar). Switching models reloads the page with the other dataset.
 - **Deep links:** `#model=d62-1211` (any other model than the default), `#word=chain%20mail`, `#q=mush`, `#cat=Animals/Birds`, `#show=phrases`, `#sort=az`,
@@ -30,11 +31,12 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
 | file | what |
 |---|---|
 | `index.html`, `style.css`, `app.js` | the page (no build step) |
-| `tokenizer.js` | loads the tokenizer and the Prism vocabulary map at runtime, and splits prompts (adapted from the Embedding Atlas viewer) |
-| `versions.json` | the model releases, the default, and each one's index size (for the progress bar) |
+| `tokenizer.js` | loads the tokenizer at runtime and the selected model's Prism vocabulary map, and splits prompts (adapted from the Embedding Atlas viewer) |
+| `versions.json` | the model releases, the default, each one's index size (for the progress bar) and the name of its Prism encoder |
 | `data/<model>/meta.json` | category tree, totals, source groups, settings |
 | `data/<model>/index.json` | every entry: term, category, caption / design counts, flags, other spellings (loaded first) |
 | `data/<model>/d/<n>.json` | entry details in chunks of 250, by frequency rank (loaded when an entry is opened) |
+| `data/<model>/prism_keep.bin` | that model's Prism vocabulary map for the checker: one bit per Gemma token id (least significant bit first), set when the id has its own row in Prism's embedding table, clear when it maps to the `<unk>` row (32 KB) |
 | `data/<model>/syn.json` | words that the captions do not use -> library words with the same or a broader meaning (loaded by the checker) |
 | `data/categories.tsv`, `data/synonyms.tsv` | categorisation and synonym tables the build reads (shared by every model) |
 | `thumbs/<model>/s<n>.webp` | 32 px training sprites, four per entry, packed 128 to a sheet (lossless WebP) |
@@ -47,11 +49,8 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
   revision Solstice's `generate.py` uses (the Prism encoders ship the same tokenizer as T5Gemma 2B, whose own repo is
   gated). These are Gemma model files under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms), which is why the
   page fetches them from Hugging Face instead of copying them here. About 33 MB, kept in the browser's Cache Storage.
-- The `remap` tensor from the same repo's `model.safetensors` (same pinned revision): an int64 table that maps each
-  Gemma token id to a row of Prism 60M's pruned embedding table; ids it does not keep map to the `<unk>` row. The page
-  reads only that tensor with HTTP byte-range requests (the 8-byte header length, the JSON header, then the 2 MB slice)
-  and caches it. Hugging Face serves these ranges with CORS. It is part of a Gemma-derived model, so it stays on
-  Hugging Face too.
+- Nothing else from Hugging Face: the checker's Prism vocabulary map is `data/<model>/prism_keep.bin`, served with
+  the site. It holds no model weights, only which token ids have their own row in that model's Prism table.
 - [tokenizers.js](https://github.com/huggingface/tokenizers.js) (`@huggingface/tokenizers`, Apache-2.0), pinned to an
   exact version on jsDelivr and checked against a SHA-384 hash before it runs.
 
@@ -118,7 +117,7 @@ Run from the Solstice training repo's Python environment (numpy, scipy, Pillow, 
         --tokenizer tokenizer.json --prism model.safetensors --sprites sprites.npz --out site-d62-1224 --report report.json
 
 Copy `site-<model>/data/*` to `data/<model>/` and `site-<model>/thumbs/*` to `thumbs/<model>/`, then add the model to
-`versions.json` with `indexBytes` set to the size of its `index.json`. A new release is one more build and one more
+`versions.json` with `indexBytes` set to the size of its `index.json` and `prism` set to the name of its Prism encoder. A new release is one more build and one more
 line there; the other models' files do not change.
 
 - `--pack` is the training caption file (`id`, `design`, `source`, `cell` per line), `--filters` the content filter
@@ -153,6 +152,6 @@ Deploy from a branch: **Settings > Pages > Build and deployment**, source *Deplo
 
 ## License
 
-Site code and data files: Apache-2.0, see [LICENSE](LICENSE). The tokenizer files and the Prism vocabulary map are not
-part of this repo; they are loaded from Hugging Face under the Gemma Terms of Use. WordNet-derived synonym and category
+Site code and data files: Apache-2.0, see [LICENSE](LICENSE). The tokenizer files are not part of this repo; they are
+loaded from Hugging Face under the Gemma Terms of Use. WordNet-derived synonym and category
 data: [WordNet licence](https://wordnet.princeton.edu/license-and-commercial-use) (Princeton University).

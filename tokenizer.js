@@ -1,8 +1,8 @@
 "use strict";
-// T5Gemma tokenizer + Prism 60M vocabulary map, loaded at runtime. Adapted from the Solstice Embedding Atlas tokenizer
+// T5Gemma tokenizer, loaded at runtime, and the selected model's Prism vocabulary map from the site's data. Adapted from the Solstice Embedding Atlas tokenizer
 // viewer: the tokenizer is used exactly as generate.py uses it (Gemma tokenizer from the ungated Prism 60M repo, pinned
-// to the revision generate.py uses; prompt template "pixel art, 32px, <caption>"; no BOS/EOS; 64 tokens). Nothing is
-// vendored: the tokenizer files and the Prism weights stay on Hugging Face.
+// to the revision generate.py uses; prompt template "pixel art, 32px, <caption>"; no BOS/EOS; 64 tokens). The tokenizer is not
+// vendored: its files stay on Hugging Face; the vocabulary map is a per-model keep bitmask in data/<model>/.
 window.SPLTok = (() => {
 const TKZ = {
   repo: "ThalisAI/solstice-prism-60m-t5gemma2b",
@@ -13,10 +13,9 @@ const TKZ = {
   max: 64,
   rareMin: 3,
   cache: "solstice-tokenizer-v1",
-  remapCache: "solstice-prism-remap-v1",
 };
 const hub = (f) => `https://huggingface.co/${TKZ.repo}/resolve/${TKZ.rev}/${f}`;
-let tok = null, meta = null, loading = null, remap = null, remapLoading = null, unkRow = -1;
+let tok = null, meta = null, loading = null, remap = null, remapLoading = null;
 
 async function openCache(name) { try { return await caches.open(name || TKZ.cache); } catch (_) { return null; } }
 async function cachedFetch(url, label, onProgress) {
@@ -73,49 +72,34 @@ function load(status) {
   return loading;
 }
 
-// --- Prism 60M vocabulary map ------------------------------------------------------------------------------------------
-// model.safetensors holds `remap`, an int64 [256000] buffer: Gemma id -> row of Prism's pruned embedding table. Ids it
-// does not keep map to the <unk> row. Only that tensor is read: 8-byte header length, the JSON header, then the slice.
-async function rangeBytes(url, start, end) {
-  let r;
-  try { r = await fetch(url, { headers: { Range: `bytes=${start}-${end}` }, mode: "cors", credentials: "omit" }); }
-  catch (e) { throw new Error("network error"); }
-  if (r.status !== 206) { try { r.body && r.body.cancel(); } catch (_) { /* ignore */ } throw new Error(`no byte-range support (HTTP ${r.status})`); }
-  const buf = new Uint8Array(await r.arrayBuffer());
-  if (buf.length !== end - start + 1) throw new Error("short byte-range reply");
-  return buf;
-}
-function loadRemap() {
+// --- Prism vocabulary map (per model) ------------------------------------------------------------------------------
+// data/<model>/prism_keep.bin, written by build.py from that model's Prism `remap` buffer (Gemma id -> row of Prism's
+// pruned embedding table): one bit per Gemma id, least significant bit first, set when the id has its own row and
+// clear when it maps to the <unk> row. 32 KB, served with the site's own data.
+function loadRemap(url) {
   if (remap) return Promise.resolve(remap);
   if (remapLoading) return remapLoading;
   remapLoading = (async () => {
-    const url = hub("model.safetensors"), key = url + "?tensor=remap";
-    const cache = await openCache(TKZ.remapCache);
-    let bytes = null;
-    if (cache) { try { const hit = await cache.match(key); if (hit) bytes = new Uint8Array(await hit.arrayBuffer()); } catch (_) { /* ignore */ } }
-    if (!bytes) {
-      const head = await rangeBytes(url, 0, 7);
-      const n = Number(new DataView(head.buffer).getBigUint64(0, true));
-      if (!(n > 0 && n < 1e7)) throw new Error("unexpected safetensors header");
-      const header = JSON.parse(new TextDecoder().decode(await rangeBytes(url, 8, 8 + n - 1)));
-      const info = header.remap;
-      if (!info || info.dtype !== "I64") throw new Error("no int64 remap tensor in the Prism weights");
-      const [a, b] = info.data_offsets;
-      bytes = await rangeBytes(url, 8 + n + a, 8 + n + b - 1);
-      if (cache) { try { await cache.put(key, new Response(bytes, { headers: { "content-type": "application/octet-stream" } })); } catch (_) { /* quota */ } }
-    }
-    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), len = bytes.byteLength / 8, out = new Int32Array(len);
-    for (let i = 0; i < len; i++) out[i] = dv.getInt32(i * 8, true);   // values are < 2^31
-    remap = out;
+    let r;
+    try { r = await fetch(url, { credentials: "omit" }); }
+    catch (e) { throw new Error("network error"); }
+    if (!r.ok) throw new Error(`vocabulary map: HTTP ${r.status}`);
+    const bytes = new Uint8Array(await r.arrayBuffer());
+    if (!bytes.length) throw new Error("empty vocabulary map");
+    remap = bytes;
     return remap;
   })().catch((e) => { remapLoading = null; throw e; });
   return remapLoading;
 }
-function prismRows() { if (!remap) return 0; let m = 0; for (let i = 0; i < remap.length; i++) if (remap[i] > m) m = remap[i]; return m + 1; }
+function prismRows() {
+  if (!remap) return 0;
+  let n = 0;
+  for (let i = 0; i < remap.length; i++) { let b = remap[i]; while (b) { n += b & 1; b >>= 1; } }
+  return n + 1;   // + the <unk> row
+}
 function isPrismUnknown(id) {
   if (!remap || !meta) return false;
-  if (unkRow < 0) unkRow = remap[meta.unkId];
-  return id !== meta.unkId && id < remap.length && remap[id] === unkRow;
+  return id !== meta.unkId && id >= 0 && id < remap.length * 8 && !((remap[id >> 3] >> (id & 7)) & 1);
 }
 
 // --- analysis (same as the atlas viewer, plus Prism-unknown flags) --------------------------------------------------

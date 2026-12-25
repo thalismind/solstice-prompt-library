@@ -102,12 +102,12 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
         <span class="tk pre">pixel</span> prefix
         <span class="tk c0"><span class="p"><span class="sp">␣</span>red</span></span> ␣ = starts with a space
         <span class="tk c0 rare">dar</span> word split into 3+ pieces
-        <span class="tk c0 pu"><span class="p">piece</span><span class="lab">P?</span></span> Prism 60M does not keep this piece (reads it as unknown)
+        <span class="tk c0 pu"><span class="p">piece</span><span class="lab">P?</span></span> <span class="prismName">The selected model's Prism encoder</span> does not keep this piece (reads it as unknown)
         <span class="tk byte"><span class="p">F0</span><span class="lab">⚠ byte</span></span> byte fallback
         <span class="tk unk"><span class="p">?</span><span class="lab">unk</span></span> unknown token
         <span class="tk cut">cut</span> past the 64-token limit, dropped
       </div>
-      <p class="note">Tokens are buttons: hover, focus or tap one for its id; arrow keys move between them. Nothing you type leaves your browser. The checker downloads the tokenizer from Hugging Face (about 33 MB, once, then cached), the tokenizers.js library from jsDelivr, and a 2 MB slice of the Prism 60M weights (its vocabulary map, fetched with byte-range requests).</p>
+      <p class="note">Tokens are buttons: hover, focus or tap one for its id; arrow keys move between them. Nothing you type leaves your browser. The checker downloads the tokenizer from Hugging Face (about 33 MB, once, then cached), the tokenizers.js library from jsDelivr, and the selected model's Prism vocabulary map (32 KB, from this site).</p>
     </div>
   </div>
 </section>
@@ -115,7 +115,7 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
 <footer>
   <h2>About</h2>
   <p>Entries are the words and multi-word phrases in the Solstice 62M training captions; only safe-for-work captions are included. Counts are the number of captions and of distinct designs (one subject drawn in several variants) that use each entry.</p>
-  <p>Plurals are merged with their singular where the captions use both. Categories come from hand-made word lists, an LLM-assisted pass over the frequent words and phrases, WordNet, and the head word of a phrase; each entry card says which. Thumbnails are training sprites drawn by Krea and azyg0s. Site code: Apache-2.0. The tokenizer files and the Prism vocabulary map are loaded from Hugging Face at runtime under the <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a>.</p>
+  <p>Plurals are merged with their singular where the captions use both. Categories come from hand-made word lists, an LLM-assisted pass over the frequent words and phrases, WordNet, and the head word of a phrase; each entry card says which. Thumbnails are training sprites drawn by Krea and azyg0s. Site code: Apache-2.0. The tokenizer files are loaded from Hugging Face at runtime under the <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a>.</p>
 </footer>
 <script src="tokenizer.js"></script>
 <script src="app.js"></script>

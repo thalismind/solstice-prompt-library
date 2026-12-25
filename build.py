@@ -500,6 +500,14 @@ def load_remap(path: Path) -> np.ndarray:
         return np.frombuffer(f.read(b - a), dtype="<i8").copy()
 
 
+def write_prism_keep(remap, unk_id, path: Path) -> int:
+    """The prompt checker's copy of the vocabulary map: one bit per Gemma id (LSB first), set when the id has its own row
+    of Prism's table, clear when it maps to the <unk> row. Returns the table's row count (set bits + the <unk> row)."""
+    bits = np.asarray(remap) != remap[unk_id]
+    path.write_bytes(np.packbits(bits, bitorder="little").tobytes())
+    return int(bits.sum()) + 1
+
+
 def prism_unknown(ids, remap, unk_id) -> list[int]:
     if remap is None:
         return []
@@ -584,7 +592,7 @@ def main(argv=None):
                     help="the pack also holds sprites from older sources (not Krea / azyg0s); count them as a third group")
     ap.add_argument("--filters", type=Path, help="content filter lists (JSON, kept with the training data)")
     ap.add_argument("--tokenizer", type=Path, help="T5Gemma tokenizer.json")
-    ap.add_argument("--prism", type=Path, help="Prism 60M model.safetensors (for the remap buffer)")
+    ap.add_argument("--prism", type=Path, help="safetensors file holding the Prism model's remap buffer")
     ap.add_argument("--sprites", type=Path, help="npz of 32 px sprites (ids, index, palette) for thumbnails")
     ap.add_argument("--categories", type=Path, default=HERE / "data/categories.tsv")
     ap.add_argument("--synonyms", type=Path, default=HERE / "data/synonyms.tsv")
@@ -819,6 +827,8 @@ def main(argv=None):
         "rareBelow": 20,
     }
     (data / "meta.json").write_text(json.dumps(meta, separators=(",", ":"), ensure_ascii=False))
+    if remap is not None:
+        log(f"prism_keep.bin: {write_prism_keep(remap, unk_id, data / 'prism_keep.bin')} rows")
     syn = {}
     if args.synonyms.exists():
         known = set(idx_cols["t"])

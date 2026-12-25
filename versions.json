@@ -4,12 +4,14 @@
   {
    "id": "d62-1224",
    "label": "d62-1224",
-   "indexBytes": 849312
+   "indexBytes": 849312,
+   "prism": "the 12-24 Prism retrain"
   },
   {
    "id": "d62-1211",
    "label": "d62-1211 (beta)",
-   "indexBytes": 627464
+   "indexBytes": 627464,
+   "prism": "Prism 60M"
   }
  ]
 }
