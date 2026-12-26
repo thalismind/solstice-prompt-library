@@ -5,13 +5,17 @@
    "id": "d62-1224",
    "label": "d62-1224",
    "indexBytes": 849312,
-   "prism": "the 12-24 Prism retrain"
+   "prism": "Prism v3",
+   "prismRows": 85895,
+   "prismWords": 50000,
+   "prismReserved": 32
   },
   {
    "id": "d62-1211",
    "label": "d62-1211 (beta)",
    "indexBytes": 627464,
-   "prism": "Prism 60M"
+   "prism": "Prism 60M",
+   "prismRows": 57785
   }
  ]
 }

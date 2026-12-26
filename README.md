@@ -20,9 +20,10 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
   library words you could use instead (WordNet synonyms and broader words, US to UK spellings, close spellings). Below it,
   the token chips from the Embedding Atlas viewer: the T5Gemma tokenizer, the 64-token cut line, unknown and
   byte-fallback tokens, words that split into many pieces, and pieces that the selected model's Prism encoder does
-  not keep (the 12-24 Prism retrain for d62-1224, Prism 60M for the d62-1211 beta).
+  not keep (Prism v3 for d62-1224, Prism 60M for the d62-1211 beta).
 - **Model stats:** a tab with the selected model's training-set figures: sprites per design by source (histogram and
-  table), the long tail of large designs, and the share of sprites from each source.
+  table), the long tail of large designs, the share of sprites from each source, and the size of the model's Prism
+  vocabulary (Prism v3: 50,000 common English words and 32 reserved LoRA trigger tokens).
 - **One model at a time:** each release has its own dataset, built from that model's training captions, and the page
   downloads only the chosen one (with a progress bar). Switching models reloads the page with the other dataset.
 - **Deep links:** `#model=d62-1211` (any other model than the default), `#word=chain%20mail`, `#q=mush`, `#cat=Animals/Birds`, `#show=phrases`, `#sort=az`,
@@ -80,8 +81,8 @@ else is added. Only safe-for-work captions are used.
    rules for hyphenated words (*-shaped*, *-skinned*, colour compounds) and WordNet hypernyms for the rest
    (`categorize.py`); a phrase nobody has categorised takes its last word's category. Each entry card names its method.
 5. **Tokenization.** Each entry is tokenized as it appears mid-prompt (after a space) with the T5Gemma tokenizer, and
-   pieces outside the vocabulary of that model's Prism encoder are flagged from its `remap` tensor: the 12-24 Prism
-   retrain (85,895-row table) for d62-1224, Prism 60M (57,785 rows) for the d62-1211 beta.
+   pieces outside the vocabulary of that model's Prism encoder are flagged from its `remap` tensor: Prism v3
+   (85,895-row table, the same in its 60M and 140M sizes) for d62-1224, Prism 60M (57,785 rows) for the d62-1211 beta.
 6. **Examples and thumbnails.** Up to three short example captions and four training sprites per entry, preferring
    Krea and azyg0s and distinct designs. Thumbnails come only from Krea and azyg0s sprites.
 
@@ -137,8 +138,8 @@ line there; the other models' files do not change.
   that run's training string set. `--older-sources` is for a pack that still holds sprites from older sources (the
   d62-1211 beta); without it, a source other than Krea or azyg0s stops the build.
 - `--tokenizer` is the Prism 60M repo's `tokenizer.json` at the pinned revision. `--prism` is a safetensors file
-  holding that model's Prism `remap` tensor: the Prism 60M repo's `model.safetensors` for the d62-1211 beta, and a
-  file with the 12-24 Prism retrain's `remap` (85,895 rows) for d62-1224.
+  holding that model's Prism `remap` tensor: the Prism 60M repo's `model.safetensors` for the d62-1211 beta, and Prism
+  v3's `model.safetensors` (85,895 rows; the 60M and 140M sizes share one remap) for d62-1224.
 - Thumbnails: `python build.py pick-sprites <same inputs> --report sprite_ids.txt` lists the sprites it wants; cut
   them from the training pack into an npz with `ids`, `index` (palette indices, 0 = transparent) and `palette`, and pass
   it as `--sprites`.

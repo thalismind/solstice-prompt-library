@@ -676,6 +676,16 @@ function renderStats(S) {
   $("stTable").innerHTML = `<thead><tr><th>Sprites per design</th>${G.map((g) => `<th>${esc(g.name)}</th>`).join("")}<th>All designs</th></tr></thead><tbody>` +
     S.histLabels.map((k, i) => row(k, (id) => fmt(id ? S.hist[id][i] : tot(S.hist, i)))).join("") +
     row("Total", (id) => fmt(id ? S.hist[id].reduce((a, b) => a + b, 0) : S.designs)) + "</tbody>";
+  const V = VERS && VERS.models.find((m) => m.id === S.model);
+  if (V && V.prismRows) {
+    const k = [[fmt(V.prismRows), "rows in its embedding table"]];
+    if (V.prismWords) k.push([fmt(V.prismWords), "most common English words covered"]);
+    if (V.prismReserved) k.push([String(V.prismReserved), "reserved LoRA trigger tokens"]);
+    $("stEnc").innerHTML = k.map(([b, t]) => `<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join("");
+    $("stEncNote").textContent = `${capFirst(V.prism || "Prism")} turns a prompt into what Solstice reads. A tokenizer piece without its own row reads as unknown; the prompt checker flags those pieces.` +
+      (V.prismReserved ? ` The reserved tokens <unused0> to <unused${V.prismReserved - 1}> have their own rows for LoRA triggers.` : "");
+    $("stEncBox").hidden = false;
+  } else $("stEncBox").hidden = true;
   $("stStatus").textContent = ""; $("stBody").hidden = false;
 }
 

@@ -142,6 +142,11 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
         </div>
       </div>
       <details class="st-table"><summary>Show the numbers as a table</summary><div class="st-scroll"><table id="stTable"></table></div></details>
+      <div id="stEncBox" hidden>
+        <h3>Text encoder</h3>
+        <p class="note" id="stEncNote" style="margin-top:0"></p>
+        <div class="kpis" id="stEnc"></div>
+      </div>
       <p class="note">Counted from the model's training pack (training and held-out sprites together). A design is the grouping key the trainer uses, including for its held-out designs. Every caption in the set was written by looking at the sprite itself.</p>
     </div>
   </div>
