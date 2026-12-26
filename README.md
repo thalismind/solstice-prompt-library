@@ -133,9 +133,10 @@ Copy `site-<model>/data/*` to `data/<model>/` and `site-<model>/thumbs/*` to `th
 `versions.json` with `indexBytes` set to the size of its `index.json` and `prism` set to the name of its Prism encoder. A new release is one more build and one more
 line there; the other models' files do not change.
 
-- `--pack` is the training caption file (`id`, `design`, `source`, `cell` per line), `--filters` the content filter
-  lists kept with the training data. Each model's pack is its own training pack, with every caption checked against
-  that run's training string set. `--older-sources` is for a pack that still holds sprites from older sources (the
+- `--pack` is the training caption file (`id`, `design`, `source`, `cell` and optionally `row` per line), `--filters`
+  the content filter lists kept with the training data. Each caption is the full caption as the trainer builds it: the
+  design `row`, then the sprite's `cell` line if it adds words (the row is left off when the cell already contains it).
+  Each model's pack is its own training pack, with every full caption checked against that run's training string set. `--older-sources` is for a pack that still holds sprites from older sources (the
   d62-1211 beta); without it, a source other than Krea or azyg0s stops the build.
 - `--tokenizer` is the Prism 60M repo's `tokenizer.json` at the pinned revision. `--prism` is a safetensors file
   holding that model's Prism `remap` tensor: the Prism 60M repo's `model.safetensors` for the d62-1211 beta, and Prism

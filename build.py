@@ -116,6 +116,17 @@ def caption_words(text: str) -> tuple[str, list[list[str]]]:
     return t, segs
 
 
+def full_caption(row, cell) -> str:
+    """The full caption of a sprite as the trainer builds it: the design row, then the sprite's own line if it adds
+    words (the row is left off when the line already contains it). A pack line without a row keeps its cell."""
+    row, cell = (row or "").strip(), (cell or "").strip()
+    if not cell or cell == row:
+        return row
+    if not row or row in cell:
+        return cell
+    return f"{row}, {cell}"
+
+
 def load_records(args, flt: Filters):
     """Yield dicts: text, segs, design, group, sid (sprite id), ok_example. Only the training pack's captions."""
     recs = []
@@ -126,7 +137,7 @@ def load_records(args, flt: Filters):
                 d = json.loads(line)
                 rid, source = d["id"], d["source"]
                 why = flt.drop_record(rid, source, bool(d.get("exposed")))
-                text = d.get("cell") or d.get("row") or ""
+                text = full_caption(d.get("row"), d.get("cell"))
                 low, segs = caption_words(text)
                 words = [w for s in segs for w in s]
                 why = why or flt.drop_text(words, low)
