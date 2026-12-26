@@ -572,6 +572,7 @@ function hashFor(over) {
   const s = Object.assign({}, state, over), p = new URLSearchParams();
   if (VERS && MODEL !== VERS.default) p.set("model", MODEL);
   if (s.tab === "chk") { p.set("prompt", s.prompt); return p.toString().replace(/\+/g, "%20"); }
+  if (s.tab === "stats") { p.set("tab", "stats"); return p.toString(); }
   if (s.word) p.set("word", s.word);
   if (s.q) p.set("q", s.q);
   if (s.cat) p.set("cat", s.cat);
@@ -587,6 +588,7 @@ function writeHash(push) {
 function readHash() {
   const raw = location.hash.slice(1);
   const p = new URLSearchParams(raw);
+  if (p.get("tab") === "stats") { state.tab = "stats"; return; }
   if (raw === "checker" || p.has("prompt")) { state.tab = "chk"; if (p.has("prompt")) state.prompt = p.get("prompt"); return; }
   state.tab = "lib";
   state.word = p.get("word") || ""; state.q = p.get("q") || ""; state.cat = p.get("cat") || "";
@@ -596,6 +598,7 @@ function readHash() {
 let lastQuery = null;
 function applyState(first) {
   setTab(state.tab, false);
+  if (state.tab === "stats") return;
   if (state.tab === "chk") {
     if (state.prompt && $("pr").value !== state.prompt) $("pr").value = state.prompt;
     renderUnits(); startTokenizer(); renderTokens();
@@ -609,14 +612,71 @@ function applyState(first) {
   if (i !== undefined && i !== current) showDetail(i, !first || matchMedia("(max-width: 1180px)").matches);
   else if (state.word && i === undefined) $("detail").innerHTML = `<p class="empty">“${esc(state.word)}” is not in the library. Try the search box or the prompt checker for close words.</p>`;
 }
+const TABS = [["lib", "tabLib", "panelLib"], ["chk", "tabChk", "panelChk"], ["stats", "tabStats", "panelStats"]];
 function setTab(tab, write) {
   state.tab = tab;
-  const lib = tab === "lib";
-  $("tabLib").setAttribute("aria-selected", String(lib)); $("tabChk").setAttribute("aria-selected", String(!lib));
-  $("tabLib").tabIndex = lib ? 0 : -1; $("tabChk").tabIndex = lib ? -1 : 0;
-  $("panelLib").hidden = !lib; $("panelChk").hidden = lib;
-  if (!lib) { startTokenizer(); }
-  if (write) { if (!lib) { state.prompt = $("pr").value; } writeHash(true); if (!lib) { renderUnits(); renderTokens(); } else { lastQuery = null; applyState(); } }
+  for (const [t, bt, pn] of TABS) {
+    $(bt).setAttribute("aria-selected", String(t === tab)); $(bt).tabIndex = t === tab ? 0 : -1; $(pn).hidden = t !== tab;
+  }
+  if (tab === "chk") { startTokenizer(); }
+  if (tab === "stats") loadStats();
+  if (write) {
+    if (tab === "chk") { state.prompt = $("pr").value; }
+    writeHash(true);
+    if (tab === "chk") { renderUnits(); renderTokens(); } else if (tab === "lib") { lastQuery = null; applyState(); }
+  }
+}
+
+// --- model stats tab ----------------------------------------------------------------------------------------------------------
+let statsLoading = null;
+const SERIES_COLOUR = { krea: "var(--k-krea)", azyg0s: "var(--k-az)", other: "var(--k-other)", mixed: "var(--k-mix)" };
+const pct = (a, b) => (100 * a / b).toFixed(1) + "%";
+function loadStats() {
+  if (statsLoading) return;
+  statsLoading = getJSON(dataUrl("stats.json")).then(renderStats).catch((e) => {
+    statsLoading = null; $("stStatus").textContent = "Could not load the stats: " + e.message; $("stStatus").classList.add("err");
+  });
+}
+function renderStats(S) {
+  const G = S.groups, tot = (m, i) => G.reduce((t, g) => t + m[g.id][i], 0), sum = (m, a, b) => { let t = 0; for (let i = a; i < b; i++) t += tot(m, i); return t; };
+  const name = (id) => G.find((g) => g.id === id).name;
+  const label = MODEL === S.model && VERS ? VERS.models.find((m) => m.id === S.model).label : S.model;
+  $("stTitle").textContent = `Model stats: ${label}`;
+  $("stLede").textContent = "Every training sprite belongs to a design: one subject drawn several times. Here is how many 32 px sprites each design has in this model's training set, and where they come from.";
+  $("stKpis").innerHTML = [[fmt(S.designs), "designs"], [fmt(S.sprites), "sprites"], [String(S.median), "median sprites per design"], [S.mean.toFixed(1), "mean sprites per design"]]
+    .map(([b, t]) => `<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join("");
+  $("stLegend").innerHTML = G.map((g) => `<span><i class="sw" style="background:${SERIES_COLOUR[g.id]}"></i>${esc(g.name)}</span>`).join("");
+  const bars = (host, keys, data, max, unit) => {
+    host.innerHTML = keys.map((k, i) => {
+      const t = tot(data, i), lab = unit ? `${k} sprite${k === "1" ? "" : "s"}` : k.replace("-", "–");
+      const segs = G.filter((g) => data[g.id][i] > 0).map((g) => `<i style="width:max(${data[g.id][i] / max * 100}%,2px);background:${SERIES_COLOUR[g.id]}"></i>`).join("");
+      const tip = `${lab} per design: ${fmt(t)} designs (${pct(t, S.designs)}). ` + G.map((g) => `${g.name}: ${fmt(data[g.id][i])}`).join(", ");
+      return `<div class="st-row" tabindex="0" title="${esc(tip)}" aria-label="${esc(tip)}"><span class="k">${esc(lab)}</span><div class="st-bar">${segs}</div><span class="v">${fmt(t)}</span></div>`;
+    }).join("");
+  };
+  const nH = S.histLabels.length;
+  bars($("stHist"), S.histLabels, S.hist, Math.max(...S.histLabels.map((_, i) => tot(S.hist, i))), true);
+  const thin = sum(S.hist, 0, 3), core = sum(S.hist, 3, 6), tail = sum(S.hist, 6, nH);
+  $("stCallout").innerHTML = `<b>${pct(core, S.designs)}</b> of designs have 4 to 6 sprites. <b>${pct(thin, S.designs)}</b> have 1 to 3, and <b>${pct(tail, S.designs)}</b> have 7 or more.`;
+  $("stTailNote").textContent = `Designs with 7 or more sprites. They are ${pct(S.tailDesigns, S.designs)} of designs but hold ${pct(S.tailSprites, S.sprites)} of the sprites.`;
+  bars($("stTail"), S.tailLabels, S.tail, Math.max(...S.tailLabels.map((_, i) => tot(S.tail, i))), false);
+  $("stTop").innerHTML = S.top.map(([n, c]) => `<li><span>${esc(n)}</span><b>${fmt(c)}</b></li>`).join("");
+  const ids = Object.keys(S.spritesBySource);
+  $("stSplitNote").textContent = `Share of all ${fmt(S.sprites)} sprites.`;
+  $("stSplit").innerHTML = ids.map((id) => `<i style="width:${S.spritesBySource[id] / S.sprites * 100}%;background:${SERIES_COLOUR[id]}"></i>`).join("");
+  $("stSplitLab").innerHTML = ids.map((id) => `<span><i class="sw" style="background:${SERIES_COLOUR[id]}"></i>${esc(name(id))} · <b>${fmt(S.spritesBySource[id])}</b> (${pct(S.spritesBySource[id], S.sprites)})</span>`).join("");
+  const NOTES = {
+    krea: "<p><b>Krea 2.</b> Renders made for the project with Krea 2 and the project's own pixel-art LoRA. A Krea design is one written description, drawn several times.</p>",
+    azyg0s: '<p><b>azyg0s.</b> The MIT-licensed <a href="https://huggingface.co/datasets/azygod/pixelart-172k">azygod/pixelart-172k</a> dataset on Hugging Face (formerly azyg0s). Its card says every image is AI-generated: mostly Krea 2 renders, plus sprites cut from generated sprite sheets.</p>',
+    other: "<p><b>Older sources.</b> Sprites from the earlier datasets used for the beta. Later models train only on Krea 2 and azyg0s.</p>",
+    mixed: "<p><b>" + (G.find((g) => g.id === "mixed") ? esc(name("mixed")) : "") + ".</b> Designs that hold sprites from more than one source.</p>",
+  };
+  $("stSources").innerHTML = G.map((g) => NOTES[g.id] || "").join("");
+  const row = (lab, f) => `<tr><td>${lab}</td>${G.map((g) => `<td>${f(g.id)}</td>`).join("")}<td>${f(null)}</td></tr>`;
+  $("stTable").innerHTML = `<thead><tr><th>Sprites per design</th>${G.map((g) => `<th>${esc(g.name)}</th>`).join("")}<th>All designs</th></tr></thead><tbody>` +
+    S.histLabels.map((k, i) => row(k, (id) => fmt(id ? S.hist[id][i] : tot(S.hist, i)))).join("") +
+    row("Total", (id) => fmt(id ? S.hist[id].reduce((a, b) => a + b, 0) : S.designs)) + "</tbody>";
+  $("stStatus").textContent = ""; $("stBody").hidden = false;
 }
 
 // --- events ------------------------------------------------------------------------------------------------------------------
@@ -658,10 +718,11 @@ function copy(text, btn) {
   else prompt("Copy this link:", text);
 }
 // tabs
-for (const [id, tab] of [["tabLib", "lib"], ["tabChk", "chk"]]) $(id).addEventListener("click", () => { if (state.tab !== tab) setTab(tab, true); });
+for (const [id, tab] of [["tabLib", "lib"], ["tabChk", "chk"], ["tabStats", "stats"]]) $(id).addEventListener("click", () => { if (state.tab !== tab) setTab(tab, true); });
 $("tabLib").parentElement.addEventListener("keydown", (ev) => {
   if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
-  const to = state.tab === "lib" ? "chk" : "lib"; setTab(to, true); $(to === "lib" ? "tabLib" : "tabChk").focus();
+  const i = TABS.findIndex((t) => t[0] === state.tab), n = TABS.length, to = TABS[(i + (ev.key === "ArrowRight" ? 1 : n - 1)) % n];
+  setTab(to[0], true); $(to[1]).focus();
 });
 // checker
 let prTimer = 0;

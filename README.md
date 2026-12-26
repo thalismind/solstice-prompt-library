@@ -21,10 +21,12 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
   the token chips from the Embedding Atlas viewer: the T5Gemma tokenizer, the 64-token cut line, unknown and
   byte-fallback tokens, words that split into many pieces, and pieces that the selected model's Prism encoder does
   not keep (the 12-24 Prism retrain for d62-1224, Prism 60M for the d62-1211 beta).
+- **Model stats:** a tab with the selected model's training-set figures: sprites per design by source (histogram and
+  table), the long tail of large designs, and the share of sprites from each source.
 - **One model at a time:** each release has its own dataset, built from that model's training captions, and the page
   downloads only the chosen one (with a progress bar). Switching models reloads the page with the other dataset.
 - **Deep links:** `#model=d62-1211` (any other model than the default), `#word=chain%20mail`, `#q=mush`, `#cat=Animals/Birds`, `#show=phrases`, `#sort=az`,
-  `#prompt=red%20mushroom`. Light and dark themes (follows the system, or pick one), works on phones, keyboard accessible.
+  `#prompt=red%20mushroom`, `#tab=stats` (the model stats tab; combine with `model=`). Light and dark themes (follows the system, or pick one), works on phones, keyboard accessible.
 
 ## Files
 
@@ -37,10 +39,12 @@ It sits beside the [Solstice Embedding Atlas](https://thalismind.github.io/solst
 | `data/<model>/index.json` | every entry: term, category, caption / design counts, flags, other spellings (loaded first) |
 | `data/<model>/d/<n>.json` | entry details in chunks of 250, by frequency rank (loaded when an entry is opened) |
 | `data/<model>/prism_keep.bin` | that model's Prism vocabulary map for the checker: one bit per Gemma token id (least significant bit first), set when the id has its own row in Prism's embedding table, clear when it maps to the `<unk>` row (32 KB) |
+| `data/<model>/stats.json` | sprites-per-design figures for the Model stats tab (written by `stats.py`) |
 | `data/<model>/syn.json` | words that the captions do not use -> library words with the same or a broader meaning (loaded by the checker) |
 | `data/categories.tsv`, `data/synonyms.tsv` | categorisation and synonym tables the build reads (shared by every model) |
 | `thumbs/<model>/s<n>.webp` | 32 px training sprites, four per entry, packed 128 to a sheet (lossless WebP) |
 | `build.py`, `lexicon.py`, `categorize.py` | the builder, hand word lists and category tree, and the WordNet pass |
+| `stats.py` | counts sprites per design in a model's training pack and writes `data/<model>/stats.json` |
 
 ### Loaded at runtime, not in this repo
 
@@ -80,6 +84,14 @@ else is added. Only safe-for-work captions are used.
    retrain (85,895-row table) for d62-1224, Prism 60M (57,785 rows) for the d62-1211 beta.
 6. **Examples and thumbnails.** Up to three short example captions and four training sprites per entry, preferring
    Krea and azyg0s and distinct designs. Thumbnails come only from Krea and azyg0s sprites.
+
+### Model stats
+
+    python stats.py --model d62-1224 --pack sprites.jsonl [--older-sources]
+
+writes `data/<model>/stats.json` from the model's training pack: every row counts (training and held-out sprites), a
+design is the pack's `design` key (the trainer's grouping), and sources are grouped as Krea 2, azyg0s and, for the
+d62-1211 beta, older sources.
 
 ### Phrase guidelines
 

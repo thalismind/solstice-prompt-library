@@ -34,6 +34,7 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
 <div class="tabs" role="tablist" aria-label="Views">
   <button type="button" role="tab" id="tabLib" aria-controls="panelLib" aria-selected="true">Library</button>
   <button type="button" role="tab" id="tabChk" aria-controls="panelChk" aria-selected="false" tabindex="-1">Prompt checker</button>
+  <button type="button" role="tab" id="tabStats" aria-controls="panelStats" aria-selected="false" tabindex="-1">Model stats</button>
 </div>
 
 <section id="panelLib" role="tabpanel" aria-labelledby="tabLib">
@@ -108,6 +109,40 @@ try { const t = localStorage.getItem("spl-theme"); if (t === "light" || t === "d
         <span class="tk cut">cut</span> past the 64-token limit, dropped
       </div>
       <p class="note">Tokens are buttons: hover, focus or tap one for its id; arrow keys move between them. Nothing you type leaves your browser. The checker downloads the tokenizer from Hugging Face (about 33 MB, once, then cached), the tokenizers.js library from jsDelivr, and the selected model's Prism vocabulary map (32 KB, from this site).</p>
+    </div>
+  </div>
+</section>
+
+<section id="panelStats" role="tabpanel" aria-labelledby="tabStats" hidden>
+  <div class="card stats-page">
+    <h2 id="stTitle">Model stats</h2>
+    <p class="note" id="stLede" style="margin-top:0"></p>
+    <div class="status" id="stStatus" role="status" aria-live="polite">The stats load when you open this tab.</div>
+    <div id="stBody" hidden>
+      <div class="kpis" id="stKpis"></div>
+      <h3>Sprites per design</h3>
+      <p class="note" style="margin-top:0">Each bar counts the designs with that many sprites, split by where the design's sprites come from. One scale for every row.</p>
+      <div class="legend st-legend" id="stLegend"></div>
+      <div id="stHist"></div>
+      <p class="callout" id="stCallout"></p>
+      <div class="st-cols">
+        <div>
+          <h3>The long tail</h3>
+          <p class="note" id="stTailNote" style="margin-top:0"></p>
+          <div id="stTail"></div>
+          <p class="note">The largest designs, in sprites:</p>
+          <ul class="st-top" id="stTop"></ul>
+        </div>
+        <div>
+          <h3>Where the sprites come from</h3>
+          <p class="note" id="stSplitNote" style="margin-top:0"></p>
+          <div class="mix st-split" id="stSplit"></div>
+          <div class="mixl" id="stSplitLab"></div>
+          <div class="note st-source" id="stSources"></div>
+        </div>
+      </div>
+      <details class="st-table"><summary>Show the numbers as a table</summary><div class="st-scroll"><table id="stTable"></table></div></details>
+      <p class="note">Counted from the model's training pack (training and held-out sprites together). A design is the grouping key the trainer uses, including for its held-out designs. Every caption in the set was written by looking at the sprite itself.</p>
     </div>
   </div>
 </section>
