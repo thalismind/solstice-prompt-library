@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 terms.tsv
 build-report.json
+safe_image_ids.txt
+*.bak-*

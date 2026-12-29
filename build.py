@@ -13,6 +13,11 @@ site's JSON files into ``data/``. Run it from the Solstice training repo's venv 
 ``--filters`` is a JSON file of content filters kept with the training data (not part of this repo). ``--sprites`` is an
 npz of 32 px palette sprites (``ids``, ``index``, ``palette``) for the thumbnails; ``python build.py pick-sprites`` writes
 the id list to cut it from the training pack.
+
+Thumbnails come ONLY from the safe-tier image allow-list (sprite ids rated G or PG, written by the training repo's
+``scripts/release/safe_image_ids.py``). It is read by default from ``safe_image_ids.txt`` next to this file (gitignored)
+or from ``$SOLSTICE_SAFE_IDS``; ``--safe-ids`` overrides. With no allow-list the thumbnail steps stop with an error: no
+sprite image is ever picked by caption words alone. Words, entries and example captions are not filtered by it.
 """
 from __future__ import annotations
 
@@ -32,6 +37,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import lexicon  # noqa: E402
+import os  # noqa: E402
 
 WORD_RE = re.compile(r"[a-z0-9]+(?:['’-][a-z0-9]+)*")
 QUOTE_RE = re.compile(r"\"[^\"]*\"|“[^”]*”")
@@ -127,7 +133,27 @@ def full_caption(row, cell) -> str:
     return f"{row}, {cell}"
 
 
-def load_records(args, flt: Filters):
+def default_safe_ids() -> Path | None:
+    env = os.environ.get("SOLSTICE_SAFE_IDS")
+    if env:
+        return Path(env)
+    p = HERE / "safe_image_ids.txt"
+    return p if p.exists() else None
+
+
+def read_safe_ids(path: Path | None) -> set[str]:
+    """The safe-tier image allow-list: one sprite id per line ('#' comments). Missing -> error (fail closed)."""
+    if path is None or not path.exists():
+        sys.exit("thumbnails need the safe-tier image allow-list (safe_image_ids.txt here, $SOLSTICE_SAFE_IDS or "
+                 "--safe-ids; made by scripts/release/safe_image_ids.py in the training repo). GitHub gets no nude sprites.")
+    ids = {l.split()[0] for l in open(path) if l.strip() and not l.startswith("#")}
+    if not ids:
+        sys.exit(f"{path}: empty safe-tier allow-list")
+    log(f"safe-tier image allow-list: {len(ids)} ids from {path}")
+    return ids
+
+
+def load_records(args, flt: Filters, safe_ids: set[str] | None = None):
     """Yield dicts: text, segs, design, group, sid (sprite id), ok_example. Only the training pack's captions."""
     recs = []
     if args.pack:
@@ -147,6 +173,7 @@ def load_records(args, flt: Filters):
                 flt.counts["pack: kept"] += 1
                 recs.append({"text": text, "segs": segs, "design": d.get("design") or rid, "group": src_group(source, args.older_sources),
                              "sid": int(d.get("i", i)), "ex": flt.example_ok(words),
+                             "safe": safe_ids is not None and rid in safe_ids,   # image allow-list (thumbnails only)
                              "people": _has_people(words, flt)})
     return recs
 
@@ -533,13 +560,14 @@ THUMB_COLS, THUMB_ROWS, THUMB_PER = 16, 8, 4          # 128 sprites per sheet = 
 
 
 def pick_thumbs(order, X_csc, recs, flt, min_designs: int, max_entries: int, names=None):
-    """Entry index -> list of record indices (Krea / azyg0s training sprites with safe captions, distinct designs)."""
+    """Entry index -> list of record indices (Krea / azyg0s training sprites on the safe-tier image allow-list, distinct
+    designs). The allow-list decides; the caption checks stay as a second layer."""
     picks = {}
     for j in order:
         if len(picks) >= max_entries:
             break
         rows = X_csc.indices[X_csc.indptr[j]:X_csc.indptr[j + 1]]
-        good = [i for i in rows if recs[i]["group"] in ("krea", "azyg0s") and recs[i]["ex"] and ok_people(recs[i], flt)]   # people allowed (user 12-17: SFW thumbnails for swimsuit etc.)
+        good = [i for i in rows if recs[i]["safe"] and recs[i]["group"] in ("krea", "azyg0s") and recs[i]["ex"] and ok_people(recs[i], flt)]   # people allowed (user 12-17: SFW thumbnails for swimsuit etc.)
         if len({recs[i]["design"] for i in good}) < min_designs:
             continue
         good.sort(key=lambda i: stable_hash(f"th:{names[j] if names else j}:{i}"))   # stable across rebuilds
@@ -565,6 +593,9 @@ def render_sheets(picks: dict, recs, sprites_npz: Path, out_dir: Path, entry_ran
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in list(out_dir.glob("s*.png")) + list(out_dir.glob("s*.webp")):
         old.unlink()
+    unsafe = [recs[i]["sid"] for v in picks.values() for i in v if not recs[i]["safe"]]
+    if unsafe:
+        sys.exit(f"{len(unsafe)} picked sprites are not on the safe-tier image allow-list; refusing to render")
     per_sheet = THUMB_COLS * THUMB_ROWS // THUMB_PER
     ents = sorted(picks, key=lambda j: entry_rank[j])
     where, missing = {}, 0
@@ -605,6 +636,8 @@ def main(argv=None):
     ap.add_argument("--tokenizer", type=Path, help="T5Gemma tokenizer.json")
     ap.add_argument("--prism", type=Path, help="safetensors file holding the Prism model's remap buffer")
     ap.add_argument("--sprites", type=Path, help="npz of 32 px sprites (ids, index, palette) for thumbnails")
+    ap.add_argument("--safe-ids", type=Path, default=None,
+                    help="safe-tier image allow-list (default: safe_image_ids.txt here or $SOLSTICE_SAFE_IDS); thumbnails only")
     ap.add_argument("--categories", type=Path, default=HERE / "data/categories.tsv")
     ap.add_argument("--synonyms", type=Path, default=HERE / "data/synonyms.tsv")
     ap.add_argument("--out", type=Path, default=HERE)
@@ -619,7 +652,11 @@ def main(argv=None):
     flt = Filters(args.filters)
     if not args.filters:
         log("warning: no --filters given; no content filtering")
-    recs = load_records(args, flt)
+    thumbs_wanted = bool(args.sprites) or args.command == "pick-sprites"
+    safe_ids = read_safe_ids(args.safe_ids or default_safe_ids()) if thumbs_wanted else None
+    recs = load_records(args, flt, safe_ids)
+    if thumbs_wanted:
+        log(f"{sum(r['safe'] for r in recs)} of {len(recs)} pack rows are on the image allow-list")
     lem, forms = count_all(recs, flt)
     cats_tsv = read_categories(args.categories)
 
@@ -744,7 +781,7 @@ def main(argv=None):
 
     # --- thumbnails ---
     thumbs = {}
-    if args.sprites or args.command == "pick-sprites":
+    if thumbs_wanted:
         picks = pick_thumbs([j for j in order if cats[j][0].split("/")[0] not in ("Grammar",)], X, recs, flt,
                             args.thumb_min_designs, args.thumb_max_entries, names)
         if args.command == "pick-sprites":

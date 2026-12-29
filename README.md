@@ -84,7 +84,8 @@ else is added. Only safe-for-work captions are used.
    pieces outside the vocabulary of that model's Prism encoder are flagged from its `remap` tensor: Prism v3
    (85,895-row table, the same in its 60M and 140M sizes) for d62-1224, Prism 60M (57,785 rows) for the d62-1211 beta.
 6. **Examples and thumbnails.** Up to three short example captions and four training sprites per entry, preferring
-   Krea and azyg0s and distinct designs. Thumbnails come only from Krea and azyg0s sprites.
+   Krea and azyg0s and distinct designs. Thumbnails come only from Krea and azyg0s sprites on the safe-tier image
+   allow-list (see Rebuilding); words, entries and example captions are not filtered by it.
 
 ### Model stats
 
@@ -144,6 +145,12 @@ line there; the other models' files do not change.
 - Thumbnails: `python build.py pick-sprites <same inputs> --report sprite_ids.txt` lists the sprites it wants; cut
   them from the training pack into an npz with `ids`, `index` (palette indices, 0 = transparent) and `palette`, and pass
   it as `--sprites`.
+- Thumbnail sprites must be on the safe-tier image allow-list: `safe_image_ids.txt` (one sprite id per line) next to
+  `build.py`, or `$SOLSTICE_SAFE_IDS`, or `--safe-ids FILE`. Without it the thumbnail steps stop. Generate it in the
+  training repo with `python3 scripts/release/safe_image_ids.py`. It allows G/PG-rated sprites only and leaves out any
+  sprite whose caption or design shows nudity. GitHub is SFW: look at every sheet by eye, zoomed in, before you push.
+  Add any sprite that shows nudity to the training repo's `config/ratings/image_deny_by_eye.txt`, regenerate the list
+  and rebuild. The list gates images only, never words.
 - `--report` writes build statistics; keep it out of the site folder.
 
 New words get a category from the hand lists, `data/categories.tsv`, or their phrase head; anything else shows as
